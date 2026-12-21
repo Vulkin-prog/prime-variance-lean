@@ -450,3 +450,13 @@ import PrimeResults
 #print axioms PrimeVariance.Height.factorOut_deriv
 #print axioms PrimeVariance.Height.wave_tail
 #print axioms PrimeVariance.Height.Price.variation
+#print axioms PrimeVariance.Height.Narrow.profile
+#print axioms PrimeVariance.Height.Narrow.fourier
+#print axioms PrimeVariance.Height.Narrow.poisson_rays
+#print axioms PrimeVariance.Height.layer_fourth
+#print axioms PrimeVariance.Height.ray_block
+#print axioms PrimeVariance.Height.block_gain
+#print axioms PrimeVariance.Height.dual_finite
+#print axioms PrimeVariance.Height.Narrow.dual_tail
+#print axioms PrimeVariance.Height.Narrow.dual_mean
+#print axioms PrimeVariance.Height.Narrow.hybrid_fourth

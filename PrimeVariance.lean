@@ -64,3 +64,4 @@ public import PrimeVariance.DirectExceptional
 public import PrimeVariance.DirectVariance
 public import PrimeVariance.HybridSieve
 public import PrimeVariance.WaveVariation
+public import PrimeVariance.SmoothHybrid

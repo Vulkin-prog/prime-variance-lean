@@ -646,13 +646,13 @@ X^{\max(1/6+4\eta,2/15+8\eta)+\nu}
 $$
 exceptions. The choice $\eta=\min(\xi/5,(\xi+1/30)/9,1/30)$ and $\nu=\eta$ proves the original exponent $1/6+\xi$. See `Sift.near_direct` and `Sift.corollary_1_4`.
 
-## A discrete alternative for the hybrid large sieve in `10
+## A discrete alternative for the hybrid large sieve in §10
 
 At integral heights $m$ the twists are $e(m\log n/128)$, where $e(x)=\exp(2\pi i x)$. First take $0\le m<U$ and a single dyadic interval of integers $n\le M$. After removing a common phase put $x_n=(\log n-\log N)/128\in[0,1)$, with $N$ the lower endpoint. Group by $j=\lfloor Ux_n\rfloor$. Each group lies in an interval of length at most $1+128M/U$. For the phase $e(mj/U)$, finite Fourier orthogonality leaves the sum of the energies over the groups multiplied by $U$. Lemma 4.1 on these short intervals gives the cost $O(UD+M)$, with $D=S^2a$.
 
 To restore the exact phase, expand $\exp(2\pi i(m/U)(Ux_n-j))$. Each term factors into a row weight and a column weight, with total norm cost at most $\exp(2\pi)$. The estimate `Height.sieve_exp` makes this passage by a limit of finite sums. [HybridSieve.lean](../PrimeVariance/HybridSieve.lean) treats the symmetric height interval, arbitrary coefficients and the fourth moment of a product via the divisor bound. These steps require no integral in the height variable.
 
-### A real-variable estimate for the transformed weight in `10
+### A real-variable estimate for the transformed weight in §10
 
 Let $F$ be smooth with support in $(1/2,2)$ and set
 $$
@@ -666,3 +666,11 @@ y\,\partial_y\big(e(t\log |y|)K_F(t,y)\big)
 =-e(t\log |y|)K_{(xF)'}(t,y).
 $$
 Hence on dyadic blocks the same bounds hold for total variation after the phase is removed. A second application, to $F/x$, gives $O_F((1+|t|)/Y^2)$ in the far range. See `Height.factorOut_deriv`, `Height.wave_tail` and `Height.Price.variation`. The estimates allow us to retain the height as a multiplicative twist in the Poisson formula.
+
+### A discrete smooth fourth moment at a single conductor
+
+For a fixed smooth function supported in $(1/2,2)$, the sum of fourth powers over primitive characters of conductor $q>1$ and integer heights $|m|\le J$ is at most $K^{27}JqN^2$. The loss $K$ bounds the derivative norms and the logarithmic and divisor factors at a polynomially enlarged scale. See [SmoothHybrid.lean](../PrimeVariance/SmoothHybrid.lean), `Height.Narrow.hybrid_fourth`. This gives the discrete estimate needed in the alternative argument. The continuous height integral of the paper is a separate formulation.
+
+For $N^2\le Jq$ we square and use the hybrid sieve. Otherwise Poisson summation gives the two signed sums with frequencies $\pm jN/q$. On $M\le j\le 2M$ put $Y=NM/q$. The phase identity above leaves a conjugate multiplicative twist at the original height, with a weight whose supremum and variation are both $O_F(Y^{-1/2})$. The common bound for each successive difference matters here because the weights depend on the height. In [LayerFourth.lean](../PrimeVariance/LayerFourth.lean) it lets us apply the fourth moment of every partial sum with the same coefficients for all rows.
+
+For $Y<4J$ we have $M^2\le 16Jq$. Above that transition, using $O_F(Y^{-1})$ in place of $O_F(Y^{-1/2})$ pays for longer dual blocks. Both bounds include the Poisson multiplier. For $j>4Jq^2$ the stronger pointwise decay gives an absolute tail of at most $256K/N^2$ on each ray before the multiplier, by telescoping. This proof avoids the use of Mellin inversion, the functional equation of a Dirichlet $L$-function and Stirling's formula in this step.
