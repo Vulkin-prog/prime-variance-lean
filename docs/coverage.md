@@ -16,13 +16,13 @@ Numbering follows the [published v1](https://doi.org/10.5281/zenodo.25442185). A
 | Lemma 6.1 | Character sums over reduced fractions | Proved, with an explicit finite strengthening |
 | Proposition 8.1 | Exceptional set estimate | Both counts proved via New.grh, with a smaller bound |
 | Lemma 10.1 | Hybrid short moment | Stronger inequality proved via New.grh |
-| Theorem 12.1 | Fractional moments | Hölder and the smooth lower bound proved, final range pending |
+| Theorem 12.1 | Fractional moments | Proved via New.grh for every fixed k ≥ 2 |
 | Corollary 12.2 | First moments | Open |
 | Proposition 12.3 | Gaussian moments | Proved uniformly in the full range for both primitive parities |
 
 ## Analytic inputs
 
-[PrimeResults.lean](../PrimeResults.lean) supplies the nonvanishing theorem to the bridge. Its declarations theorem_1_1, theorem_1_2, theorem_1_3, corollary_1_4, near_explicit, theorem_1_5, moving_intervals, proposition_2_1, proposition_8_1, short_mixed and lemma_10_1 use only the standard Lean axioms. The lower-level files retain the explicit statements of every estimate used in this alternative proof. The original paper proves these results without invoking Dirichlet GRH.
+[PrimeResults.lean](../PrimeResults.lean) supplies the nonvanishing theorem to the bridge. Its declarations theorem_1_1, theorem_1_2, theorem_1_3, corollary_1_4, near_explicit, theorem_1_5, moving_intervals, proposition_2_1, proposition_8_1, short_mixed, lemma_10_1 and theorem_12_1 use only the standard Lean axioms. The lower-level files retain the explicit statements of every estimate used in this alternative proof. The original paper proves these results without invoking Dirichlet GRH.
 
 ## Conventions
 
@@ -130,3 +130,4 @@ All declarations below are in the namespace PrimeVariance. The positive integer 
 * [Radical.lean](../PrimeVariance/Radical.lean) and [PhaseModel.lean](../PrimeVariance/PhaseModel.lean) establish prime support and finite orthogonality for the ratios. [DoubleDivisors.lean](../PrimeVariance/DoubleDivisors.lean), [PhaseWeights.lean](../PrimeVariance/PhaseWeights.lean), [PhaseInversion.lean](../PrimeVariance/PhaseInversion.lean) and [PhaseBand.lean](../PrimeVariance/PhaseBand.lean) identify the model with the polynomial on the original smooth band, with a finite frequency cutoff. [PhaseCharacter.lean](../PrimeVariance/PhaseCharacter.lean) proves the exact transformation on the character side with its Gauss factor.
 * [RatioTable.lean](../PrimeVariance/RatioTable.lean) and [RatioPower.lean](../PrimeVariance/RatioPower.lean) collect repeated products by equality in the rational numbers. [ShortRatio.lean](../PrimeVariance/ShortRatio.lean) proves Gaussian.short_moment. The error for the truncated character moment is bounded by the truncated model moment times $(PJ)^k q^{-1+\varepsilon}$ whenever the conclusion of Lemma 6.1 holds.
 * [PhaseTail.lean](../PrimeVariance/PhaseTail.lean), [PacketBound.lean](../PrimeVariance/PacketBound.lean) and [PhaseTransfer.lean](../PrimeVariance/PhaseTransfer.lean) give the full moment comparison before passage to the limit. [MomentRange.lean](../PrimeVariance/MomentRange.lean) checks the exponents and the admissible region. [MomentLimit.lean](../PrimeVariance/MomentLimit.lean) proves Gaussian.proposition_12_3. Neither the prime-twist estimate nor the half-plane nonvanishing proof is used here.
+* [FractionalHolder.lean](../PrimeVariance/FractionalHolder.lean) and [Plateau.lean](../PrimeVariance/Plateau.lean) give the dual estimate and the real smoothing. [FractionalWeights.lean](../PrimeVariance/FractionalWeights.lean) uses the subset estimate to compute the lower bound. [FractionalScale.lean](../PrimeVariance/FractionalScale.lean) and [Fractional.lean](../PrimeVariance/Fractional.lean) give Theorem 12.1 with the stated constant and uniformity.

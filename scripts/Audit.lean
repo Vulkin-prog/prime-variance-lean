@@ -256,3 +256,10 @@ import PrimeResults
 #print axioms PrimeVariance.Fractional.plateau_pairing
 #print axioms PrimeVariance.Fractional.plateau_for
 #print axioms PrimeVariance.Fractional.fractional_test
+#print axioms PrimeVariance.Fractional.height_range
+#print axioms PrimeVariance.Fractional.edge_identity
+#print axioms PrimeVariance.Fractional.common_range
+#print axioms PrimeVariance.Fractional.lower_squared
+#print axioms PrimeVariance.Fractional.root_lower
+#print axioms PrimeVariance.Fractional.lower
+#print axioms PrimeVariance.theorem_12_1

@@ -33,3 +33,4 @@ public import PrimeVariance.ShortRatio
 public import PrimeVariance.MomentLimit
 public import PrimeVariance.Plateau
 public import PrimeVariance.FractionalWeights
+public import PrimeVariance.Fractional

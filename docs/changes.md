@@ -439,3 +439,5 @@ The other test $\Phi$ approximates $f$ in squared norm to accuracy $a$. Combinin
 $$\left((k!)^{1/(2k)}\,\|A\|_{p_k}\right)^2\ \ge\ XH\,(\|f\|_2^2-6a)$$
 
 once the width is large enough and the mixed and even moment ranges overlap. The argument does not divide by the norm of either test. See Fractional.fractional_test.
+
+For $H=(h_k-\zeta)\log X$, the identity $(P^2/Y)^k=qX^{-2k\zeta}$ holds exactly. One may take $\lambda=\min(\zeta,1/2)$ and use a slack of $X^{\min(\zeta,\eta\delta/4)}$ in the mixed estimate. Taking $0<\zeta\le\delta/2$ and then absorbing the two losses gives the same leading coefficient as Theorem 12.1.

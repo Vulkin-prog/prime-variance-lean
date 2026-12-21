@@ -77,5 +77,10 @@ theorem near_explicit {η : ℝ} (hh : 0 < η) (hu : η ≤ 1/18) :
         η/2*X*Real.log X ≤ V q X :=
   Exc.near_explicit (theorem_1_3 Exc.unitCut_bv) hh hu
 
+/-- Theorem 12.1 for each fixed exponent and both parities. -/
+theorem theorem_12_1 {k : ℕ} (hk : 2 ≤ k) (hf : BoundedVariationOn f (Set.Icc 0 2)) :
+    Fractional.Lower k f :=
+  Fractional.lower uniform_prime_twists hk hf
+
 end
 end PrimeVariance
