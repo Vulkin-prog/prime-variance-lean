@@ -29,6 +29,6 @@ The check builds the library and prints the axioms of selected results.
 
 [Character.lean](PrimeVariance/Character.lean) proves Parseval with the principal character removed, and [Primitive.lean](PrimeVariance/Primitive.lean) proves the exact conductor and parity projection in (3.1).
 
-[Coverage](docs/coverage.md) tracks which results are proved and which analytical inputs are still needed. [Research notes](docs/changes.md) record changes to arguments, corrections and obstacles relative to the published version.
+[The mass of the closed band](PrimeVariance/BandError.lean) differs from its logarithmic width by a bounded amount. The proof uses a finite convolution identity.\n\n[Coverage](docs/coverage.md) tracks which results are proved and which analytical inputs are still needed. [Research notes](docs/changes.md) record changes to arguments, corrections and obstacles relative to the published version.
 
 The Lean development and documentation are licensed under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) for attribution. The [published paper](https://doi.org/10.5281/zenodo.25442185) has its own CC BY 4.0 licence.

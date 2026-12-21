@@ -10,3 +10,5 @@ public import PrimeVariance.FiniteMixed
 public import PrimeVariance.ShiftInterval
 public import PrimeVariance.Hybrid
 public import PrimeVariance.MixedMoment
+public import PrimeVariance.BandError
+public import PrimeVariance.Signal

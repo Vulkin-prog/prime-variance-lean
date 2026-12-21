@@ -82,3 +82,8 @@ All declarations below are in the namespace PrimeVariance. The positive integer 
 * [PrimeBridge.lean](../PrimeBridge.lean) proves Mixed.uniform_of_nonvanishing. It imports the analytic bridge from [ErdosGRH](../ErdosGRH/NOTICE) and takes Dirichlet nonvanishing to the right of $1/2$ as a hypothesis.
 * [Hybrid.lean](../PrimeVariance/Hybrid.lean) proves Mixed.UniformTwists.hybrid. It applies to arbitrary subsets of nonprincipal characters at the indicated moduli. It uses only the first term in the estimate of Lemma 10.1.
 * [BandGap.lean](../PrimeVariance/BandGap.lean) and [PowerLoss.lean](../PrimeVariance/PowerLoss.lean) give the simultaneous power saving at all interval origins. [Pairing.lean](../PrimeVariance/Pairing.lean) restores complex conjugation and identifies the original test. [MixedMoment.lean](../PrimeVariance/MixedMoment.lean) proves Mixed.UniformTwists.full and Mixed.UniformTwists.short. The former gives the normalized statement of Proposition 2.1 for every $\varepsilon>0$ with error at most $X^{1-\lambda+\varepsilon}$.
+
+## The logarithmic mass and the diagonal
+
+* [BandIdentity.lean](../PrimeVariance/BandIdentity.lean), [BandFormula.lean](../PrimeVariance/BandFormula.lean) and [BandError.lean](../PrimeVariance/BandError.lean) prove band_asymptotic with one absolute error bound for every $1\le P_0\le P$.
+* [Signal.lean](../PrimeVariance/Signal.lean) proves Mixed.arithmetic_signal, reducing the diagonal to an ordinary weighted prime sum with error at most $2PK^2$ for a test weight bounded by $K$.

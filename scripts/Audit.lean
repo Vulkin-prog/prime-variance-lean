@@ -70,3 +70,8 @@ import PrimeBridge
 #print axioms PrimeVariance.Mixed.UniformTwists.pairing
 #print axioms PrimeVariance.Mixed.UniformTwists.full
 #print axioms PrimeVariance.Mixed.UniformTwists.short
+#print axioms PrimeVariance.BandEstimate.identity
+#print axioms PrimeVariance.BandEstimate.formula
+#print axioms PrimeVariance.BandEstimate.error_summable
+#print axioms PrimeVariance.band_asymptotic
+#print axioms PrimeVariance.Mixed.arithmetic_signal

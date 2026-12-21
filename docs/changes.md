@@ -243,3 +243,21 @@ $$
 The second inequality gives both $PH\le q$ and $\sqrt X\,P\sqrt{Z/q}\,H\le Z$. The lower bound forces $P\ge 1$ and hence $XH\le qZ$, which absorbs the diagonal corrections. After division by $q$, **Mixed.UniformTwists.pairing** gives an error bounded by $ZX^{-\lambda+\varepsilon}$ for arbitrary fixed $\varepsilon>0$.
 
 For $Z=X$ the range is exactly the one in Proposition 2.1. In §11, $PH\le Z/R$, $R^3\ge XZ$ and $R\le q$ imply the new upper bound. In particular the term $X^{3/5}$ in the definition of $R$ is unnecessary for this mixed sum under the prime estimate. The variance conclusion also needs the cost of the translated test and the estimates on the diagonal.
+
+### A finite proof of the band mass in §2
+
+Write $h(y)=\sum_{m\le y}1/m$. For $X\ge1$ the formula in **BandEstimate.formula** is
+
+$$
+\sum_{\substack{n\le X\\n\ {\rm squarefree}}}\frac{1}{\varphi(n)}
+=
+\sum_{\substack{d\le X\\d\ {\rm squarefree}}}
+\frac{1}{d\varphi(d)}\sum_{k\mid d}\mu(k)h(X/(dk)).
+$$
+
+To see the identity, collect terms with $dkm=n$ and multiply by $n$. For a fixed squarefree $d\mid n$ and $k\mid d$, the condition $dk\mid n$ is equivalent to $k^2\mid n$. Thus the local factor at each $p\mid n$ is
+$1+(1-p\mathbf{1}_{p^2\mid n})/(p-1)$. This vanishes if $p^2\mid n$ and equals $p/(p-1)$ otherwise.
+
+Replace $h(X/(dk))$ by $\log X$. Only $d=1$ survives. The total absolute error is bounded by the convergent sum of $\tau(d)^2(1+2\log d)/d^2$. Subtract at the two endpoints and account for a possible term at the lower endpoint, at most one. This proves the claimed uniform $O(1)$ without extending a Dirichlet series.
+
+For the diagonal, the sharp Ramanujan summand equals $1/\varphi(d)$ on units and has modulus at most one everywhere. Charging the excluded prime powers separately for each $d$ works also for intervals not starting at zero.
