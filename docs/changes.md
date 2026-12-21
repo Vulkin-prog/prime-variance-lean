@@ -716,3 +716,9 @@ $$
 \left(D\sqrt X+\sqrt D\,X^{4/5}\sqrt{Z/X}+Z\right).
 $$
 The endpoints $S,2S$ are both allowed. For the finite grid take $L=\lceil(2X)^{10}\rceil$. Each dyadic group of frequencies inside $[-J,J]$ costs at most $8\min(Z/X,1/J)$ times the sum over that whole window. The middle term follows from $J\min(Z/X,1/J)^2\le Z/X$. The total error of the cutoff over a retained box is absorbed by the first term. There are at most logarithmically many frequency groups. Only then do we restore the weight using a single majorant for the variation across the family. See [Height.lemma_10_1](../PrimeVariance/DirectHybrid.lean) and [Height.uniform_band](../PrimeVariance/WindowStatement.lean). Neither proof imports the nonvanishing library.
+
+### Translated character sums in Section 11
+
+The same partial summation can replace Fourier separation for both signs in the short interval. For a finite monotone sequence of sample points, clamping the arguments to $[-1,3]$ bounds the variation of $\Phi$ by $4C$ and of $\Phi(\cdot)-\Phi(\cdot+u)$ by $4C|u|$ when $|u|\le1$. Here $C$ bounds both the first and second derivatives. Only the support in $(0,1]$ is used. Consecutive terms have $|u|=1/Z$. Summing their costs and the final boundary term costs at most $20C$ times a common bound for the supremum and variation of the sampled weight.
+
+In particular the Pólya–Vinogradov estimate for each divided lattice is uniform in the centre and the mesh. The replacement of the actual strip by a symmetric box is an equality before partial summation. The short strip is kept for small conductors. [BandSavings.lean](../PrimeVariance/BandSavings.lean) checks separately how the two pieces of the threshold control the first two terms of the hybrid estimate.

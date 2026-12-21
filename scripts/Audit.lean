@@ -495,3 +495,12 @@ import PrimeResults
 #print axioms PrimeVariance.Height.window_eventually
 #print axioms PrimeVariance.Height.uniform_band
 #print axioms PrimeVariance.Height.lemma_10_1
+#print axioms PrimeVariance.Height.translated_prefix
+#print axioms PrimeVariance.Height.variation_data
+#print axioms PrimeVariance.Height.VariationData.edges
+#print axioms PrimeVariance.Height.short_cost
+#print axioms PrimeVariance.Height.short_prefix
+#print axioms PrimeVariance.Height.short_pair
+#print axioms PrimeVariance.Height.short_lift
+#print axioms PrimeVariance.Height.hybrid_saving
+#print axioms PrimeVariance.Height.short_price

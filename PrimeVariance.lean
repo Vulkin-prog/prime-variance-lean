@@ -69,3 +69,4 @@ public import PrimeVariance.WindowBox
 public import PrimeVariance.WindowHeathBrown
 public import PrimeVariance.IntervalModes
 public import PrimeVariance.DirectHybrid
+public import PrimeVariance.BandSavings
