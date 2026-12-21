@@ -15,7 +15,7 @@ The check builds the library and prints the axioms of selected results.
 
 ## Results
 
-**Proposition 2.1 and Lemma 10.1 have proofs under an explicit analytic hypothesis.** [The mixed estimate](PrimeVariance/MixedMoment.lean) gives a saving of any power below the slack in the band. [PrimeBridge.lean](PrimeBridge.lean) gives a separate route from Dirichlet nonvanishing to uniform prime estimates. [Hybrid.lean](PrimeVariance/Hybrid.lean) uses them to obtain the first term alone in Lemma 10.1.
+**[Theorem 1.2](PrimeVariance/Conductor.lean), Proposition 2.1 and Lemma 10.1 have proofs under an explicit analytic hypothesis.** [The mixed estimate](PrimeVariance/MixedMoment.lean) gives a saving of any power below the slack in the band. [PrimeBridge.lean](PrimeBridge.lean) gives a separate route from Dirichlet nonvanishing to uniform prime estimates. [Hybrid.lean](PrimeVariance/Hybrid.lean) uses them to obtain the first term alone in Lemma 10.1.
 
 **Proposition 2.2 is proved.** [The cost of the test](PrimeVariance/Cost.lean) is bounded by $XH_I\|\Phi\|_2^2 + X^{1-\lambda+\varepsilon}$ for every fixed $\varepsilon>0$ and all sufficiently large $X$, uniformly on the full band of §2. The same estimate holds for arbitrary squarefree subsets, with the corresponding mass. Lemma 6.1 supplies the second moment bound.
 

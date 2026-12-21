@@ -5,7 +5,7 @@ Numbering follows the [published v1](https://doi.org/10.5281/zenodo.25442185). A
 | Result | Claim | Status |
 | --- | --- | --- |
 | Theorem 1.1 | Lower bound at one modulus | Exact change of centre and Parseval proved. Main lower bound open |
-| Theorem 1.2 | Primitive characters of either parity | Orthogonality and family counts proved. Lower bound open |
+| Theorem 1.2 | Primitive characters of either parity | Lower bound derived under Dirichlet nonvanishing |
 | Theorem 1.3 | Exceptional moduli | Open |
 | Corollary 1.4 | Positive bound below the two-thirds threshold | Open |
 | Theorem 1.5 | Short interval variance | Open |
@@ -90,3 +90,4 @@ All declarations below are in the namespace PrimeVariance. The positive integer 
 * [Riemann.lean](../PrimeVariance/Riemann.lean) and [PrimeMass.lean](../PrimeVariance/PrimeMass.lean) treat real endpoints and arbitrary bounded variation weights. Mixed.Grid.signal accepts a separate bound for the untwisted prime sums.
 * [Approx.lean](../PrimeVariance/Approx.lean) proves approximation by smooth functions with compact support strictly inside the interval. [Projection.lean](../PrimeVariance/Projection.lean) proves the exact residual-square identity.
 * [FamilyScale.lean](../PrimeVariance/FamilyScale.lean) and [MainPairing.lean](../PrimeVariance/MainPairing.lean) account for the actual number of primitive characters of each parity. Mixed.UniformTwists.main derives the main term of §7 from the prime estimate. Mixed.main_project is the implication from this main term and the test cost to a lower bound with explicit losses.
+* [Width.lean](../PrimeVariance/Width.lean) fixes the power loss and accounts for the uniform error. [CoreLower.lean](../PrimeVariance/CoreLower.lean) applies Proposition 2.2 at the initial origin. [Conductor.lean](../PrimeVariance/Conductor.lean) proves Mixed.UniformTwists.conductor, the exact lower bound in Theorem 1.2 from the explicit estimate on individual prime twists.

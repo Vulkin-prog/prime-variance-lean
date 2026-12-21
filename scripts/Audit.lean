@@ -83,3 +83,8 @@ import PrimeBridge
 #print axioms PrimeVariance.Mixed.large_range
 #print axioms PrimeVariance.Mixed.UniformTwists.main
 #print axioms PrimeVariance.Mixed.main_project
+#print axioms PrimeVariance.Mixed.choose_width
+#print axioms PrimeVariance.Mixed.conditional_lower
+#print axioms PrimeVariance.Mixed.cost_initial
+#print axioms PrimeVariance.Mixed.conductor_of_pairing
+#print axioms PrimeVariance.Mixed.UniformTwists.conductor
