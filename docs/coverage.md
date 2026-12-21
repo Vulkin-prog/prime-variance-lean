@@ -11,7 +11,7 @@ Numbering follows the [published v1](https://doi.org/10.5281/zenodo.25442185). A
 | Theorem 1.5 | Short interval variance | Open |
 | Proposition 2.1 | Mixed moment | Open |
 | Proposition 2.2 | Test function cost | Open |
-| Lemma 4.1 | Large sieve | Open |
+| Lemma 4.1 | Large sieve | Proved for the operator and its adjoint |
 | Lemma 5.1 | Paired moment | Open |
 | Lemma 6.1 | Character sums over reduced fractions | Proved, with an explicit finite strengthening |
 | Proposition 8.1 | Exceptional set estimate | Open |
@@ -36,3 +36,10 @@ All declarations below are in the namespace PrimeVariance. The positive integer 
 * [Fractions.lean](../PrimeVariance/Fractions.lean) proves the congruence and signed counting steps in FractionBox.fiber_bound and FractionBox.offdiag_hits.
 * [GramBound.lean](../PrimeVariance/GramBound.lean) gives gram_error_le for any family of characters.
 * [FractionMoment.lean](../PrimeVariance/FractionMoment.lean) proves FractionBox.second_moment, FractionBox.second_moment_mean and lemma_6_1. The proof uses no analytic hypotheses.
+
+## Lemma 4.1
+
+* [Phase.lean](../PrimeVariance/Phase.lean) and [SieveNorm.lean](../PrimeVariance/SieveNorm.lean) prove finite orthogonality, transposition, and the adjoint inequality.
+* [Grid.lean](../PrimeVariance/Grid.lean) and [Farey.lean](../PrimeVariance/Farey.lean) prove the additive large sieve and the spacing of reduced residues.
+* [Gauss.lean](../PrimeVariance/Gauss.lean) uses Mathlib's primitive Gauss sum identities to prove multiplicative_to_additive.
+* [LargeSieve.lean](../PrimeVariance/LargeSieve.lean) proves lemma_4_1 in both directions with the same explicit constant for arbitrary restricted families.

@@ -50,3 +50,19 @@ Parametrise these three sides by distance along the boundary, starting at the mi
 ### Passing to the moment
 
 For a fixed row $i$, the positive copy of $x_i$ accounts for at least one of the points. The sum of both multiplicities over $j\ne i$ is therefore at most $4UJ/r$. In (3.1), use $|\mu|\le1$ and $\varphi(r)\le r$. The sum of the absolute values of the off-diagonal entries in each row is at most $2UJ\tau(q)$. The diagonal is exactly $|F|$. The kernel has symmetric absolute values, so $2|c_i c_j|\le |c_i|^2+|c_j|^2$ gives the finite bound. This proof includes the case when the two signs agree modulo $r$.
+
+## §4 · A discrete large sieve with a fixed factor
+
+**Proved in Lean.** For arbitrary subsets of the primitive characters with moduli $sa$, where $1\le s\le 2S$ and $a\mid e$, **lemma_4_1** gives the constant $28M+16S^2 e$ for (4.1) and the adjoint. The original proof uses a derivative and integrals over arcs. A finite alternative suffices for the rational frequencies that occur here. The numerical constant is larger.
+
+Suppose $x_i$ have common denominator $L$ and circular spacing at least $1/B$. Set $A=\lceil 6M+B\rceil$ and $N=AL$. After moving the frequencies of a polynomial to $[0,M]$, multiply its adjoint sum at $m$ by
+
+$$
+\sum_{0\le h<L} e(mh/N).
+$$
+
+All terms have real part at least $1/2$. The new frequencies $x_i+h/N$ are distinct modulo 1 and lie on the grid of denominator $N$. After extending the nonnegative sum of squares to a full period, orthogonality gives $NL\sum_i |b_i|^2$. Dividing by $L^2/4$ leaves the bound $4A\le 28M+4B$ for $M\ge1$. Finite duality gives the direct inequality as well.
+
+Two reduced fractions with denominators $sa$ and $s'a$ have a common denominator $ss'a\le 4 S^2 e$. One may therefore take $B=4 S^2 e$. For a primitive character the Gauss sum has absolute value $\sqrt{sa}$. After the Gauss expansion, extending the sum to all characters and using Parseval costs a factor $\varphi(sa)/(sa)\le1$. This keeps the linear dependence on $e$.
+
+The intermediate result **LargeSieve.sieve** allows any injectively indexed list of moduli such that each pair, including equal pairs, has some common multiple at most $B$.

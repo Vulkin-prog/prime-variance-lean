@@ -8,3 +8,6 @@ import PrimeVariance
 #print axioms PrimeVariance.Spacing.rectangle
 #print axioms PrimeVariance.FractionBox.second_moment
 #print axioms PrimeVariance.lemma_6_1
+#print axioms PrimeVariance.Grid.additive
+#print axioms PrimeVariance.multiplicative_to_additive
+#print axioms PrimeVariance.lemma_4_1
