@@ -296,7 +296,7 @@ If the target $M$ is at most $EK$ and $1<q/T$ with $T\ge K^3$, it suffices to pr
 ### Translated tests and the range of Theorem 1.5
 
 Write $T=x/Z$, $Y=Z/q$ and $D=X^\lambda$. With $0\le x\le 2X$ the second moment of the translated test is at most
-$Z(H_I\|\Phi\|_2^2+X^{-\lambda/10})$ for sufficiently large $X$ whenever $YD^2\le P$, $PD\le\sqrt Z$ and the squarefree support lies inside $[YD^2,P]$. This estimate is independent of the prime sum argument.
+$Z(H_I\|\Phi\|_2^2+X^{-\lambda/10})$ for sufficiently large $X$ for $q\le Z\le X$, $q\not\equiv2\pmod4$, whenever $YD^2\le P$, $PD\le\sqrt Z$ and the squarefree support lies inside $[YD^2,P]$. This estimate is independent of the prime sum argument.
 
 For the proof put $F(t)=\Phi(t-T)+\sigma\Phi(-t-T)$ and $W=\widehat F$. Plancherel gives
 
@@ -315,3 +315,13 @@ $$
 $$
 
 The resulting bound holds for every $0\le x\le 2X-Z$ and $(XZ)^{1/3} X^\delta\le q\le Z\le X$, for the complex empirical variance and each available primitive parity. In the example $Z=X^{4/5}$ and $q=X^{5/8+o(1)}$, the coefficient of $Z\log X$ for the unit weight increases from $1/40$ to $3/80$. This is an extension of the published theorem. It does not assert optimality.
+
+### Nonprincipal conductors in §8
+
+For each fixed $e\mid d$, $a\mid e$ and cofactor $t$, group the nonzero shifts by sign and by $h=(k,et)$. Since $(l,hr)=(l,kr)$ for $l\mid et$, all factors coming from $e$ and $t$ outside the character depend only on $h,r$. The restriction $(k,et)=h$ is a linear combination of divisibility conditions $gh\mid k$ with $g\mid et/h$.
+
+For a nonprincipal primitive character modulo $m$, remove complete periods from the resulting progression sum. Its second moment over these characters is at most $32mH$ before taking the combination, for any positive prefix of length at most $H$. This removes the quadratic term in $H$ when $H$ exceeds $m$.
+
+For the smooth weight apply finite partial summation successively in the prime variable, in $r$ and in $k$. The mixed differences of $W(\pm kr/X)$ are controlled by two bounded derivatives when $RH\le8X$. The first partial summation uses one additional derivative and the variation of $f$. This separates the variables without a three-dimensional Fourier integral. Lemma 4.1 in the adjoint direction applies to the whole set of $s$ at once. The remaining conductor sum costs $\sum_{s\le P}1/s$.
+
+With a prime prefix bound $B$ and a common arithmetic and smoothness bound $K$, Mixed.Exc.Data.squared gives the explicit estimate $96\,000\,000 K^{19}B^2 H(R+P^2)$ for the sum of squares in $r\le R$ of the nonprincipal remainder at each fixed $e$. Mixed.Exc.Data.remove_principal controls the other part pointwise.

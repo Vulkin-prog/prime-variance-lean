@@ -99,3 +99,8 @@ All declarations below are in the namespace PrimeVariance. The positive integer 
 * [Translation.lean](../PrimeVariance/Translation.lean) and [ShiftSupport.lean](../PrimeVariance/ShiftSupport.lean) locate the three possible frequency windows by autocorrelation. [Peaks.lean](../PrimeVariance/Peaks.lean) and [ShiftError.lean](../PrimeVariance/ShiftError.lean) count nonzero products in the windows and give a coprime sampling bound for each step.
 * [ShiftDiagonal.lean](../PrimeVariance/ShiftDiagonal.lean) and [ShiftCost.lean](../PrimeVariance/ShiftCost.lean) prove Cost.translated_subset with power saving. [ShortCore.lean](../PrimeVariance/ShortCore.lean) proves Mixed.moving_of_pairing, including the passage to induced characters.
 * [ShortVariance.lean](../PrimeVariance/ShortVariance.lean) gives Parseval for complex weights. [ShortWidth.lean](../PrimeVariance/ShortWidth.lean) computes the width and compares it with the original. [Short.lean](../PrimeVariance/Short.lean) gives both Mixed.UniformTwists.extended and Mixed.UniformTwists.interval. The implication from the extension to the published result is Mixed.ExtendedShort.original.
+
+## Proposition 8.1
+
+* [Periods.lean](../PrimeVariance/Periods.lean) and [Adjoint.lean](../PrimeVariance/Adjoint.lean) prove the character estimates. [Regular.lean](../PrimeVariance/Regular.lean), [Columns.lean](../PrimeVariance/Columns.lean), [Sweep.lean](../PrimeVariance/Sweep.lean) and [Sections.lean](../PrimeVariance/Sections.lean) separate the weights.
+* [LocalWeights.lean](../PrimeVariance/LocalWeights.lean) proves the factorisation Mixed.Exc.term_packet. [Remainder.lean](../PrimeVariance/Remainder.lean) proves Mixed.Exc.Data.squared and Mixed.Exc.Data.remove_principal with the prefix estimate explicit.

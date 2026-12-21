@@ -18,3 +18,4 @@ public import PrimeVariance.Conductor
 public import PrimeVariance.Individual
 public import PrimeVariance.ShortCore
 public import PrimeVariance.Short
+public import PrimeVariance.Remainder

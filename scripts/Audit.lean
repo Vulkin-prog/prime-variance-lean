@@ -111,3 +111,15 @@ import PrimeBridge
 #print axioms PrimeVariance.Mixed.short_admissible
 #print axioms PrimeVariance.Mixed.UniformTwists.extended
 #print axioms PrimeVariance.Mixed.UniformTwists.interval
+#print axioms PrimeVariance.Mixed.Exc.primitive_prefix
+#print axioms PrimeVariance.Mixed.Exc.primitive_gate
+#print axioms PrimeVariance.Mixed.Exc.Column.bound
+#print axioms PrimeVariance.Mixed.Exc.adjoint
+#print axioms PrimeVariance.Mixed.Exc.Dual.sieve
+#print axioms PrimeVariance.Mixed.Exc.regular_shifts
+#print axioms PrimeVariance.Mixed.Exc.Regular.columns
+#print axioms PrimeVariance.Mixed.Exc.Dual.smooth
+#print axioms PrimeVariance.Mixed.Exc.term_packet
+#print axioms PrimeVariance.Mixed.Exc.Data.side_bound
+#print axioms PrimeVariance.Mixed.Exc.Data.squared
+#print axioms PrimeVariance.Mixed.Exc.Data.remove_principal
