@@ -43,3 +43,4 @@ public import PrimeVariance.PrimitivePrefix
 public import PrimeVariance.SmoothPrefix
 public import PrimeVariance.UniformShifts
 public import PrimeVariance.ConductorFamily
+public import PrimeVariance.ConductorTotal

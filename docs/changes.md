@@ -507,3 +507,7 @@ $$
 $$
 
 The quantity $K$ absorbs the logarithm, the weight constants and a small divisor loss. The normalized estimate `Vaughan.Band.pairing_scaled` retains the linear factor for a difference of two translates. Both theorems use only elementary and large sieve estimates for the prime sums.
+
+The arithmetic conditions in §3 can be reinserted on the full signed interval of shifts. For $r=q/d$ this interval is $0<|k|\le 4X/r$. Its two sides are treated together. The shift $k=0$ makes no contribution on extending the sum when the conductor exceeds one. A gcd condition on $k$ is then a finite Möbius combination of conditions $l\mid k$. Each contributes a short sum at scale $H/l$ with an extra character value of absolute value at most one. Partial summation costs at most four times the bound on the magnitude and variation of the sampled prime weight.
+
+For $T=2X$ and $Y=X/q$ we use $P_0\ge YR^{16}$. When $d\le R^8$ and $S\le R^2$ the factor $e(2S)^2$ of the elementary small-conductor estimate is at most $4R^{12}$. The principal conductor is estimated separately for all $d$. After summing all dyadic ranges and the two local divisors the bound on the expanded cell sum for fixed $d,e$ is $32dK^{27}T/R$.

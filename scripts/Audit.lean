@@ -318,3 +318,13 @@ import PrimeResults
 #print axioms PrimeVariance.Vaughan.Band.tests
 #print axioms PrimeVariance.Vaughan.Band.pairing_le
 #print axioms PrimeVariance.Vaughan.Band.pairing_scaled
+#print axioms PrimeVariance.Vaughan.Shifts.edges
+#print axioms PrimeVariance.Vaughan.box_multiples
+#print axioms PrimeVariance.Vaughan.gate_multiples
+#print axioms PrimeVariance.Vaughan.cellWeight_eq
+#print axioms PrimeVariance.Vaughan.Band.cost
+#print axioms PrimeVariance.Vaughan.cost_term
+#print axioms PrimeVariance.Vaughan.Setting.large_band
+#print axioms PrimeVariance.Vaughan.Setting.dyadic_bound
+#print axioms PrimeVariance.Vaughan.Setting.combined
+#print axioms PrimeVariance.Vaughan.Setting.expansion
