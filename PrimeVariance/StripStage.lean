@@ -70,7 +70,7 @@ theorem mass (hz : 1 ≤ Z) (hzx : Z ≤ X) :
   · rw [sum_const,nsmul_eq_mul]
     exact mul_le_mul_of_nonneg_right (by simpa only [one_mul] using hg.card) (sq_nonneg _)
 
-theorem setting (g : Gap q X Z H P₀ P) (hr : 1 ≤ R) (hu : R^16 ≤ H)
+theorem setting (g : Gap q X Z H P₀ P) (hr : 1 ≤ R) (hu : R^3 ≤ H)
     (hp : P*H ≤ Z / shortThreshold X Z)
     (hi : Support I b P₀ P K) (hd : r ∈ q.divisors) :
     Strip X Z (Z/q) K R P₀ P A (↑(q/r)) r I b (sample φ X Z) Φ := by
@@ -90,7 +90,7 @@ theorem setting (g : Gap q X Z H P₀ P) (hr : 1 ≤ R) (hu : R^16 ≤ H)
     h.cutoff,h.variation,h.samples hz g.height,h.mass hz g.height⟩
 
 theorem finite (g : Gap q X Z H P₀ P) (hr : 1 ≤ R)
-    (hu : R^16 ≤ H) (hp : P*H ≤ Z / shortThreshold X Z)
+    (hu : R^3 ≤ H) (hp : P*H ≤ Z / shortThreshold X Z)
     (hi : Support I b P₀ P K) (σ : Sign) :
     ‖discrepancy q σ (interval X Z) (sample φ X Z) (translate Φ X Z) I b‖ ≤
       q * K^2 * (P*K^8*(6*(Z/q)) + 72*K^193*Z/R) + 2*(2*X)*K^6 := by
@@ -123,7 +123,7 @@ theorem finite (g : Gap q X Z H P₀ P) (hr : 1 ≤ R)
 
 end StripStage
 
-theorem finite_strip_cost (g : Gap q X Z H P₀ P) (hr : 1 ≤ R) (hu : R^16 ≤ H)
+theorem finite_strip_cost (g : Gap q X Z H P₀ P) (hr : 1 ≤ R) (hu : R^3 ≤ H)
     (hk : 4096 ≤ K) :
     q * K^2 * (P*K^8*(6*(Z/q)) + 72*K^193*Z/R) + 2*(2*X)*K^6 ≤
       q * Z * (K^196/R) := by
@@ -132,7 +132,7 @@ theorem finite_strip_cost (g : Gap q X Z H P₀ P) (hr : 1 ≤ R) (hu : R^16 ≤
   have hq := g.qpos
   have hh := zero_lt_one.trans_le hr
   have hK : 1 ≤ K := by linarith
-  have hrh := (le_self_pow₀ hr (by decide : 16 ≠ 0)).trans hu
+  have hrh := (le_self_pow₀ hr (by decide : 3 ≠ 0)).trans hu
   have hpr : P*R ≤ q := (mul_le_mul_of_nonneg_left hrh (zero_le_one.trans g.Pge)).trans g.Ple
   have hqr : X*R ≤ q*Z := (mul_le_mul_of_nonneg_left hrh hx.le).trans g.diagonal
   have hsum : 6*K^10 + 72*K^195 + 4*K^6 ≤ K^196 := by

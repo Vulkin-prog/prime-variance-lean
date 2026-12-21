@@ -514,3 +514,11 @@ import PrimeResults
 #print axioms PrimeVariance.Height.Strip.expansion
 #print axioms PrimeVariance.Height.StripStage.finite
 #print axioms PrimeVariance.Height.finite_strip_cost
+#print axioms PrimeVariance.Height.residue_card
+#print axioms PrimeVariance.Height.primitive_mean
+#print axioms PrimeVariance.Height.scalar_sharp
+#print axioms PrimeVariance.Height.partner_sharp
+#print axioms PrimeVariance.Height.small_dyad
+#print axioms PrimeVariance.Height.strip_pairing
+#print axioms PrimeVariance.Height.strip_average
+#print axioms PrimeVariance.Height.short_mixed

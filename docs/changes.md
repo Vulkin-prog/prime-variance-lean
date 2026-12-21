@@ -722,3 +722,17 @@ The endpoints $S,2S$ are both allowed. For the finite grid take $L=\lceil(2X)^{1
 The same partial summation can replace Fourier separation for both signs in the short interval. For a finite monotone sequence of sample points, clamping the arguments to $[-1,3]$ bounds the variation of $\Phi$ by $4C$ and of $\Phi(\cdot)-\Phi(\cdot+u)$ by $4C|u|$ when $|u|\le1$. Here $C$ bounds both the first and second derivatives. Only the support in $(0,1]$ is used. Consecutive terms have $|u|=1/Z$. Summing their costs and the final boundary term costs at most $20C$ times a common bound for the supremum and variation of the sampled weight.
 
 In particular the Pólya–Vinogradov estimate for each divided lattice is uniform in the centre and the mesh. The replacement of the actual strip by a symmetric box is an equality before partial summation. The short strip is kept for small conductors. [BandSavings.lean](../PrimeVariance/BandSavings.lean) checks separately how the two pieces of the threshold control the first two terms of the hybrid estimate.
+
+### A quantitative saving in the short mixed estimate
+
+[Height.short_mixed](../PrimeVariance/StripMixed.lean) gives $Z X^{-\kappa}$ for **every** $\kappa<\lambda/3$ after division by the exact size of the parity family. This includes arbitrary squarefree test supports in the prescribed band with the logarithmic coefficient bound. Section 11 asked for some positive exponent. No estimate on zeros or on prime counts is used here.
+
+The improvement over the first implementation (commit e13d5a9) is in the treatment of small conductors. In [ResidueMean.lean](../PrimeVariance/ResidueMean.lean) apply primitive orthogonality a second time before taking the trivial bound for the prime weights. For $m\le 2Z$, and either sign, this gives
+$$
+\sum_{X<n\le X+Z}\left|\sum_{\chi\bmod m}^{*}\chi(\pm n)\overline{\chi(w)}\right|
+\le \sum_{d\mid m} d\left(\frac{\#((X,X+Z]\cap\mathbb N)}d+1\right)
+\le 5Z\tau(m).
+$$
+Indeed, the possible indices in each residue class occupy different blocks of length $d$. The estimate is independent of the location of $w$. The sum of the scalar factors over the remaining partner is bounded by $X^{o(1)}/P_0$. Thus the price after summing the conductor factor is linear in the scale $S$, instead of quadratic with an extra fixed divisor.
+
+Set $R=X^{\lambda/3}$ here (an auxiliary saving, distinct from the threshold called $R$ in the paper). For $Se<R^2$ the new estimate pays at most $S/R^3$ up to subpower factors, and $ia\le 2Se\le 2Z$ as required. Otherwise the final term of the hybrid estimate saves $1/\sqrt{Se}\le 1/R$, and the two upper cutoffs control the other terms. The principal character is handled separately.

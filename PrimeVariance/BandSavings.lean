@@ -39,31 +39,31 @@ theorem cube_threshold_pow (hx : 0 < X) (hz : 0 < Z) : cubeThreshold X Z ^ 3 = X
   norm_num
 
 theorem cube_saving (hx : 0 < X) (hz : 0 < Z) (hr : 1 ≤ R) (hs : 0 < S)
-    (hu : S*R^16 ≤ Z / shortThreshold X Z) : S^3*R^2*X ≤ Z^2 := by
+    (hu : S*R^3 ≤ Z / shortThreshold X Z) : S^3*R^2*X ≤ Z^2 := by
   have ht := cubeThreshold_pos hx hz
-  have hh : S*R^16*cubeThreshold X Z ≤ Z :=
+  have hh : S*R^3*cubeThreshold X Z ≤ Z :=
     (mul_le_mul_of_nonneg_left (le_max_right (X^(3/5:ℝ)) _) (by positivity :
-      0 ≤ S*R^16)).trans ((le_div_iff₀ (ht.trans_le (le_max_right _ _))).mp hu)
+      0 ≤ S*R^3)).trans ((le_div_iff₀ (ht.trans_le (le_max_right _ _))).mp hu)
   apply le_of_mul_le_mul_right _ hz
   calc
-    _ ≤ S^3*R^48*X*Z := by gcongr; norm_num
-    _ = (S*R^16*cubeThreshold X Z)^3 := by
+    _ ≤ S^3*R^9*X*Z := by gcongr; norm_num
+    _ = (S*R^3*cubeThreshold X Z)^3 := by
       rw [mul_pow,cube_threshold_pow hx hz]; ring
     _ ≤ Z^3 := by gcongr
     _ = _ := by ring
 
 theorem three_fifths_saving (hr : 1 ≤ R) (hs : 0 < S) (hx : 0 < X)
-    (hu : S*R^16 ≤ Z / shortThreshold X Z) : S*R^2*X^(3/5:ℝ) ≤ Z := by
+    (hu : S*R^3 ≤ Z / shortThreshold X Z) : S*R^2*X^(3/5:ℝ) ≤ Z := by
   have ht : 0 < X^(3/5:ℝ) := by positivity
   apply le_trans _ ((le_div_iff₀ (ht.trans_le (le_max_left _ _))).mp hu)
   exact mul_le_mul (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hr (by decide)) hs.le)
     (le_max_left _ _) ht.le (by positivity)
 
 /-- The three summands correspond, in order, to the two upper cutoffs and
-the large conductor or large complementary divisor condition. -/
+the lower cutoff for the product of the band scale and the fixed factor. -/
 theorem hybrid_saving (hx : 0 < X) (hz : 0 < Z) (hr : 1 ≤ R) (hs : 1 ≤ S)
-    (he : 1 ≤ E) (hd : E ≤ Δ) (hu : S*R^16 ≤ Z / shortThreshold X Z)
-    (hl : R^2 ≤ S ∨ R^8 ≤ Δ) :
+    (he : 1 ≤ E) (hd : E ≤ Δ) (hu : S*R^3 ≤ Z / shortThreshold X Z)
+    (hl : R^2 ≤ S*E) :
     hybridTarget X Z (S^2*E)*R ≤ 3 * (Z*Δ*√(S*E)) := by
   have h₁ := zero_lt_one.trans_le hs
   have h₂ := zero_lt_one.trans_le he
@@ -90,19 +90,15 @@ theorem hybrid_saving (hx : 0 < X) (hz : 0 < Z) (hr : 1 ≤ R) (hs : 1 ≤ S)
   have d : Z*R ≤ Z*Δ*√(S*E) := by
     rw [mul_assoc]
     refine mul_le_mul_of_nonneg_left ?_ hz.le
-    have hu' : 1 ≤ S*E := one_le_mul_of_one_le_of_one_le hs he
-    rcases hl with h | h
-    · exact (Real.le_sqrt_of_sq_le (h.trans (le_mul_of_one_le_right h₁.le he))).trans
-        (le_mul_of_one_le_left (Real.sqrt_nonneg _) (he.trans hd))
-    · exact ((le_self_pow₀ hr (by decide : (8:ℕ) ≠ 0)).trans h).trans
-        (le_mul_of_one_le_right h₃.le (Real.one_le_sqrt.mpr hu'))
+    exact (Real.le_sqrt_of_sq_le hl).trans
+      (le_mul_of_one_le_left (Real.sqrt_nonneg _) (he.trans hd))
   unfold hybridTarget
   linarith only [a,b,d]
 
 
 theorem short_price (hx : 0 < X) (hz : 0 < Z) (hr : 1 ≤ R) (hs : 1 ≤ S)
-    (he : 1 ≤ E) (hd : E ≤ Δ) (hu : S*R^16 ≤ Z / shortThreshold X Z)
-    (hl : R^2 ≤ S ∨ R^8 ≤ Δ) (hk : 0 < K) (ht : 0 < T) (hw : 0 ≤ x) :
+    (he : 1 ≤ E) (hd : E ≤ Δ) (hu : S*R^3 ≤ Z / shortThreshold X Z)
+    (hl : R^2 ≤ S*E) (hk : 0 < K) (ht : 0 < T) (hw : 0 ≤ x) :
     K^2/(S*T) * (K * (K/E * (K * (K^180 * hybridTarget X Z (S^2*E) *
       (x * pointBound K S E))))) ≤ x * (1/T) * (3*K^187*Z*Δ/R) := by
   have h₁ := zero_lt_one.trans_le hs

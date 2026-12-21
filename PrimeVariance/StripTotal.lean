@@ -1,6 +1,7 @@
 module
 
 public import PrimeVariance.StripLarge
+public import PrimeVariance.ResidueMean
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -53,7 +54,7 @@ theorem card (c : Sign) : ((stripSet c X Z r).card:ℝ) ≤ 6*Y*Δ := by
   ring
 
 omit bl in
-theorem small_cost (hc : 0 ≤ C) (hcu : C ≤ 4*R^12) :
+theorem small_cost (hc : 0 ≤ C) (hcu : C ≤ 4*R^2) :
     (∑ n ∈ interval X Z, ‖mangoldtWeight f n‖) * (stripSet c X Z r).card *
       (K^7*C/P₀) ≤ 72*K^189*Z*Δ/R := by
   have hh := h.control.pos
@@ -65,33 +66,53 @@ theorem small_cost (hc : 0 ≤ C) (hcu : C ≤ 4*R^12) :
   have hn := h.card c
   have hm := h.mass
   have hK := pow_le_pow_right₀ h.control.one (by decide : 9 ≤ 189)
-  have he := h.gap
-  have hv : Y*R^13 ≤ P₀ := (mul_le_mul_of_nonneg_left
-    (pow_le_pow_right₀ h.unit (by decide : 13 ≤ 16)) hy.le).trans he
+  have hv := h.gap
   calc
-    _ ≤ 3*Z*K^2 * (6*Y*Δ) * (K^7*(4*R^12)/(Y*R^13)) := by gcongr
+    _ ≤ 3*Z*K^2 * (6*Y*Δ) * (K^7*(4*R^2)/(Y*R^3)) := by gcongr
     _ = 72*K^9*Z*Δ/R := by field_simp; ring
     _ ≤ _ := by gcongr
 
 theorem dyadic_bound (hd : (e:ℝ) ≤ Δ) (hs : Band s S a e) (hu : S ≤ P) :
     ‖stripTotal r e u₀ a X Z P I f b Φ c s‖ ≤ 72*K^189*Z*Δ/R := by
-  by_cases hz : R^2 ≤ S ∨ R^8 ≤ Δ
+  by_cases hz : R^2 ≤ S*e
   · have := h.control.pos
     have := h.zpos
     have := h.dpos
     have := h.Rpos
     exact (h.large_band bl hd hs hu hz).trans (by gcongr; norm_num)
-  push Not at hz
-  have hS := zero_le_one.trans hs.lower
-  have he := hd.trans hz.2.le
-  have hi : Within s (2*S) :=
-    fun i hi => ⟨by exact_mod_cast (hs.lower.trans (hs.bounds i hi).1),(hs.bounds i hi).2⟩
-  apply (bl.small c _ _ (by positivity) hi).trans
-  rw [mul_assoc (K^7)]
-  refine h.small_cost (c := c) (by positivity) ?_
+  have hk := h.control.pos
+  have hr := h.Rpos
+  have hy := h.ypos
+  have hZ := h.zpos
+  have hΔ := h.dpos
+  have he : 1 ≤ (e:ℝ) := by exact_mod_cast bl.epos
+  have hs₀ := zero_le_one.trans hs.lower
+  have hp := h.p₀pos
+  have hv := h.gap
+  have hn := h.card c
+  have hse := (not_le.mp hz).le
+  have hsu := (le_mul_of_one_le_right hs₀ he).trans hse
+  have hh : R^3 ≤ Z := by
+    have ht : 1 ≤ shortThreshold X Z :=
+      (Real.one_le_rpow (by linarith [h.height] : 1 ≤ X) (by norm_num : (0:ℝ) ≤ 3/5)).trans
+        (le_max_left _ _)
+    exact (le_mul_of_one_le_left (by positivity) (hs.lower.trans hu)).trans
+      (h.room.trans (div_le_self hZ.le ht))
+  have hg := short_grid h.length h.top
+  have hc := hg.card
+  rw [one_mul] at hc
+  have hA (n : ℕ) (hn : n ∈ interval X Z) : ‖mangoldtWeight f n‖ ≤ K^2 := by
+    obtain ⟨hl,hu'⟩ := hg.within n (by rwa [one_mul])
+    rw [mangoldt_norm,sq]
+    exact mul_le_mul (h.control.vonMangoldt_le hl hu')
+      (h.samples.sup n hn) (norm_nonneg _) hk.le
+  refine (small_dyad bl hZ.le (by linarith [h.top]) hc hs
+    (hse.trans ((pow_le_pow_right₀ h.unit (by decide : 2 ≤ 3)).trans hh)) hA c).trans ?_
+  have hK := pow_le_pow_right₀ h.control.one (by decide : 10 ≤ 189)
   calc
-    _ ≤ R^8*(2*R^2)^2 := by gcongr; exact hz.1.le
-    _ = 4*R^12 := by ring
+    _ ≤ (2*R^2) * (6*Y*Δ * (5*Z*K^10/(Y*R^3))) := by gcongr
+    _ = 60*K^10*Z*Δ/R := by field_simp; ring
+    _ ≤ _ := by gcongr; norm_num
 
 theorem principal_bound :
     ‖stripTotal r e u₀ a X Z P I f b Φ c ((initial P).filter fun i => i*a = 1)‖ ≤
@@ -113,7 +134,7 @@ theorem principal_bound :
       exact fun he => he.symm ▸ hi
     rw [he,sum_singleton]
     apply (bl.principal rfl c _ _).trans
-    have hv : (1:ℝ) ≤ 4*R^12 := by linarith [one_le_pow₀ (n := 12) h.unit]
+    have hv : (1:ℝ) ≤ 4*R^2 := by linarith [one_le_pow₀ (n := 2) h.unit]
     simpa only [mul_one] using h.small_cost (c := c) zero_le_one hv
   · rw [filter_eq_empty_iff.mpr (fun i hi hia => hh ⟨i,hi,hia⟩), sum_empty, norm_zero]
     positivity

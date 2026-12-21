@@ -46,10 +46,10 @@ structure Strip (X Z Y K R P₀ P A Δ : ℝ) (r : ℕ) (I : Finset ℕ)
   top : Z ≤ X
   unit : 1 ≤ R
   shift : 1 ≤ Y
-  gap : Y*R^16 ≤ P₀
+  gap : Y*R^3 ≤ P₀
   ppos : 0 ≤ P
   upper : P ≤ 2*X
-  room : P*R^16 ≤ Z / shortThreshold X Z
+  room : P*R^3 ≤ Z / shortThreshold X Z
   support : Support I b P₀ P K
   divisor : 1 ≤ Δ
   area : Z/r = Y*Δ
@@ -79,7 +79,7 @@ theorem ypos : 0 < Y := zero_lt_one.trans_le h.shift
 omit bl in
 theorem dpos : 0 < Δ := zero_lt_one.trans_le h.divisor
 omit bl in
-theorem p₀pos : 0 < P₀ := lt_of_lt_of_le (mul_pos h.ypos (pow_pos h.Rpos 16)) h.gap
+theorem p₀pos : 0 < P₀ := lt_of_lt_of_le (mul_pos h.ypos (pow_pos h.Rpos 3)) h.gap
 
 omit bl in
 theorem range (c : Sign) : ShiftRange (2*X) r (stripSet c X Z r) :=
@@ -97,7 +97,7 @@ theorem capacity (hs : 1 ≤ S) (hu : S ≤ P) (he : (e:ℝ) ≤ 2*X) : S^2*e �
 
 theorem per_edge (hd : (e:ℝ) ≤ Δ) (hs : Band s S a e) (hu : S ≤ P)
     (ht : t₁ ∈ initial P) (ht' : Squarefree t₁) (hi : ∀ i ∈ s, u₀*(i*t₁) ∈ I)
-    (hl : R^2 ≤ S ∨ R^8 ≤ Δ) (hj : j ∈ interval X Z)
+    (hl : R^2 ≤ S*e) (hj : j ∈ interval X Z)
     (hx : 0 ≤ x) (hw : GridVariation W (A*x)) (hc : Compact W) :
     ∑ i ∈ s, shortRow r e u₀ t₁ a j b W (X/r) X i ≤ x * (1/t₁) * (3*K^187*Z*Δ/R) := by
   have he := bl.epos

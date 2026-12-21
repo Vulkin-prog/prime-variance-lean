@@ -44,7 +44,7 @@ include h bl
 
 theorem per_factor (hd : (e:ℝ) ≤ Δ) (hs : Band s S a e) (hu : S ≤ P)
     (ht : t₁ ∈ initial P) (hi : ∀ i ∈ s, u₀*(i*t₁) ∈ I)
-    (hl : R^2 ≤ S ∨ R^8 ≤ Δ) :
+    (hl : R^2 ≤ S*e) :
     ‖∑ i ∈ s, shortAmount r e u₀ a X Z f b Φ c i t₁‖ ≤ (1/t₁) * (15*K^188*Z*Δ/R) := by
   have hh := h.control.pos
   have hx := h.xpos
@@ -75,7 +75,7 @@ theorem per_factor (hd : (e:ℝ) ≤ Δ) (hs : Band s S a e) (hu : S ≤ P)
     _ = _ := by ring
 
 theorem large_band (hd : (e:ℝ) ≤ Δ) (hs : Band s S a e) (hu : S ≤ P)
-    (hl : R^2 ≤ S ∨ R^8 ≤ Δ) :
+    (hl : R^2 ≤ S*e) :
     ‖∑ i ∈ s, ∑ t ∈ partners (slice I e u₀) P i,
       shortAmount r e u₀ a X Z f b Φ c i t‖ ≤ 15*K^189*Z*Δ/R := by
   have hh := h.control.pos
