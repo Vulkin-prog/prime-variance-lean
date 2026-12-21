@@ -263,3 +263,10 @@ import PrimeResults
 #print axioms PrimeVariance.Fractional.root_lower
 #print axioms PrimeVariance.Fractional.lower
 #print axioms PrimeVariance.theorem_12_1
+#print axioms PrimeVariance.Fractional.reciprocal_count
+#print axioms PrimeVariance.Fractional.reciprocal_average
+#print axioms PrimeVariance.Fractional.fours_card
+#print axioms PrimeVariance.Fractional.regular_card
+#print axioms PrimeVariance.Fractional.regular_lower
+#print axioms PrimeVariance.Fractional.size_lower
+#print axioms PrimeVariance.Fractional.size_upper

@@ -441,3 +441,11 @@ $$\left((k!)^{1/(2k)}\,\|A\|_{p_k}\right)^2\ \ge\ XH\,(\|f\|_2^2-6a)$$
 once the width is large enough and the mixed and even moment ranges overlap. The argument does not divide by the norm of either test. See Fractional.fractional_test.
 
 For $H=(h_k-\zeta)\log X$, the identity $(P^2/Y)^k=qX^{-2k\zeta}$ holds exactly. One may take $\lambda=\min(\zeta,1/2)$ and use a slack of $X^{\min(\zeta,\eta\delta/4)}$ in the mixed estimate. Taking $0<\zeta\le\delta/2$ and then absorbing the two losses gives the same leading coefficient as Theorem 12.1.
+
+### Block size in Corollary 12.2
+
+An elementary comparison suffices in place of the mean-value formula with its Euler product. Put $D(q)=\sum_{d\mid q}1/d$. For $q\not\equiv2\pmod4$ one has
+
+$$q\le \varphi^*(q)D(q)^4.$$
+
+Both sides are multiplicative and the prime and prime-power cases follow from $p\le(p-2)(1+1/p)^4$ for $p\ge3$ and $p\le(p-1)(1+1/p)^2$ for $p\ge2$. Reversing the divisor sum gives $\sum_{q\le 2Q}D(q)\le 2Q\zeta(2)$. With $T=1+32\zeta(2)$ and $Q\ge8$, at least $Q/16$ multiples of four in $(Q,2Q]$ have $D(q)\le T$. For $Q\ge4T^4$, the exact parity correction gives at least $Q/(4T^4)$ primitive characters of either sign at each such modulus. The constants are deliberately coarse.

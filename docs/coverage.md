@@ -17,7 +17,7 @@ Numbering follows the [published v1](https://doi.org/10.5281/zenodo.25442185). A
 | Proposition 8.1 | Exceptional set estimate | Both counts proved via New.grh, with a smaller bound |
 | Lemma 10.1 | Hybrid short moment | Stronger inequality proved via New.grh |
 | Theorem 12.1 | Fractional moments | Proved via New.grh for every fixed k ≥ 2 |
-| Corollary 12.2 | First moments | Open |
+| Corollary 12.2 | First moments | Block size proved, moment comparison pending |
 | Proposition 12.3 | Gaussian moments | Proved uniformly in the full range for both primitive parities |
 
 ## Analytic inputs
@@ -131,3 +131,4 @@ All declarations below are in the namespace PrimeVariance. The positive integer 
 * [RatioTable.lean](../PrimeVariance/RatioTable.lean) and [RatioPower.lean](../PrimeVariance/RatioPower.lean) collect repeated products by equality in the rational numbers. [ShortRatio.lean](../PrimeVariance/ShortRatio.lean) proves Gaussian.short_moment. The error for the truncated character moment is bounded by the truncated model moment times $(PJ)^k q^{-1+\varepsilon}$ whenever the conclusion of Lemma 6.1 holds.
 * [PhaseTail.lean](../PrimeVariance/PhaseTail.lean), [PacketBound.lean](../PrimeVariance/PacketBound.lean) and [PhaseTransfer.lean](../PrimeVariance/PhaseTransfer.lean) give the full moment comparison before passage to the limit. [MomentRange.lean](../PrimeVariance/MomentRange.lean) checks the exponents and the admissible region. [MomentLimit.lean](../PrimeVariance/MomentLimit.lean) proves Gaussian.proposition_12_3. Neither the prime-twist estimate nor the half-plane nonvanishing proof is used here.
 * [FractionalHolder.lean](../PrimeVariance/FractionalHolder.lean) and [Plateau.lean](../PrimeVariance/Plateau.lean) give the dual estimate and the real smoothing. [FractionalWeights.lean](../PrimeVariance/FractionalWeights.lean) uses the subset estimate to compute the lower bound. [FractionalScale.lean](../PrimeVariance/FractionalScale.lean) and [Fractional.lean](../PrimeVariance/Fractional.lean) give Theorem 12.1 with the stated constant and uniformity.
+* [ConductorDensity.lean](../PrimeVariance/ConductorDensity.lean) bounds the number of characters of either sign in a dyadic block above and below by explicit multiples of the square of the endpoint.

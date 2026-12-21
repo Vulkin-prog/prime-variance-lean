@@ -34,3 +34,4 @@ public import PrimeVariance.MomentLimit
 public import PrimeVariance.Plateau
 public import PrimeVariance.FractionalWeights
 public import PrimeVariance.Fractional
+public import PrimeVariance.ConductorDensity
