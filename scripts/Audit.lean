@@ -436,3 +436,10 @@ import PrimeResults
 #print axioms PrimeVariance.Sift.theorem_1_3
 #print axioms PrimeVariance.Sift.near_direct
 #print axioms PrimeVariance.Sift.corollary_1_4
+#print axioms PrimeVariance.Height.sieve_exp
+#print axioms PrimeVariance.Height.cell_sieve
+#print axioms PrimeVariance.Height.local_fixed
+#print axioms PrimeVariance.Height.local_single
+#print axioms PrimeVariance.Height.LocalSieve.hybrid
+#print axioms PrimeVariance.Height.LocalSieve.second
+#print axioms PrimeVariance.Height.LocalSieve.fourth

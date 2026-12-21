@@ -62,3 +62,4 @@ public import PrimeVariance.AbsoluteRows
 public import PrimeVariance.LargeUnion
 public import PrimeVariance.DirectExceptional
 public import PrimeVariance.DirectVariance
+public import PrimeVariance.HybridSieve

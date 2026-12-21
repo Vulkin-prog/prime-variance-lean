@@ -645,3 +645,9 @@ $$
 X^{\max(1/6+4\eta,2/15+8\eta)+\nu}
 $$
 exceptions. The choice $\eta=\min(\xi/5,(\xi+1/30)/9,1/30)$ and $\nu=\eta$ proves the original exponent $1/6+\xi$. See `Sift.near_direct` and `Sift.corollary_1_4`.
+
+## A discrete alternative for the hybrid large sieve in `10
+
+At integral heights $m$ the twists are $e(m\log n/128)$, where $e(x)=\exp(2\pi i x)$. First take $0\le m<U$ and a single dyadic interval of integers $n\le M$. After removing a common phase put $x_n=(\log n-\log N)/128\in[0,1)$, with $N$ the lower endpoint. Group by $j=\lfloor Ux_n\rfloor$. Each group lies in an interval of length at most $1+128M/U$. For the phase $e(mj/U)$, finite Fourier orthogonality leaves the sum of the energies over the groups multiplied by $U$. Lemma 4.1 on these short intervals gives the cost $O(UD+M)$, with $D=S^2a$.
+
+To restore the exact phase, expand $\exp(2\pi i(m/U)(Ux_n-j))$. Each term factors into a row weight and a column weight, with total norm cost at most $\exp(2\pi)$. The estimate `Height.sieve_exp` makes this passage by a limit of finite sums. [HybridSieve.lean](../PrimeVariance/HybridSieve.lean) treats the symmetric height interval, arbitrary coefficients and the fourth moment of a product via the divisor bound. These steps require no integral in the height variable.
