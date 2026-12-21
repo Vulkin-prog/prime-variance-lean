@@ -225,3 +225,10 @@ import PrimeResults
 #print axioms PrimeVariance.Gaussian.test_poly
 #print axioms PrimeVariance.Gaussian.test_whole
 #print axioms PrimeVariance.Gaussian.mean_test
+#print axioms PrimeVariance.Gaussian.RatioTable.eval_eq
+#print axioms PrimeVariance.Gaussian.RatioTable.eval_pow
+#print axioms PrimeVariance.Gaussian.RatioTable.Supported.power_diagonal
+#print axioms PrimeVariance.Gaussian.RatioTable.character_identity
+#print axioms PrimeVariance.Gaussian.table_support
+#print axioms PrimeVariance.Gaussian.table_moment
+#print axioms PrimeVariance.Gaussian.short_moment

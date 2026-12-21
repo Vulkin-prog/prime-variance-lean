@@ -415,3 +415,7 @@ For each width $H$ one can take a finite set of primes so large that any finite 
 ### Inversion and phase order
 
 Let $R$ be the product of the selected primes coprime to $q$. The model denominators divide $R^n$. This preserves the Euler structure and includes every eligible denominator up to $n$ once the selected primes contain all primes up to $n$. After the inversion, the arguments of the two weights are exactly $(\log(ad)-\log Y)/H$ and $jY/d$. The positive square-root factor reduces to $\sqrt Y$. For a product of $k$ terms, prime exponents of the numerator and denominator are bounded by $k$ and $nk$. Thus a phase order strictly above $k+nk$ ensures that finite orthogonality detects equality of rational products.
+
+### Grouping products
+
+Group products by their rational values and keep any one representative in each nonempty fibre. The strengthened finite Lemma 6.1 only requires distinct values for different representatives, so there is no need to reduce the products to lowest terms. In particular the coefficient in the second moment is the squared norm of the **sum** on the fibre. This keeps all signs when unrelated tuples give the same rational product.

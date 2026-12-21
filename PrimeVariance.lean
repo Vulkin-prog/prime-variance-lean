@@ -29,3 +29,4 @@ public import PrimeVariance.EulerGood
 public import PrimeVariance.FiniteCorrection
 public import PrimeVariance.EulerLimit
 public import PrimeVariance.PhaseCharacter
+public import PrimeVariance.ShortRatio
