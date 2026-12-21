@@ -9,7 +9,7 @@ Numbering follows the [published v1](https://doi.org/10.5281/zenodo.25442185). A
 | Theorem 1.3 | Exceptional moduli | Open |
 | Corollary 1.4 | Positive bound below the two-thirds threshold | Open |
 | Theorem 1.5 | Short interval variance | Open |
-| Proposition 2.1 | Mixed moment | Exact expansion on units proved. Estimates open |
+| Proposition 2.1 | Mixed moment | Finite estimate from a prime prefix bound proved. Analytic input and asymptotic statement open |
 | Proposition 2.2 | Test function cost | Proved with power saving and arbitrary squarefree subsets |
 | Lemma 4.1 | Large sieve | Proved for the operator and its adjoint |
 | Lemma 5.1 | Paired moment | Proved for Schwartz weights and all positive lengths |
@@ -73,3 +73,4 @@ All declarations below are in the namespace PrimeVariance. The positive integer 
 * [Model.lean](../PrimeVariance/Model.lean) and [Restoration.lean](../PrimeVariance/Restoration.lean) extend the character formula, estimate the resulting error and prove Mixed.reduction. The remaining input is a bound for the expanded sums over nonzero shifts.
 * [Reindex.lean](../PrimeVariance/Reindex.lean) and [ShiftWeight.lean](../PrimeVariance/ShiftWeight.lean) reorder the primitive terms by conductor and keep their shift weights.
 * [Small.lean](../PrimeVariance/Small.lean) proves Mixed.Block.principal and Mixed.Block.small for arbitrary origins of the shift interval. [SingleSieve.lean](../PrimeVariance/SingleSieve.lean) gives first and second moment bounds with arbitrary bounded coefficients in one interval.
+* [Layers.lean](../PrimeVariance/Layers.lean), [ConductorBound.lean](../PrimeVariance/ConductorBound.lean) and [FiniteMixed.lean](../PrimeVariance/FiniteMixed.lean) prove Mixed.finite_mixed from a uniform twisted prime sum bound. Mixed.PrimeEstimate is an explicit hypothesis at this step.

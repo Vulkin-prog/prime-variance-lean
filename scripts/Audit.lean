@@ -51,3 +51,8 @@ import PrimeVariance
 #print axioms PrimeVariance.Mixed.Block.principal
 #print axioms PrimeVariance.Mixed.Block.small
 #print axioms PrimeVariance.Mixed.Window.mean_abs
+#print axioms PrimeVariance.Mixed.term_eq
+#print axioms PrimeVariance.Mixed.PrimeEstimate.term
+#print axioms PrimeVariance.Mixed.Block.combined
+#print axioms PrimeVariance.Mixed.conductor_total
+#print axioms PrimeVariance.Mixed.finite_mixed

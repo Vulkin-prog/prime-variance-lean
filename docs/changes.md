@@ -198,3 +198,16 @@ $$
 $$
 
 The single-modulus large sieve costs $28M+4m$ in the second moment. This application allows all bounded shift weights including the Ramanujan factors.
+
+### An alternative route to the mixed estimate
+
+Suppose every nonprincipal primitive twist of the Mangoldt weight on every prefix of the integer interval has absolute value at most $B$, for conductors up to $X^2$. Here $X$ bounds the largest integer in that interval. Let $L$ be an upper bound on the absolute mass of the prime weight and let $M q/r$ bound each shift window. Take $K$ large enough to control the variation costs and the usual elementary losses. For $0\le M\le P\le X$, **Mixed.finite_mixed** bounds the discrepancy in the unnormalised sum by
+
+$$
+q\left(K^{10}PM + K^{11} L M/P_0 +
+12 K^{10} B P\sqrt M\right)+ 2X K^6 .
+$$
+
+Indeed, write the joint weight as a sum of prefixes in the prime variable, with coefficients that still depend on the shift. After separation, apply the prime bound and **Mixed.Window.mean_abs** to each prefix. Summing over the factorisations uses only the harmonic bound and $\sqrt{sa}\le e\sqrt P$. The second term of the sieve is absorbed by the first at the final scale since $\sqrt P\, M\le P\sqrt M$ and $q/r\ge 1$.
+
+This route trades the bilinear argument of §§4–7 for a strong uniform estimate on individual prime twists. The finite inequality is proved independently of how one obtains that estimate. Any use of a zero-free half-plane in a subsequent proof must be distinguished from the method of the paper.

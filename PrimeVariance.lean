@@ -6,3 +6,4 @@ public import PrimeVariance.Cost
 public import PrimeVariance.Translate
 public import PrimeVariance.Restoration
 public import PrimeVariance.SingleSieve
+public import PrimeVariance.FiniteMixed
