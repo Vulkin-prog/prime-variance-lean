@@ -36,3 +36,4 @@ public import PrimeVariance.FractionalWeights
 public import PrimeVariance.Fractional
 public import PrimeVariance.ConductorDensity
 public import PrimeVariance.FirstMoment
+public import PrimeVariance.Bisection

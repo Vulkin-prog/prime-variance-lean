@@ -133,3 +133,9 @@ All declarations below are in the namespace PrimeVariance. The positive integer 
 * [FractionalHolder.lean](../PrimeVariance/FractionalHolder.lean) and [Plateau.lean](../PrimeVariance/Plateau.lean) give the dual estimate and the real smoothing. [FractionalWeights.lean](../PrimeVariance/FractionalWeights.lean) uses the subset estimate to compute the lower bound. [FractionalScale.lean](../PrimeVariance/FractionalScale.lean) and [Fractional.lean](../PrimeVariance/Fractional.lean) give Theorem 12.1 with the stated constant and uniformity.
 * [ConductorDensity.lean](../PrimeVariance/ConductorDensity.lean) bounds the number of characters of either sign in a dyadic block above and below by explicit multiples of the square of the endpoint.
 * [BlockSieve.lean](../PrimeVariance/BlockSieve.lean) gives the upper second moment by Chebyshev and the large sieve. [FirstInterpolation.lean](../PrimeVariance/FirstInterpolation.lean) proves the interpolation and the count of large values. [FourthThird.lean](../PrimeVariance/FourthThird.lean) and [FirstMoment.lean](../PrimeVariance/FirstMoment.lean) prove Corollary 12.2 using the case k = 2 of Theorem 12.1.
+
+## Second proof of the main lower bound
+
+The existing proof uses the verified half-plane nonvanishing theorem. Work on the distinct argument of §§3–5 is tracked here.
+
+* [RectangleCut.lean](../PrimeVariance/RectangleCut.lean) and [Bisection.lean](../PrimeVariance/Bisection.lean) give exact variable-prefix and dyadic decompositions.

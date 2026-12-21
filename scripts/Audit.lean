@@ -282,3 +282,8 @@ import PrimeResults
 #print axioms PrimeVariance.Fractional.fourthirds_block
 #print axioms PrimeVariance.Fractional.firstMoment
 #print axioms PrimeVariance.corollary_12_2
+#print axioms PrimeVariance.Vaughan.root_partition
+#print axioms PrimeVariance.Vaughan.step_prefix
+#print axioms PrimeVariance.Vaughan.rectangle.cut
+#print axioms PrimeVariance.Vaughan.total_dyad₂
+#print axioms PrimeVariance.Vaughan.hyperbola_cut

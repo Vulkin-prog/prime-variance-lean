@@ -451,3 +451,18 @@ $$q\le \varphi^*(q)D(q)^4.$$
 Both sides are multiplicative and the prime and prime-power cases follow from $p\le(p-2)(1+1/p)^4$ for $p\ge3$ and $p\le(p-1)(1+1/p)^2$ for $p\ge2$. Reversing the divisor sum gives $\sum_{q\le 2Q}D(q)\le 2Q\zeta(2)$. With $T=1+32\zeta(2)$ and $Q\ge8$, at least $Q/16$ multiples of four in $(Q,2Q]$ have $D(q)\le T$. For $Q\ge4T^4$, the exact parity correction gives at least $Q/(4T^4)$ primitive characters of either sign at each such modulus. The constants are deliberately coarse.
 
 For the upper bound it suffices to use Chebyshev's estimate for the sum of von Mangoldt over the integers up to $2X$. If $R=|f(0)|+\operatorname{Var}_{[0,2]} f$, the proof gives a second moment at most $(1+2304R^2)Q^2 X\log X$. No prime number theorem enters this estimate. Hölder gives the finite inequality $(\sum |A|^{4/3})^3\le (\sum |A|)^2\sum |A|^2$. The positive proportion claim follows with one constant for both the size and the count thresholds.
+
+## Toward the argument of §§3–5 without GRH
+
+### Exact separation of a hyperbola
+
+Let $w_i\ge0$ and suppose that for all subsets $A,B$ of the two index sets one has
+
+$$\sum_i w_i\left|\sum_{m\in A}\sum_{n\in B} J_i(m,n)\right|
+    \le C\sqrt{|A||B|}.$$
+
+If the column indices occupy an interval of $2^h$ consecutive integers, the same inequality with an additional restriction $n\le d(m)$ holds with constant $(h+1)C$. This applies to every row cutoff, in particular $d(m)=\lfloor z/m\rfloor$ for $m>0$.
+
+Bisect the column interval. Rows reaching the upper half give one complete rectangle against the lower half. They leave a prefix problem on the upper half. All other rows give a prefix problem on the lower half. The two residual problems have disjoint row sets and disjoint column sets. Thus the sum of their square-root factors is bounded by the original one by Cauchy. Iterating costs one rectangle bound per level, including the final one-column level.
+
+This replaces the truncated Perron formula at the end of §4 for applications in which the large sieve bounds hold on arbitrary subsets. No cutoff error or half-integer displacement is needed. The phase and the modulus may vary with the family index. The sets of rows, columns and the cutoff must be common to the family. See Vaughan.rectangle.cut and Vaughan.hyperbola_cut.
