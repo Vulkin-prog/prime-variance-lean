@@ -9,7 +9,7 @@ Numbering follows the [published v1](https://doi.org/10.5281/zenodo.25442185). A
 | Theorem 1.3 | Exceptional moduli | Open |
 | Corollary 1.4 | Positive bound below the two-thirds threshold | Open |
 | Theorem 1.5 | Short interval variance | Open |
-| Proposition 2.1 | Mixed moment | Finite estimate from a prime prefix bound proved. Analytic input and asymptotic statement open |
+| Proposition 2.1 | Mixed moment | Full asymptotic estimate derived under Dirichlet nonvanishing |
 | Proposition 2.2 | Test function cost | Proved with power saving and arbitrary squarefree subsets |
 | Lemma 4.1 | Large sieve | Proved for the operator and its adjoint |
 | Lemma 5.1 | Paired moment | Proved for Schwartz weights and all positive lengths |
@@ -81,3 +81,4 @@ All declarations below are in the namespace PrimeVariance. The positive integer 
 * [SharpTwists.lean](../PrimeVariance/SharpTwists.lean) gives partial summation for the centred prime sums. [PrimeInput.lean](../PrimeVariance/PrimeInput.lean) handles all conductors up to $(2X)^2$ and all integer prefixes through $2X$ simultaneously.
 * [PrimeBridge.lean](../PrimeBridge.lean) proves Mixed.uniform_of_nonvanishing. It imports the analytic bridge from [ErdosGRH](../ErdosGRH/NOTICE) and takes Dirichlet nonvanishing to the right of $1/2$ as a hypothesis.
 * [Hybrid.lean](../PrimeVariance/Hybrid.lean) proves Mixed.UniformTwists.hybrid. It applies to arbitrary subsets of nonprincipal characters at the indicated moduli. It uses only the first term in the estimate of Lemma 10.1.
+* [BandGap.lean](../PrimeVariance/BandGap.lean) and [PowerLoss.lean](../PrimeVariance/PowerLoss.lean) give the simultaneous power saving at all interval origins. [Pairing.lean](../PrimeVariance/Pairing.lean) restores complex conjugation and identifies the original test. [MixedMoment.lean](../PrimeVariance/MixedMoment.lean) proves Mixed.UniformTwists.full and Mixed.UniformTwists.short. The former gives the normalized statement of Proposition 2.1 for every $\varepsilon>0$ with error at most $X^{1-\lambda+\varepsilon}$.

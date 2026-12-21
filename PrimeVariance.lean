@@ -9,3 +9,4 @@ public import PrimeVariance.SingleSieve
 public import PrimeVariance.FiniteMixed
 public import PrimeVariance.ShiftInterval
 public import PrimeVariance.Hybrid
+public import PrimeVariance.MixedMoment

@@ -231,3 +231,15 @@ $$
 $$
 
 Two endpoints and partial summation then give the first moment in §10 with just $16(\lvert f(0)\rvert+\mathrm{Var}(f)) X^\delta S^2a\sqrt X$. This proof does not need primitivity, only nonprincipality. It depends on the stronger analytic input above. The original hybrid polynomial argument remains a distinct route.
+
+### A common range for the two mixed moments
+
+The alternative argument yields a larger range for the translated mixed moment. Let $q\le Z\le X$. With $H=X^\lambda$ it suffices to have
+
+$$
+ \frac Zq H\le P_0\le P,\qquad X(PH)^2\le qZ.
+$$
+
+The second inequality gives both $PH\le q$ and $\sqrt X\,P\sqrt{Z/q}\,H\le Z$. The lower bound forces $P\ge 1$ and hence $XH\le qZ$, which absorbs the diagonal corrections. After division by $q$, **Mixed.UniformTwists.pairing** gives an error bounded by $ZX^{-\lambda+\varepsilon}$ for arbitrary fixed $\varepsilon>0$.
+
+For $Z=X$ the range is exactly the one in Proposition 2.1. In §11, $PH\le Z/R$, $R^3\ge XZ$ and $R\le q$ imply the new upper bound. In particular the term $X^{3/5}$ in the definition of $R$ is unnecessary for this mixed sum under the prime estimate. The variance conclusion also needs the cost of the translated test and the estimates on the diagonal.

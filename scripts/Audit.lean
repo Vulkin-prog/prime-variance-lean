@@ -66,3 +66,7 @@ import PrimeBridge
 #print axioms PrimeVariance.Mixed.ContourTwists.uniform
 #print axioms PrimeVariance.Mixed.uniform_of_nonvanishing
 #print axioms PrimeVariance.Mixed.UniformTwists.hybrid
+#print axioms PrimeVariance.Mixed.gap_short
+#print axioms PrimeVariance.Mixed.UniformTwists.pairing
+#print axioms PrimeVariance.Mixed.UniformTwists.full
+#print axioms PrimeVariance.Mixed.UniformTwists.short
