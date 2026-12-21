@@ -10,7 +10,7 @@ Numbering follows the [published v1](https://doi.org/10.5281/zenodo.25442185). A
 | Corollary 1.4 | Positive bound below the two-thirds threshold | Open |
 | Theorem 1.5 | Short interval variance | Open |
 | Proposition 2.1 | Mixed moment | Open |
-| Proposition 2.2 | Test function cost | Exact transform and splitting proved. Moment bound open |
+| Proposition 2.2 | Test function cost | Proved with power saving and arbitrary squarefree subsets |
 | Lemma 4.1 | Large sieve | Proved for the operator and its adjoint |
 | Lemma 5.1 | Paired moment | Proved for Schwartz weights and all positive lengths |
 | Lemma 6.1 | Character sums over reduced fractions | Proved, with an explicit finite strengthening |
@@ -57,3 +57,8 @@ All declarations below are in the namespace PrimeVariance. The positive integer 
 * [RamanujanTransform.lean](../PrimeVariance/RamanujanTransform.lean) proves Smooth.poisson_ramTwist. [ParityTransform.lean](../PrimeVariance/ParityTransform.lean) pairs the two frequency signs.
 * [Band.lean](../PrimeVariance/Band.lean) proves the exact partition of the squarefree support and the identity local_mass.
 * [Test.lean](../PrimeVariance/Test.lean) gives test_slices_le and test_dual_norm, the reduction of the cost to the second moment of the transformed test.
+* [Energy.lean](../PrimeVariance/Energy.lean), [Sampling.lean](../PrimeVariance/Sampling.lean) and [Density.lean](../PrimeVariance/Density.lean) give Plancherel, uniform sampling for every step and the coprimality density.
+* [Rectangle.lean](../PrimeVariance/Rectangle.lean) embeds the finite polynomial into FractionBox. [Subpower.lean](../PrimeVariance/Subpower.lean) bounds the divisor and mass factors at once.
+* [Diagonal.lean](../PrimeVariance/Diagonal.lean) estimates the entire diagonal in one range. [Tail.lean](../PrimeVariance/Tail.lean) gives arbitrary power decay beyond the rectangle.
+* [Mean.lean](../PrimeVariance/Mean.lean), [SliceMoment.lean](../PrimeVariance/SliceMoment.lean) and [Recombine.lean](../PrimeVariance/Recombine.lean) assemble the finite estimate Cost.finite.
+* [Cost.lean](../PrimeVariance/Cost.lean) proves Cost.subset, cost_power and proposition_2_2, with uniformity expressed by one threshold for all moduli and endpoints.

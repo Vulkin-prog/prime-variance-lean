@@ -109,4 +109,43 @@ $$
 G_\sigma(jY/d)\chi(d)\overline{\chi(j)}\right|^2.
 $$
 
-The intended cancellation of the first factor $q/\varphi(q)$ is with the coprimality density in the diagonal. The cost estimate requires further bounds on sampling and truncation.
+### A single range for the diagonal
+
+**Proved in Lean.** Put $D=X^\lambda$. For every fixed $\varepsilon>0$, **Cost.subset** and **cost_power** give, uniformly in the parameters of Proposition 2.2,
+
+$$
+\mathbb E|B_\chi|^2
+\le XH_I\|\Phi\|_2^2+X^{1-\lambda+\varepsilon}
+$$
+
+for all sufficiently large $X$. This also holds for a subset of the squarefree indices of $I$, using its own mass. It is an upper bound. The proof allows any Schwartz function vanishing on the nonpositive half-line. The paper's compactly supported test is a special case.
+
+For any Schwartz function $W$, Poisson and the quadratic decay bound applied to the nonzero frequencies give
+
+$$
+\sum_{n\in\mathbb Z} W(nt)=t^{-1}\int W+O_W(1)
+\quad (t>0).
+$$
+
+For $t\ge1$ estimate the samples directly by the same decay bound. Use $W=|G_\sigma|^2$. The positive and negative samples have equal absolute values. Plancherel applied to $\Phi(x)+\sigma\Phi(-x)$ gives $2\|\Phi\|_2^2$ since the summands have disjoint nonzero sets. Möbius inversion for $(j,dq)=1$ now yields, for any subset of the positive frequencies,
+
+$$
+\sum_{j}|G_\sigma(jY/d)|^2
+\le \frac{\varphi(dq)}{dq}\frac{d}{Y}\|\Phi\|_2^2+C_\Phi\tau(dq).
+$$
+
+There is no zero term because $dq>1$. The density cancels one factor $\varphi(d)$ and the local factor $q/\varphi(q)$ from Cauchy. The remaining main term sums to the claimed mass by **bandMass_slices**.
+
+For the error it suffices to keep the common factor $a$ until the last sum. In the slice $ad\ge YD$,
+
+$$
+\frac{Y}{\varphi(d)}\le \frac{a}{D}\tau(d).
+$$
+
+Thus every row of the sampling error is bounded by $C_\Phi\tau(dq)\tau(d)a/(D\varphi(d))$. The factor $a$ is harmless since its outside weight is $1/\varphi(a)$ and $a/\varphi(a)\le\tau(a)$. This removes the split at $YX^{\lambda/2}$ in v1. The error from sampling improves from $X^{-\lambda/2+o(1)}$ to $X^{-\lambda+o(1)}$ after division by $X$.
+
+### Finite estimate and truncation
+
+For $J=PD/Y$, all remaining fractions are distinct and $PJD\le q$. Lemma 6.1 in its finite form controls the relative error by $2PJ\tau(q)/m_{q,\sigma}$. Beyond $J$, reserve two powers of Schwartz decay for summability and take arbitrarily many more powers of $D^{-1}$. The normalized squared tail is eventually at most $D^{-2}$. The elementary inequality for the square of a sum with factors $1+1/D$ and $1+D$ absorbs the cross term.
+
+Let $K$ bound the divisor counts up to $X^2$, the masses of subsets of $[1,X]$, the energy and the sampling constant. Under the explicit size and tail conditions in **Cost.finite**, the error after division by $X$ is at most $37K^{10}/D$. Taking $K=X^{\varepsilon/11}$ works for large $X$ and absorbs the constant. This argument sharpens the auxiliary estimate. The width of the band used in Proposition 2.1 remains a separate constraint on the final lower bound.

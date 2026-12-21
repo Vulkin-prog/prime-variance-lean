@@ -21,3 +21,13 @@ import PrimeVariance
 #print axioms PrimeVariance.local_mass
 #print axioms PrimeVariance.test_slices_le
 #print axioms PrimeVariance.test_dual_norm
+#print axioms PrimeVariance.Smooth.energy_G
+#print axioms PrimeVariance.Smooth.sampling
+#print axioms PrimeVariance.Smooth.parity_sampling
+#print axioms PrimeVariance.Cost.truncated_moment
+#print axioms PrimeVariance.Cost.diagonal_le
+#print axioms PrimeVariance.Cost.tail_sq
+#print axioms PrimeVariance.Cost.finite
+#print axioms PrimeVariance.Cost.subset
+#print axioms PrimeVariance.cost_power
+#print axioms PrimeVariance.proposition_2_2

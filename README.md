@@ -15,6 +15,8 @@ The check builds the library and prints the axioms of selected results.
 
 ## Results
 
+**Proposition 2.2 is proved.** [The cost of the test](PrimeVariance/Cost.lean) is bounded by $XH_I\|\Phi\|_2^2 + X^{1-\lambda+\varepsilon}$ for every fixed $\varepsilon>0$ and all sufficiently large $X$, uniformly on the full band of §2. The same estimate holds for arbitrary squarefree subsets, with the corresponding mass. Lemma 6.1 supplies the second moment bound.
+
 **Lemma 4.1 is proved.** [The large sieve](PrimeVariance/LargeSieve.lean) holds with constant $28M+16 S^2 e$ for both the operator and its adjoint. The proof uses a finite Fourier grid and primitive Gauss sums.
 
 **Lemma 5.1 is proved.** [The paired moment estimate](PrimeVariance/Paired.lean) applies to all positive lengths and all Schwartz weights. The argument allows the dual scale to vary with the conductor.
