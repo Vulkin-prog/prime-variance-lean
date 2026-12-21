@@ -1,5 +1,7 @@
 # Lower bounds for the variance of primes at individual moduli
 
+**Proof notes.** This branch adds a [sharper translated second moment](docs/translated-sampling.md) to the [version selected for the single comparison](https://github.com/Vulkin-prog/prime-variance-lean/tree/ee507c1dca1c2d8ad825ade691d9069d1abea1ce). The 21 targets below are unchanged.
+
 **[Brice Pouly](https://orcid.org/0009-0008-8491-2467)** · [Paper, first edition](https://doi.org/10.5281/zenodo.25442185) · [Hexagon 2612.04736v1](https://hexagonmath.org/2612.04736v1) · **Lean 4.37.1**
 
 At a modulus of size $X^{3/4}$, a residue class has room for about $X^{1/4}$ integers. Could the prime weights in the reduced classes be almost equal? Theorem 1.1 rules this out. Their sum of squared deviations from the observed mean is at least $(1/8-o(1))X\log X$ at every such modulus.

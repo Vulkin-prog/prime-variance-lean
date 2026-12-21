@@ -784,3 +784,7 @@ $$
 $$
 
 applies to the normalised prime sum and the negative of the sum over zeros. Choose $D$ large for the prescribed relative loss and then take $q$ large for the bounded error. This gives (7.3) for composite conductors too. The full argument appears in [PrimeSpectral](../PrimeSpectral), with the external proof of the explicit formula identified [here](../THIRD_PARTY/zeta23/CHANGES.md).
+
+## Additional calculation in §11
+
+[Translated sampling](translated-sampling.md) gives the same power in the error term for the second moment of the test as at origin zero. Splitting a divisor of $dq$ before counting the dual frequencies removes the need to cut the divisor sum in two. The proof note is supplementary to the fixed comparison and uses only the existing analytic estimates for the test.
