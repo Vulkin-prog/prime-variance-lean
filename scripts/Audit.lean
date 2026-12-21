@@ -152,3 +152,12 @@ import PrimeResults
 #print axioms PrimeVariance.theorem_1_3
 #print axioms PrimeVariance.corollary_1_4
 #print axioms PrimeVariance.near_explicit
+#print axioms PrimeVariance.Gaussian.logSpace_recursion
+#print axioms PrimeVariance.Gaussian.logSpace_decay
+#print axioms PrimeVariance.Gaussian.mellin_inv
+#print axioms PrimeVariance.Gaussian.pole_integral
+#print axioms PrimeVariance.Gaussian.one_pair
+#print axioms PrimeVariance.Gaussian.poleMass_G
+#print axioms PrimeVariance.Gaussian.pairBlock_integral
+#print axioms PrimeVariance.Gaussian.allPoles_integral
+#print axioms PrimeVariance.Gaussian.poles_limit

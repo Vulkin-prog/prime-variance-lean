@@ -18,7 +18,7 @@ Numbering follows the [published v1](https://doi.org/10.5281/zenodo.25442185). A
 | Lemma 10.1 | Hybrid short moment | Stronger inequality proved via New.grh |
 | Theorem 12.1 | Fractional moments | Open |
 | Corollary 12.2 | First moments | Open |
-| Proposition 12.3 | Gaussian moments | Open |
+| Proposition 12.3 | Gaussian moments | Paired pole contribution proved, reduction to these poles open |
 
 ## Analytic inputs
 
@@ -116,3 +116,8 @@ All declarations below are in the namespace PrimeVariance. The positive integer 
 * [ExceptionalSignal.lean](../PrimeVariance/ExceptionalSignal.lean) and [ExceptionalLower.lean](../PrimeVariance/ExceptionalLower.lean) give the sharp band lower bound for each primitive parity.
 * [ExceptionalMultiples.lean](../PrimeVariance/ExceptionalMultiples.lean) proves Mixed.Exc.weighted for both the primitive families and the full sum over nonprincipal characters. [Exceptional.lean](../PrimeVariance/Exceptional.lean) gives both parts of Theorem 1.3 with a single exceptional set. Only the primitive part excludes the congruence class two modulo four.
 * [NearThreshold.lean](../PrimeVariance/NearThreshold.lean) proves the stronger form of Corollary 1.4 with explicit exponents. The public conclusions in [PrimeResults.lean](../PrimeResults.lean) are theorem_1_3, corollary_1_4 and near_explicit.
+
+## Proposition 12.3
+
+* [LogSpace.lean](../PrimeVariance/LogSpace.lean) and [Mellin.lean](../PrimeVariance/Mellin.lean) prove uniform decay and the two-variable inversion formula for the smooth weights.
+* [Pole.lean](../PrimeVariance/Pole.lean) and [PoleLimit.lean](../PrimeVariance/PoleLimit.lean) evaluate one pair by real Laplace integrals. [PoleProduct.lean](../PrimeVariance/PoleProduct.lean) evaluates the sum over all bijections. The theorem Gaussian.poles_limit concerns the paired poles. The full multiplicative diagonal requires an additional comparison.

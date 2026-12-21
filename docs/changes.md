@@ -347,3 +347,16 @@ The proof gives the lower bound with coefficient $\|f\|_2^2$ for the full weight
 ### Corollary 1.4 with explicit exponents
 
 For $0<\eta\le1/18$ take $Q=X^{2/3-\eta}$, $P=X^{1/3+2\eta}$ and $\delta=\nu=\eta$, with lower bound loss $\varepsilon=\eta/2$. Then $P^2/Q=X^{5\eta}$ and $\log(PQ/X)=\eta\log X$. For all sufficiently large $X$ the variance is at least $(\eta/2)X\log X$ for all $Q\le q\le X$ with at most $X^{7\eta}$ exceptions. Choosing $\eta=\min(\xi/7,1/18)$ gives at most $X^\xi$ exceptions, improving the exponent in v1.
+
+### Real integral for one pairing in §14
+
+The proof of Gaussian.one_pair works for every $H\ge 2$ and $Y\ge 1$. Write $a=s-t$, $b=t$, using the signs of the Fourier convention and actual conjugates on the second side. For the paired polar part insert
+$$
+ \frac{1}{(a+\overline{a'})(b+\overline{b'})} =
+ \int_{d,j>0} e^{-(a+\overline{a'})d-(b+\overline{b'})j}\,dd\,dj .
+$$
+Here $d,j$ are continuous logarithmic variables. Both real parts in the exponential are $2/H$. The two frequency integrals factor and Fourier inversion evaluates each. With $W=G_\sigma$ in the notation of the article, the integral of the paired poles including the weights is exactly
+$$
+ H \int_{\mathbb R}|w(t)|^2 \int_{e^{-Ht}}^\infty |W(v)|^2\,dv\,dt .
+$$
+The substitution $d=\log Y+Ht$ leaves no dependence on $Y$, since $w$ vanishes for $t\le0$. Dominated convergence and the parity projection in Plancherel give the limit after division by $H$. This computation dispenses with the residue calculation and the subsequence for $\log Y/H$. The sum over bijections gives the factorial. The comparison with the full Euler product is a separate step.
