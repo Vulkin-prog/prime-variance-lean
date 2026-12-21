@@ -411,3 +411,7 @@ for $\log X\ge1$ and $H\ge(\log X)^\lambda$. Splitting off the primes below $\ex
 ### Finite cutoffs in the diagonal
 
 For each width $H$ one can take a finite set of primes so large that any finite subset of its complement contributes at most $1/H$ to the sum of absolute errors of the inverse zeta factors. The majorant has exponent $1+2/H$ in the prime and is uniform in all frequencies. The set may subsequently be enlarged. This gives a relative error bounded by $\exp(1/H)-1$ from omitted primes and allows the proof of the diagonal limit to work with finite probability spaces throughout.
+
+### Inversion and phase order
+
+Let $R$ be the product of the selected primes coprime to $q$. The model denominators divide $R^n$. This preserves the Euler structure and includes every eligible denominator up to $n$ once the selected primes contain all primes up to $n$. After the inversion, the arguments of the two weights are exactly $(\log(ad)-\log Y)/H$ and $jY/d$. The positive square-root factor reduces to $\sqrt Y$. For a product of $k$ terms, prime exponents of the numerator and denominator are bounded by $k$ and $nk$. Thus a phase order strictly above $k+nk$ ensures that finite orthogonality detects equality of rational products.

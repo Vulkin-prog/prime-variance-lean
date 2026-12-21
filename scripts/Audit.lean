@@ -215,3 +215,13 @@ import PrimeResults
 #print axioms PrimeVariance.Gaussian.model_bound
 #print axioms PrimeVariance.Gaussian.model_follows
 #print axioms PrimeVariance.Gaussian.model_limit
+#print axioms PrimeVariance.Gaussian.cover.exists_large
+#print axioms PrimeVariance.Gaussian.phaseN_orthogonal
+#print axioms PrimeVariance.Gaussian.phase_ratio
+#print axioms PrimeVariance.Gaussian.doubleSum_rad
+#print axioms PrimeVariance.Gaussian.multiFactor_eq
+#print axioms PrimeVariance.Gaussian.raw_integral
+#print axioms PrimeVariance.Gaussian.modelSum_eq
+#print axioms PrimeVariance.Gaussian.test_poly
+#print axioms PrimeVariance.Gaussian.test_whole
+#print axioms PrimeVariance.Gaussian.mean_test
