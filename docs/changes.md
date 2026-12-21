@@ -692,3 +692,17 @@ for the sum of absolute values over the whole frequency window and the character
 The identity [Height.heath_brown_five](../PrimeVariance/WindowHeathBrown.lean) is exact in the ring of arithmetic functions. The remainder $(\mu_{>H}*1)^{*5}*\Lambda$ vanishes for $n\le H^5$ including the endpoint. The absolute binomial coefficients in the retained terms sum to $31$.
 
 The truncated Möbius variables use disjoint dyadic intervals. For the other variables choose a smooth step $\Psi$ equal to one up to $2/3$ and zero from $8/9$ onwards. The difference $W(x)=\Psi(x/2)-\Psi(x)$ has support in $[2/3,16/9]$. The sum of $W(n/2^i)$ telescopes to one, starting at $i=0$ and ending with the first scale above $H^5$. For logarithmic terms use the two fixed weights $W(x)\log x$ and $W(x)$ with scalar multipliers $1$ and $\log(2^i)$. In particular the fourth moment never requires a varying support or a sharp cutoff of a smooth factor. See [WindowDecomposition.lean](../PrimeVariance/WindowDecomposition.lean) and [WindowExpansion.lean](../PrimeVariance/WindowExpansion.lean).
+
+### A finite substitute for truncated Perron inversion
+
+[IntervalModes.lean](../PrimeVariance/IntervalModes.lean) treats every prefix $(\lfloor X\rfloor,p]$ of the integer interval, with $p\le X+Z$. Use the coordinates
+$$
+\theta(x)=\tfrac12+(\log x-\log X)/128
+$$
+and take the grid of $2L$ points spaced by $1/(2L)$. Retain the grid points in the half-open interval with endpoints $\theta(\lfloor X\rfloor+1/2)$ and $\theta(p+1/2)$. At $\theta(n)$ sum the kernel
+$$
+\frac1{2L^2}\left|\sum_{0\le i<L} e(i(\theta(n)-j/(2L)))\right|^2
+$$
+over these points. Finite orthogonality makes the full grid sum exactly one. For integers in the range $X/2^{31}\le n\le 2^{31}X$, every grid point counted on the wrong side is at distance at least $1/(2^{40}X)$. Hence the uniform error is at most $2^{82}X^2/L$.
+
+The finite Fourier coefficients have modulus at most $\min(2Z/X,4/(1+|m|))$ for $L\ge X$. The first estimate counts grid points. The second uses a geometric progression. The multiplication of the factors can therefore use precisely the integer heights already covered by the discrete sieve. The kernel approximates the indicator. Its Fourier expansion is exact.

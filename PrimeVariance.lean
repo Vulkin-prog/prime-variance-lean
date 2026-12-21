@@ -67,3 +67,4 @@ public import PrimeVariance.WaveVariation
 public import PrimeVariance.SmoothHybrid
 public import PrimeVariance.WindowBox
 public import PrimeVariance.WindowHeathBrown
+public import PrimeVariance.IntervalModes

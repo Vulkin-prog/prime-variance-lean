@@ -478,3 +478,11 @@ import PrimeResults
 #print axioms PrimeVariance.Height.heath_brown_five
 #print axioms PrimeVariance.Height.remainder_zero
 #print axioms PrimeVariance.Height.expand_vonMangoldt
+#print axioms PrimeVariance.Height.geometric
+#print axioms PrimeVariance.Height.comb_energy
+#print axioms PrimeVariance.Height.fejer_away
+#print axioms PrimeVariance.Height.fejer_fourier
+#print axioms PrimeVariance.Height.gridCoeff_geometric
+#print axioms PrimeVariance.Height.Prefix.fejer
+#print axioms PrimeVariance.Height.windowed_error
+#print axioms PrimeVariance.Height.octave_estimate
