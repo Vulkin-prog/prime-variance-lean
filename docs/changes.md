@@ -651,3 +651,18 @@ exceptions. The choice $\eta=\min(\xi/5,(\xi+1/30)/9,1/30)$ and $\nu=\eta$ prove
 At integral heights $m$ the twists are $e(m\log n/128)$, where $e(x)=\exp(2\pi i x)$. First take $0\le m<U$ and a single dyadic interval of integers $n\le M$. After removing a common phase put $x_n=(\log n-\log N)/128\in[0,1)$, with $N$ the lower endpoint. Group by $j=\lfloor Ux_n\rfloor$. Each group lies in an interval of length at most $1+128M/U$. For the phase $e(mj/U)$, finite Fourier orthogonality leaves the sum of the energies over the groups multiplied by $U$. Lemma 4.1 on these short intervals gives the cost $O(UD+M)$, with $D=S^2a$.
 
 To restore the exact phase, expand $\exp(2\pi i(m/U)(Ux_n-j))$. Each term factors into a row weight and a column weight, with total norm cost at most $\exp(2\pi)$. The estimate `Height.sieve_exp` makes this passage by a limit of finite sums. [HybridSieve.lean](../PrimeVariance/HybridSieve.lean) treats the symmetric height interval, arbitrary coefficients and the fourth moment of a product via the divisor bound. These steps require no integral in the height variable.
+
+### A real-variable estimate for the transformed weight in `10
+
+Let $F$ be smooth with support in $(1/2,2)$ and set
+$$
+K_F(t,y)=\int F(x)e(t\log x-yx)\,dx .
+$$
+For $y\ne0$, put $d=t-yx$ and $Y=|y|$. Integrate by parts with $xd/(d^2+Y)$, leaving the remainder $Y/(d^2+Y)$. This remainder integrates to at most $\pi/\sqrt Y$ by an arctangent primitive. The same expression controls the nonconstant part of the derivative of the multiplier. It follows that $K_F(t,y)\ll_F Y^{-1/2}$ uniformly, with $O_F(Y^{-1})$ when $4|t|\le Y$.
+
+Removing the phase gives the exact identity
+$$
+y\,\partial_y\big(e(t\log |y|)K_F(t,y)\big)
+=-e(t\log |y|)K_{(xF)'}(t,y).
+$$
+Hence on dyadic blocks the same bounds hold for total variation after the phase is removed. A second application, to $F/x$, gives $O_F((1+|t|)/Y^2)$ in the far range. See `Height.factorOut_deriv`, `Height.wave_tail` and `Height.Price.variation`. The estimates allow us to retain the height as a multiplicative twist in the Poisson formula.

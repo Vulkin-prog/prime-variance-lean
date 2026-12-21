@@ -63,3 +63,4 @@ public import PrimeVariance.LargeUnion
 public import PrimeVariance.DirectExceptional
 public import PrimeVariance.DirectVariance
 public import PrimeVariance.HybridSieve
+public import PrimeVariance.WaveVariation

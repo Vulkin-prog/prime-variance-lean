@@ -443,3 +443,10 @@ import PrimeResults
 #print axioms PrimeVariance.Height.LocalSieve.hybrid
 #print axioms PrimeVariance.Height.LocalSieve.second
 #print axioms PrimeVariance.Height.LocalSieve.fourth
+#print axioms PrimeVariance.Height.remnant_integral
+#print axioms PrimeVariance.Height.cancellation
+#print axioms PrimeVariance.Height.Amplitude.uniform
+#print axioms PrimeVariance.Height.Amplitude.far
+#print axioms PrimeVariance.Height.factorOut_deriv
+#print axioms PrimeVariance.Height.wave_tail
+#print axioms PrimeVariance.Height.Price.variation
