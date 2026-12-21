@@ -12,7 +12,7 @@ Numbering follows the [published v1](https://doi.org/10.5281/zenodo.25442185). A
 | Proposition 2.1 | Mixed moment | Open |
 | Proposition 2.2 | Test function cost | Open |
 | Lemma 4.1 | Large sieve | Proved for the operator and its adjoint |
-| Lemma 5.1 | Paired moment | Open |
+| Lemma 5.1 | Paired moment | Proved for Schwartz weights and all positive lengths |
 | Lemma 6.1 | Character sums over reduced fractions | Proved, with an explicit finite strengthening |
 | Proposition 8.1 | Exceptional set estimate | Open |
 | Lemma 10.1 | Hybrid short moment | Open |
@@ -43,3 +43,10 @@ All declarations below are in the namespace PrimeVariance. The positive integer 
 * [Grid.lean](../PrimeVariance/Grid.lean) and [Farey.lean](../PrimeVariance/Farey.lean) prove the additive large sieve and the spacing of reduced residues.
 * [Gauss.lean](../PrimeVariance/Gauss.lean) uses Mathlib's primitive Gauss sum identities to prove multiplicative_to_additive.
 * [LargeSieve.lean](../PrimeVariance/LargeSieve.lean) proves lemma_4_1 in both directions with the same explicit constant for arbitrary restricted families.
+
+## Lemma 5.1
+
+* [Convolution.lean](../PrimeVariance/Convolution.lean) and [AbelWeights.lean](../PrimeVariance/AbelWeights.lean) control products, divisor losses, and finite sums with row-dependent weights.
+* [Schwartz.lean](../PrimeVariance/Schwartz.lean) and [Poisson.lean](../PrimeVariance/Poisson.lean) prove the scaled Poisson identity and its version for primitive characters, Smooth.poisson_character.
+* [Samples.lean](../PrimeVariance/Samples.lean) and [SmoothMoment.lean](../PrimeVariance/SmoothMoment.lean) give partial summation, the limit of the boundary term, and Paired.variable_moment.
+* [Paired.lean](../PrimeVariance/Paired.lean) proves lemma_5_1. It keeps the squared coefficient norm and quantifies the subpower loss.

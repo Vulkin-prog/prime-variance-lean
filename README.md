@@ -17,6 +17,8 @@ The check builds the library and prints the axioms of selected results.
 
 **Lemma 4.1 is proved.** [The large sieve](PrimeVariance/LargeSieve.lean) holds with constant $28M+16 S^2 e$ for both the operator and its adjoint. The proof uses a finite Fourier grid and primitive Gauss sums.
 
+**Lemma 5.1 is proved.** [The paired moment estimate](PrimeVariance/Paired.lean) applies to all positive lengths and all Schwartz weights. The argument allows the dual scale to vary with the conductor.
+
 **Lemma 6.1 is proved.** [The proof](PrimeVariance/FractionMoment.lean) gives a finite bound with explicit constant before normalisation. The total error is at most $2UJ\tau(q)\sum_x |c_x|^2$ for the sum over primitive characters of either parity. A geometric count handles both signs in one interval. The [derivation](docs/changes.md) explains the improvement over the dyadic estimate in §6.
 
 [Variance.lean](PrimeVariance/Variance.lean) defines the sum of squares around the empirical mean. For any real weights on a finite set of integers, it proves the exact cost of moving the centre. In the case of the paper, the additional term for centring at $X/\varphi(q)$ is $(X-\psi_q(X))^2/\varphi(q)$.

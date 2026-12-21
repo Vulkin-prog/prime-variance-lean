@@ -11,3 +11,6 @@ import PrimeVariance
 #print axioms PrimeVariance.Grid.additive
 #print axioms PrimeVariance.multiplicative_to_additive
 #print axioms PrimeVariance.lemma_4_1
+#print axioms PrimeVariance.Smooth.poisson_character
+#print axioms PrimeVariance.Paired.variable_moment
+#print axioms PrimeVariance.lemma_5_1

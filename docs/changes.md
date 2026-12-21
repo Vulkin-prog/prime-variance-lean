@@ -66,3 +66,26 @@ All terms have real part at least $1/2$. The new frequencies $x_i+h/N$ are disti
 Two reduced fractions with denominators $sa$ and $s'a$ have a common denominator $ss'a\le 4 S^2 e$. One may therefore take $B=4 S^2 e$. For a primitive character the Gauss sum has absolute value $\sqrt{sa}$. After the Gauss expansion, extending the sum to all characters and using Parseval costs a factor $\varphi(sa)/(sa)\le1$. This keeps the linear dependence on $e$.
 
 The intermediate result **LargeSieve.sieve** allows any injectively indexed list of moduli such that each pair, including equal pairs, has some common multiple at most $B$.
+
+## §5 · A paired moment without separating the conductors by Fourier inversion
+
+**Proved in Lean.** In the notation of Lemma 5.1 put $T=Sa$, $D=S^2e$, $E=\sum |z_n|^2$. For any Schwartz function $W$ and $0<\delta\le1$, **lemma_5_1** proves
+
+$$
+\sum_{\omega\in F}|D_N(\omega)K_\omega|^2
+\le C_{\delta,W}(N\sqrt T)^\delta E H(N\sqrt T+D).
+$$
+
+Here $N$ is an upper support bound, so use $2N$ for a dyadic block $[N,2N]$. The estimate holds for every $H>0$. The family may be restricted arbitrarily within the primitive characters of the indicated conductors, all greater than one. In the paper $S\ge X^{\lambda/8}$ and this restriction is automatic. Since $a\mid e$, taking square roots and using $E\le NX^{o(1)}$ on polynomial scales gives (5.4) in the notation of v1.
+
+### Variable-length summation by parts
+
+The core estimate **Paired.variable_moment** handles a different length $h_\omega\in[R,2R]$ in each row. Let $j\ge1$, put $v_j=1+j/R$ and $w_j=1/(Rv_j^2)$. The inequality $\sum w_j\le1$ follows by comparison with the telescoping differences of $R/(R+j)$. The first derivative bound for a Schwartz function gives
+
+$$
+|W(j/h_\omega)-W((j+1)/h_\omega)|\le C_W w_j/v_j^2.
+$$
+
+Apply Abel summation and weighted Cauchy with $w_j$. The resulting square is bounded by the weighted sum of the squares of the products of $D_N$ with the ordinary character prefixes, with weights $C_W^2 w_j/v_j^4$. For each prefix multiply out the polynomials. Grouping by products and applying Cauchy on the divisors bounds the squared coefficient norm by $jE\max_{n\le Nj}\tau(n)$. Lemma 4.1 now applies. With $X_0\ge NR$, use $j\le Rv_j$, $Nj+D\le (NR+D)v_j$ and $\tau(n)\ll_\delta X_0^\delta v_j$. Together these cost at most three powers of $v_j$. This argument works even for $R<1$.
+
+For $H\le\sqrt T$ conjugate the short sum and use $R=H$. Otherwise exact Poisson summation (**Smooth.poisson_character**) replaces the length by $sa/H$ and introduces a factor of squared absolute value $H^2/(sa)$. Take $R=T/H$ so that this factor times $R$ is at most $H$. This removes the dyadic separation of the dual weight and the truncation at a large power of $X$ in the proof of Lemma 5.1. It does not change the main power saving.

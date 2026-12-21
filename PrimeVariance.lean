@@ -1,4 +1,4 @@
 module
 
 public import PrimeVariance.FractionMoment
-public import PrimeVariance.LargeSieve
+public import PrimeVariance.Paired
