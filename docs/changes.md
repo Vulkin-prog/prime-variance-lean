@@ -292,3 +292,26 @@ $$
 $$
 
 If the target $M$ is at most $EK$ and $1<q/T$ with $T\ge K^3$, it suffices to prove a mean lower bound $M$ at each parity and each possible primitive conductor $d\mid q$, $d\ge q/T$. Missing primitive families contribute zero. The resulting lower bound for the sum over nonprincipal characters divided by $\varphi(q)$ is $M-2E-4K^5$. One $E$ accounts for the multiplicative loss above. The other pays for all smaller conductors using $\tau(q)(q/T)EK\le\varphi(q)E$. Mixed.transfer applies equally to translated intervals.
+
+### Translated tests and the range of Theorem 1.5
+
+Write $T=x/Z$, $Y=Z/q$ and $D=X^\lambda$. With $0\le x\le 2X$ the second moment of the translated test is at most
+$Z(H_I\|\Phi\|_2^2+X^{-\lambda/10})$ for sufficiently large $X$ whenever $YD^2\le P$, $PD\le\sqrt Z$ and the squarefree support lies inside $[YD^2,P]$. This estimate is independent of the prime sum argument.
+
+For the proof put $F(t)=\Phi(t-T)+\sigma\Phi(-t-T)$ and $W=\widehat F$. Plancherel gives
+
+$$
+ \widehat{|W|^2}(v)=\int\overline{F(t)} F(t-v)\,dt.
+$$
+
+This vanishes outside the three windows of radius two centred at $0,2T,-2T$. Keeping both signs in the same square also gives the exact central mass $2\|\Phi\|_2^2$. After Möbius inversion, retain the zero sample throughout. For a divisor $b>D$ the uniform envelope $|\widehat\Phi(v)|+|\widehat\Phi(-v)|$ bounds the contribution at step $bY/d$ by $O_\Phi(1+d/(DY))$.
+
+For $b\le D$ count the nonzero products $nd$ in the three windows dilated by $bY$. There are at most $18bY$ possible products. Each has at most $X^{o(1)}$ representations with $d$ positive. The factor $1/b$ removes the dependence on $b$ in this count. The band on the local slice $a$ implies $YD^2\le ad$. Thus $1/d\le a/(YD^2)$, which pays for the sum over $b\le D$ and leaves an error $a X^{o(1)}/D$. There is no separate cutoff on small $d$.
+
+The mixed estimate from the uniform twist input permits the upper scale $U=\sqrt{qZ/X}$ before shrinking the band. Its width is exactly
+
+$$
+ \log\frac{U}{Z/q}=\frac32\log\frac{q}{(XZ)^{1/3}} .
+$$
+
+The resulting bound holds for every $0\le x\le 2X-Z$ and $(XZ)^{1/3} X^\delta\le q\le Z\le X$, for the complex empirical variance and each available primitive parity. In the example $Z=X^{4/5}$ and $q=X^{5/8+o(1)}$, the coefficient of $Z\log X$ for the unit weight increases from $1/40$ to $3/80$. This is an extension of the published theorem. It does not assert optimality.

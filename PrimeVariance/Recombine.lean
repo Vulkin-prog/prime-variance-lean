@@ -76,14 +76,16 @@ theorem mean_slices [NeZero q] (hs : ∀ l ∈ s, Squarefree l)
   rw [mean_mul, mean_sum]
   simp_rw [mean_mul]
 
-/-- A finite form of Proposition 2.2, valid on arbitrary squarefree subsets of the band. -/
-theorem finite [NeZero q] (h : Control X K) (z : Scales X q P (X/q) D J)
+theorem finite_of_diagonal [NeZero q] (h : Control X K) (z : Scales X q P (X/q) D J)
     (hm : 0 < (family q σ).card)
     (hf : (q : ℝ) ≤ 4 * (family q σ).card * (q.divisors.card : ℝ) ^ 2)
     (hs : ∀ l ∈ s, Squarefree l)
     (hl : ∀ l ∈ s, X / q * D ≤ (l : ℝ) ∧ (l : ℝ) ≤ P) (Φ : 𝓢(ℝ, ℂ))
     (hEK : Smooth.energy Φ ≤ K)
-    (hb : SampleBound (Smooth.G σ Φ) (Smooth.energy Φ) K)
+    (hd : ∀ a ∈ locals q, Slice (slice s q a) q P →
+      (∀ d ∈ slice s q a, X / q * D ≤ a * (d : ℝ)) →
+      X / q * diagonal (slice s q a) q (Smooth.G σ Φ) (X/q) J ≤
+      (q.totient : ℝ) / q * Smooth.energy Φ * bandMass (slice s q a) + a * K ^ 4 / D)
     {k : ℕ} (ht : K * tailConstant (Smooth.G σ Φ) (k+1) * X ^ 3 ≤ D ^ k) :
     mean q σ (fun χ => ‖test s sharp Φ X χ‖ ^ 2) ≤
       X * (bandMass s * Smooth.energy Φ + 37 * K ^ 10 / D) := by
@@ -103,8 +105,24 @@ theorem finite [NeZero q] (h : Control X K) (z : Scales X q P (X/q) D J)
   rw [mean_congr (fun χ hχ => test_dual_norm (fun d hd => ⟨ha'.pos d hd,ha'.unit d hd⟩)
     Φ hX hχ hq), mean_mul, mean_mul]
   exact mul_le_mul_of_nonneg_left
-    (slice_moment h z hm hf ha' h₀ hl' (Smooth.energy_nonneg Φ) hEK hb ht) hX.le
+    (slice_moment_of_diagonal h z hm hf ha' h₀ (Smooth.energy_nonneg Φ) hEK
+      (hd a ha ha' hl') ht) hX.le
 
+
+/-- A finite form of Proposition 2.2, valid on arbitrary squarefree subsets of the band. -/
+theorem finite [NeZero q] (h : Control X K) (z : Scales X q P (X/q) D J)
+    (hm : 0 < (family q σ).card)
+    (hf : (q : ℝ) ≤ 4 * (family q σ).card * (q.divisors.card : ℝ) ^ 2)
+    (hs : ∀ l ∈ s, Squarefree l)
+    (hl : ∀ l ∈ s, X / q * D ≤ (l : ℝ) ∧ (l : ℝ) ≤ P) (Φ : 𝓢(ℝ, ℂ))
+    (hEK : Smooth.energy Φ ≤ K)
+    (hb : SampleBound (Smooth.G σ Φ) (Smooth.energy Φ) K)
+    {k : ℕ} (ht : K * tailConstant (Smooth.G σ Φ) (k+1) * X ^ 3 ≤ D ^ k) :
+    mean q σ (fun χ => ‖test s sharp Φ X χ‖ ^ 2) ≤
+      X * (bandMass s * Smooth.energy Φ + 37 * K ^ 10 / D) :=
+  finite_of_diagonal h z hm hf hs hl Φ hEK (fun _ _ ha hb' =>
+    diagonal_le h z.q_one z.q_le ha z.P_le (zero_lt_one.trans_le z.Y_one)
+      (zero_lt_one.trans_le z.D_one) hb' hb J) ht
 
 end Cost
 

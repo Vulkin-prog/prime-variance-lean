@@ -33,12 +33,12 @@ theorem summable_step (W : 𝓢(ℝ, ℂ)) {t : ℝ} (ht : 0 < t) :
     Summable fun n : ℤ => W (n * t) := by
   simpa only [div_inv_eq_mul] using summable_scaled W (inv_ne_zero ht.ne')
 
-theorem coprime_sampling (W : 𝓢(ℝ, ℂ)) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ {m : ℕ}, 0 < m → ∀ {t : ℝ}, 0 < t →
+/-- The error may depend on the step and modulus. -/
+theorem coprime_sampling_at (W : 𝓢(ℝ, ℂ)) {m : ℕ} (hm : 0 < m)
+    {t C : ℝ} (ht : 0 < t) (h : ∀ d ∈ m.divisors,
+      ‖(∑' n : ℤ, W (n * (d*t))) - (((d*t)⁻¹ : ℝ) : ℂ) * ∫ x, W x‖ ≤ C) :
       ‖(∑' n : ℤ, if n.natAbs.Coprime m then W (n * t) else 0) -
         (((m.totient : ℝ) / m / t : ℝ) : ℂ) * ∫ x, W x‖ ≤ C * m.divisors.card := by
-  obtain ⟨C,hC,h⟩ := sampling W
-  refine ⟨C,hC,fun {m} hm {t} ht => ?_⟩
   let I := ∫ x, W x
   let A (d : ℕ) := ∑' n : ℤ, W (n * (d * t))
   have he (d : ℕ) : ∑' n : ℤ, W ((↑((d : ℤ) * n) : ℝ) * t) = A d := by
@@ -48,25 +48,31 @@ theorem coprime_sampling (W : 𝓢(ℝ, ℂ)) :
     sum_div, sum_mul, ← sum_sub_distrib]
   refine (norm_sum_le _ _).trans ((sum_le_sum (g := fun _ => C) ?_).trans_eq ?_)
   · intro d hd
-    have hd' := Nat.pos_of_mem_divisors hd
-    have ht' : 0 < d * t := by positivity
     rw [show (moebius d : ℂ) * A d - (moebius d : ℂ) / d / t * I =
       (moebius d : ℂ) * (A d - (((d * t : ℝ)⁻¹ : ℝ) : ℂ) * I) by
         simp only [Complex.ofReal_inv, Complex.ofReal_mul, Complex.ofReal_natCast,
           mul_inv, div_eq_mul_inv]
         ring, norm_mul]
-    exact (mul_le_of_le_one_left (norm_nonneg _) (norm_moebius_le d)).trans (h _ ht')
+    exact (mul_le_of_le_one_left (norm_nonneg _) (norm_moebius_le d)).trans (h d hd)
   · simp [mul_comm]
 
-/-- Sampling only the positive frequencies, with the density factor intact. -/
-theorem parity_sampling (Φ : 𝓢(ℝ, ℂ)) (hΦ : ∀ x ≤ 0, Φ x = 0) (σ : Sign) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ {m : ℕ}, 1 < m → ∀ {t : ℝ}, 0 < t →
-      ∀ s : Finset ℕ, (∀ j ∈ s, 0 < j ∧ j.Coprime m) →
-      ∑ j ∈ s, ‖G σ Φ (j * t)‖ ^ 2 ≤
-        (m.totient : ℝ) / m / t * energy Φ + C * m.divisors.card := by
+theorem coprime_sampling (W : 𝓢(ℝ, ℂ)) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ {m : ℕ}, 0 < m → ∀ {t : ℝ}, 0 < t →
+      ‖(∑' n : ℤ, if n.natAbs.Coprime m then W (n * t) else 0) -
+        (((m.totient : ℝ) / m / t : ℝ) : ℂ) * ∫ x, W x‖ ≤ C * m.divisors.card := by
+  obtain ⟨C,hC,h⟩ := sampling W
+  refine ⟨C,hC,fun {m} hm {t} ht => ?_⟩
+  exact coprime_sampling_at W hm ht fun d hd =>
+    h _ (mul_pos (Nat.cast_pos.mpr (Nat.pos_of_mem_divisors hd)) ht)
+
+theorem parity_sampling_at (Φ : 𝓢(ℝ, ℂ)) (hΦ : ∀ x ≤ 0, Φ x = 0)
+    (σ : Sign) {m : ℕ} (hm : 1 < m) {t C : ℝ} (ht : 0 < t)
+    (hr : ‖(∑' n : ℤ, if n.natAbs.Coprime m then square (G σ Φ) (n * t) else 0) -
+        (((m.totient : ℝ) / m / t : ℝ) : ℂ) * ∫ x, square (G σ Φ) x‖ ≤ C)
+    (s : Finset ℕ) (hs : ∀ j ∈ s, 0 < j ∧ j.Coprime m) :
+    ∑ j ∈ s, ‖G σ Φ (j * t)‖ ^ 2 ≤
+        (m.totient : ℝ) / m / t * energy Φ + C/2 := by
   let W := G σ Φ
-  obtain ⟨C,hC,h⟩ := coprime_sampling (square W)
-  refine ⟨C/2, by positivity, fun {m} hm {t} ht s hs => ?_⟩
   let f (n : ℤ) := if n.natAbs.Coprime m then square W (n * t) else 0
   let g (j : ℕ) := if j.Coprime m then ‖W (j * t)‖ ^ 2 else 0
   have hf : Summable f := by
@@ -88,7 +94,6 @@ theorem parity_sampling (Φ : 𝓢(ℝ, ℂ)) (hΦ : ∀ x ≤ 0, Φ x = 0) (σ 
     rw [tsum_split_zero f hf h0]
     simp only [hneg, he, ← two_mul, tsum_mul_left, Complex.ofReal_mul,
       Complex.ofReal_ofNat, Complex.ofReal_tsum]
-  have hr := h (by omega : 0 < m) ht
   change ‖(∑' n, f n) - _ * ∫ x, square (G σ Φ) x‖ ≤ _ at hr
   rw [ht', integral_square, energy_G σ Φ hΦ, ← Complex.ofReal_mul, ← Complex.ofReal_sub,
     Complex.norm_real, Real.norm_eq_abs] at hr
@@ -98,6 +103,18 @@ theorem parity_sampling (Φ : 𝓢(ℝ, ℂ)) (hΦ : ∀ x ≤ 0, Φ x = 0) (σ 
     rw [sum_congr rfl he']
     exact hg.sum_le_tsum s (fun j _ => by split <;> positivity)
   · linarith [(le_abs_self _).trans hr]
+
+/-- Sampling only the positive frequencies, with the density factor intact. -/
+theorem parity_sampling (Φ : 𝓢(ℝ, ℂ)) (hΦ : ∀ x ≤ 0, Φ x = 0) (σ : Sign) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ {m : ℕ}, 1 < m → ∀ {t : ℝ}, 0 < t →
+      ∀ s : Finset ℕ, (∀ j ∈ s, 0 < j ∧ j.Coprime m) →
+      ∑ j ∈ s, ‖G σ Φ (j * t)‖ ^ 2 ≤
+        (m.totient : ℝ) / m / t * energy Φ + C * m.divisors.card := by
+  let W := G σ Φ
+  obtain ⟨C,hC,h⟩ := coprime_sampling (square W)
+  refine ⟨C/2, by positivity, fun {m} hm {t} ht s hs => ?_⟩
+  apply (parity_sampling_at Φ hΦ σ hm ht (h (by omega : 0 < m) ht) s hs).trans_eq
+  ring
 
 end
 end Smooth

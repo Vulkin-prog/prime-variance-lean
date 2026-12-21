@@ -16,3 +16,5 @@ public import PrimeVariance.Projection
 public import PrimeVariance.MainPairing
 public import PrimeVariance.Conductor
 public import PrimeVariance.Individual
+public import PrimeVariance.ShortCore
+public import PrimeVariance.Short

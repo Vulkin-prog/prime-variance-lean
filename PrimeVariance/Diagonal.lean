@@ -78,14 +78,13 @@ def SampleBound (W : 𝓢(ℝ, ℂ)) (E K : ℝ) : Prop :=
     ∑ j ∈ u, ‖W (j * t)‖ ^ 2 ≤
       (m.totient : ℝ) / m / t * E + K * m.divisors.card
 
-theorem row_diagonal (h : Control X K) (hq : 1 < q) (hqX : (q : ℝ) ≤ X)
-    (hd : 0 < d) (hdX : (d : ℝ) ≤ X) (hc : d.Coprime q)
-    (hY : 0 < Y) (hD : 0 < D) (hband : Y * D ≤ a * (d : ℝ))
-    {W : 𝓢(ℝ, ℂ)} {E : ℝ} (hb : SampleBound W E K) (J : ℝ) :
+theorem row_of_samples (hq : 0 < q) (hd : 0 < d) (hc : d.Coprime q)
+    (hY : 0 < Y) {W : 𝓢(ℝ, ℂ)} {E R : ℝ} {J : ℝ}
+    (he : ∑ j ∈ freqs q J d, ‖W (j * (Y/d))‖^2 ≤
+      ((d*q).totient : ℝ) / ↑(d*q) / (Y/d) * E + R) :
     Y * ∑ j ∈ freqs q J d, ‖coeff W Y ⟨d,j⟩‖ ^ 2 ≤
-      ((q.totient : ℝ) / q * E + a * K ^ 3 / D) * (1 / (d.totient : ℝ)) := by
-  have hdq := hq.trans_le (Nat.le_mul_of_pos_left q hd)
-  have he := hb hdq (by positivity : 0 < Y / d) (freqs q J d) fun j hj => (mem_filter.mp hj).2
+      (q.totient : ℝ) / q * E * (1 / (d.totient : ℝ)) +
+        Y * ((1 / (d.totient : ℝ)) ^ 2 * R) := by
   calc
     _ ≤ Y * ((1 / (d.totient : ℝ)) ^ 2 * ∑ j ∈ freqs q J d, ‖W (j * (Y / d))‖ ^ 2) := by
       apply mul_le_mul_of_nonneg_left _ hY.le
@@ -97,8 +96,19 @@ theorem row_diagonal (h : Control X K) (hq : 1 < q) (hqX : (q : ℝ) ≤ X)
     _ ≤ _ := by
       apply (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left he
         (by positivity : 0 ≤ (1 / (d.totient : ℝ)) ^ 2)) hY.le).trans
-      rw [mul_add, mul_add, add_mul, density_cancel (by omega) hd hc hY]
-      exact add_le_add_right
+      rw [mul_add, mul_add, density_cancel hq hd hc hY]
+
+theorem row_diagonal (h : Control X K) (hq : 1 < q) (hqX : (q : ℝ) ≤ X)
+    (hd : 0 < d) (hdX : (d : ℝ) ≤ X) (hc : d.Coprime q)
+    (hY : 0 < Y) (hD : 0 < D) (hband : Y * D ≤ a * (d : ℝ))
+    {W : 𝓢(ℝ, ℂ)} {E : ℝ} (hb : SampleBound W E K) (J : ℝ) :
+    Y * ∑ j ∈ freqs q J d, ‖coeff W Y ⟨d,j⟩‖ ^ 2 ≤
+      ((q.totient : ℝ) / q * E + a * K ^ 3 / D) * (1 / (d.totient : ℝ)) := by
+  have hdq := hq.trans_le (Nat.le_mul_of_pos_left q hd)
+  have he := hb hdq (by positivity : 0 < Y / d) (freqs q J d) fun j hj => (mem_filter.mp hj).2
+  apply (row_of_samples (by omega) hd hc hY he).trans
+  rw [add_mul]
+  exact add_le_add_right
         (sampling_loss h (by omega) hqX hd hdX hD hband (zero_le_one.trans h.one) le_rfl) _
 
 /-- No lower cutoff on d is required. The factor a in the error will pair with 1/φ(a). -/

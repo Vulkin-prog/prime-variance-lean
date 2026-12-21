@@ -88,11 +88,12 @@ theorem combine_losses (hD : 1 ≤ D) (hK : 1 ≤ K) {A M : ℝ}
   simp only [div_eq_mul_inv] at h₁ h₂ h₃ ⊢
   linarith only [h₁,h₂,h₃]
 
-theorem slice_moment [NeZero q] (h : Control X K) (z : Scales X q P Y D J)
+theorem slice_moment_of_diagonal [NeZero q] (h : Control X K) (z : Scales X q P Y D J)
     (hm : 0 < (family q σ).card)
     (hf : (q : ℝ) ≤ 4 * (family q σ).card * (q.divisors.card : ℝ) ^ 2)
-    (hs : Slice s q P) (ha : 0 < a) (hband : ∀ d ∈ s, Y * D ≤ a * (d : ℝ))
-    {W : 𝓢(ℝ, ℂ)} (hE : 0 ≤ E) (hEK : E ≤ K) (hb : SampleBound W E K)
+    (hs : Slice s q P) (ha : 0 < a)
+    {W : 𝓢(ℝ, ℂ)} (hE : 0 ≤ E) (hEK : E ≤ K)
+    (hd : Y * diagonal s q W Y J ≤ (q.totient : ℝ) / q * E * bandMass s + a * K ^ 4 / D)
     {k : ℕ} (ht : K * tailConstant W (k+1) * X ^ 3 ≤ D ^ k) :
     Y * mean q σ (fun χ => ‖dual s W Y χ‖ ^ 2) ≤
       (q.totient : ℝ) / q * E * bandMass s + a * (37 * K ^ 7 / D) := by
@@ -113,12 +114,23 @@ theorem slice_moment [NeZero q] (h : Control X K) (z : Scales X q P Y D J)
   apply le_trans _ (combine_losses z.D_one h.one (by exact_mod_cast ha) (by positivity) he)
   apply add_le_add_left
   apply mul_le_mul_of_nonneg_left _ (by positivity)
-  have hd := diagonal_le h z.q_one z.q_le hs z.P_le hY hD hband hb J
   apply (mul_le_mul_of_nonneg_left (truncated_moment hs hJ W Y hm) hY.le).trans
   rw [mul_left_comm Y]
   exact mul_le_mul (add_le_add_right (gram_loss h z hm hf) _) hd
     (mul_nonneg hY.le (sum_nonneg fun _ _ => sq_nonneg _)) (by positivity)
 
+
+theorem slice_moment [NeZero q] (h : Control X K) (z : Scales X q P Y D J)
+    (hm : 0 < (family q σ).card)
+    (hf : (q : ℝ) ≤ 4 * (family q σ).card * (q.divisors.card : ℝ) ^ 2)
+    (hs : Slice s q P) (ha : 0 < a) (hband : ∀ d ∈ s, Y * D ≤ a * (d : ℝ))
+    {W : 𝓢(ℝ, ℂ)} (hE : 0 ≤ E) (hEK : E ≤ K) (hb : SampleBound W E K)
+    {k : ℕ} (ht : K * tailConstant W (k+1) * X ^ 3 ≤ D ^ k) :
+    Y * mean q σ (fun χ => ‖dual s W Y χ‖ ^ 2) ≤
+      (q.totient : ℝ) / q * E * bandMass s + a * (37 * K ^ 7 / D) :=
+  slice_moment_of_diagonal h z hm hf hs ha hE hEK
+    (diagonal_le h z.q_one z.q_le hs z.P_le (zero_lt_one.trans_le z.Y_one)
+      (zero_lt_one.trans_le z.D_one) hband hb J) ht
 
 end Cost
 

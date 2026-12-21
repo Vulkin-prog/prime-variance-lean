@@ -8,7 +8,7 @@ Numbering follows the [published v1](https://doi.org/10.5281/zenodo.25442185). A
 | Theorem 1.2 | Primitive characters of either parity | Lower bound derived under Dirichlet nonvanishing |
 | Theorem 1.3 | Exceptional moduli | Open |
 | Corollary 1.4 | Positive bound below the two-thirds threshold | Open |
-| Theorem 1.5 | Short interval variance | Open |
+| Theorem 1.5 | Short interval variance | Both conclusions and an extension derived under Dirichlet nonvanishing |
 | Proposition 2.1 | Mixed moment | Full asymptotic estimate derived under Dirichlet nonvanishing |
 | Proposition 2.2 | Test function cost | Proved with power saving and arbitrary squarefree subsets |
 | Lemma 4.1 | Large sieve | Proved for the operator and its adjoint |
@@ -93,3 +93,9 @@ All declarations below are in the namespace PrimeVariance. The positive integer 
 * [Width.lean](../PrimeVariance/Width.lean) fixes the power loss and accounts for the uniform error. [CoreLower.lean](../PrimeVariance/CoreLower.lean) applies Proposition 2.2 at the initial origin. [Conductor.lean](../PrimeVariance/Conductor.lean) proves Mixed.UniformTwists.conductor, the exact lower bound in Theorem 1.2 from the explicit estimate on individual prime twists.
 * [Imprimitive.lean](../PrimeVariance/Imprimitive.lean) and [Transfer.lean](../PrimeVariance/Transfer.lean) yield the finite loss estimate Mixed.transfer for induced characters. [ChangeWidth.lean](../PrimeVariance/ChangeWidth.lean) and [LargeConductors.lean](../PrimeVariance/LargeConductors.lean) give uniform control in the whole range of admissible moduli.
 * [Individual.lean](../PrimeVariance/Individual.lean) proves Mixed.individual_of_pairing and Mixed.UniformTwists.individual, including all moduli congruent to two modulo four in Theorem 1.1.
+
+## Theorem 1.5
+
+* [Translation.lean](../PrimeVariance/Translation.lean) and [ShiftSupport.lean](../PrimeVariance/ShiftSupport.lean) locate the three possible frequency windows by autocorrelation. [Peaks.lean](../PrimeVariance/Peaks.lean) and [ShiftError.lean](../PrimeVariance/ShiftError.lean) count nonzero products in the windows and give a coprime sampling bound for each step.
+* [ShiftDiagonal.lean](../PrimeVariance/ShiftDiagonal.lean) and [ShiftCost.lean](../PrimeVariance/ShiftCost.lean) prove Cost.translated_subset with power saving. [ShortCore.lean](../PrimeVariance/ShortCore.lean) proves Mixed.moving_of_pairing, including the passage to induced characters.
+* [ShortVariance.lean](../PrimeVariance/ShortVariance.lean) gives Parseval for complex weights. [ShortWidth.lean](../PrimeVariance/ShortWidth.lean) computes the width and compares it with the original. [Short.lean](../PrimeVariance/Short.lean) gives both Mixed.UniformTwists.extended and Mixed.UniformTwists.interval. The implication from the extension to the published result is Mixed.ExtendedShort.original.
