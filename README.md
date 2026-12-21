@@ -11,13 +11,17 @@ Lean **4.37.1** and Mathlib **v4.37.1** are pinned. With elan installed, run
     lake exe cache get
     ./scripts/check.sh
 
-The check builds the library and prints the axioms of selected results.
+The check builds [PrimeResults.lean](PrimeResults.lean) and audits the dependencies of every declaration in [scripts/Audit.lean](scripts/Audit.lean). It fails on missing output or axioms outside the standard list of propext, Classical.choice and Quot.sound.
+
+For a faster build of the arithmetic arguments alone, run **lake build PrimeVariance**. A full build also checks 802 modules in [AffineGRH](AffineGRH), carried over from the [Elliott proof](https://github.com/Vulkin-prog/affine-elliott-lean/tree/0ab1014590b54c25ad1ccee5bb29ad43281ac785/AffineGRH). The full proof of nonvanishing can take several hours on a small computer. No precompiled proof objects from that repository are required.
 
 ## Results
 
-**[Theorem 1.1](PrimeVariance/Individual.lean), [Theorem 1.2](PrimeVariance/Conductor.lean), Proposition 2.1 and Lemma 10.1 have proofs under an explicit analytic hypothesis.** [The mixed estimate](PrimeVariance/MixedMoment.lean) gives a saving of any power below the slack in the band. [PrimeBridge.lean](PrimeBridge.lean) gives a separate route from Dirichlet nonvanishing to uniform prime estimates. [Hybrid.lean](PrimeVariance/Hybrid.lean) uses them to obtain the first term alone in Lemma 10.1.
+[PrimeResults.lean](PrimeResults.lean) discharges the analytic hypothesis using **New.grh**. The resulting theorems have no assumption of Dirichlet GRH or any other unproved prime estimate. The proof of the mixed moment differs from the original argument in the article. The estimates and the deduction from nonvanishing are available separately in the smaller libraries.
 
-**[Theorem 1.5](PrimeVariance/Short.lean) follows from the same analytic hypothesis.** The new argument also proves the lower bound with coefficient $\frac32\log(q/(XZ)^{1/3})$ for $(XZ)^{1/3} X^\delta\le q\le Z\le X$. It is uniform in the origin of the interval inside $[0,2X]$. The [translated test cost](PrimeVariance/ShiftCost.lean) itself needs no hypothesis on primes.
+**[Theorem 1.1](PrimeVariance/Individual.lean), [Theorem 1.2](PrimeVariance/Conductor.lean), Proposition 2.1 and Lemma 10.1 are proved.** [The mixed estimate](PrimeVariance/MixedMoment.lean) gives a saving of any power below the slack in the band. [PrimeBridge.lean](PrimeBridge.lean) gives a separate route from Dirichlet nonvanishing to uniform prime estimates. [Hybrid.lean](PrimeVariance/Hybrid.lean) uses them to obtain the first term alone in Lemma 10.1.
+
+**[Theorem 1.5](PrimeVariance/Short.lean) is proved for both the class variance and each available primitive parity.** The new argument also proves the lower bound with coefficient $\frac32\log(q/(XZ)^{1/3})$ for $(XZ)^{1/3} X^\delta\le q\le Z\le X$. It is uniform in the origin of the interval inside $[0,2X]$. The [translated test cost](PrimeVariance/ShiftCost.lean) itself needs no hypothesis on primes.
 
 **Proposition 2.2 is proved.** [The cost of the test](PrimeVariance/Cost.lean) is bounded by $XH_I\|\Phi\|_2^2 + X^{1-\lambda+\varepsilon}$ for every fixed $\varepsilon>0$ and all sufficiently large $X$, uniformly on the full band of §2. The same estimate holds for arbitrary squarefree subsets, with the corresponding mass. Lemma 6.1 supplies the second moment bound.
 

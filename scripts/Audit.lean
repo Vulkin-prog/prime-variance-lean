@@ -1,5 +1,6 @@
-import PrimeVariance
-import PrimeBridge
+import PrimeResults
+
+#print axioms New.grh
 
 #print axioms PrimeVariance.shift_to_X
 #print axioms PrimeVariance.V_eq
@@ -123,3 +124,11 @@ import PrimeBridge
 #print axioms PrimeVariance.Mixed.Exc.Data.side_bound
 #print axioms PrimeVariance.Mixed.Exc.Data.squared
 #print axioms PrimeVariance.Mixed.Exc.Data.remove_principal
+#print axioms PrimeVariance.uniform_prime_twists
+#print axioms PrimeVariance.theorem_1_1
+#print axioms PrimeVariance.theorem_1_2
+#print axioms PrimeVariance.theorem_1_5
+#print axioms PrimeVariance.moving_intervals
+#print axioms PrimeVariance.proposition_2_1
+#print axioms PrimeVariance.short_mixed
+#print axioms PrimeVariance.lemma_10_1

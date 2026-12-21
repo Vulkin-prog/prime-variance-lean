@@ -14,9 +14,11 @@ $$
 
 This also follows for arbitrary real weights and either cutoff from **varianceAt_eq**. It clarifies why no estimate for the mean is needed here. This is an optional clarification. The original argument is correct.
 
-## Open analytical steps
+## Analytic dependencies
 
-Expanding the squares leaves a subtractive term of order at least $X^2/q$ on the main scale. The positive diagonal on its own cannot give the claimed bound. The mixed moment and the cost of the Ramanujan test in §2 are key estimates still to prove. The two parity families also need their own cardinalities for the normalisation in Theorem 1.2.
+Expanding the squares leaves a subtractive term of order at least $X^2/q$ on the main scale. The positive diagonal on its own cannot give the claimed bound. The mixed moment and the cost of the Ramanujan test in §2 supply a positive contribution. The cardinality estimates for each parity give the required normalisation in Theorem 1.2.
+
+The alternative proof uses the half-plane nonvanishing of Dirichlet L-functions. [PrimeResults.lean](../PrimeResults.lean) proves **uniform_prime_twists** by applying the analytic bridge to **New.grh**. This discharges the input in the statements of the paper. The dependencies are much larger than in v1, which uses a different analysis of the mixed sum. The copy of the external proof, its authors and the exact revisions are documented in [NOTICE](../NOTICE).
 
 ## §3 · Counts with explicit errors
 

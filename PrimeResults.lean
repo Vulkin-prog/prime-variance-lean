@@ -1,0 +1,62 @@
+module
+
+public import PrimeVariance
+public import PrimeBridge
+public import AffineGRH.New.Main
+
+/-! # Prime variance with the analytic inputs discharged
+
+The mixed estimates and the lower bounds are also available separately under
+explicit analytic hypotheses. This module composes them with the Dirichlet
+nonvanishing proof and the estimate for twisted prime sums.
+-/
+
+open Filter Finset
+open scoped SchwartzMap Classical
+noncomputable section
+namespace PrimeVariance
+@[expose] public section
+
+open Mixed
+
+theorem uniform_prime_twists : UniformTwists :=
+  uniform_of_nonvanishing New.grh
+
+variable {f : ℝ → ℂ} {Φ : 𝓢(ℝ, ℂ)} {L ε δ : ℝ}
+
+/-- The two centres in Theorem 1.1 at every individual modulus in the range. -/
+theorem theorem_1_1 : IndividualLower :=
+  uniform_prime_twists.individual
+
+/-- Theorem 1.2 for each primitive parity family. -/
+theorem theorem_1_2 (hf : BoundedVariationOn f (Set.Icc 0 2)) : ConductorLower f :=
+  uniform_prime_twists.conductor hf
+
+/-- The two short interval assertions in Theorem 1.5. -/
+theorem theorem_1_5 (hf : BoundedVariationOn f (Set.Icc 0 1)) : ShortLower f :=
+  uniform_prime_twists.interval hf
+
+/-- An extension of Theorem 1.5 to moving intervals and a larger band. -/
+theorem moving_intervals (hf : BoundedVariationOn f (Set.Icc 0 1)) : ExtendedShort f :=
+  uniform_prime_twists.extended hf
+
+/-- Proposition 2.1 with a saving arbitrarily close to the power margin. -/
+theorem proposition_2_1 (hf : BoundedVariationOn f (Set.Icc 0 2)) (hΦ : Cutoff Φ 2)
+    (hL : 0 < L) (he : 0 < ε) : FullMixed f Φ L ε :=
+  uniform_prime_twists.full hf hΦ hL he
+
+theorem short_mixed (hf : BoundedVariationOn f (Set.Icc 0 1)) (hΦ : Cutoff Φ 1)
+    (hL : 0 < L) (he : 0 < ε) : ShortMixed f Φ L ε :=
+  uniform_prime_twists.short hf hΦ hL he
+
+/-- Stronger than Lemma 10.1 in the range of the paper. -/
+theorem lemma_10_1 (hf : BoundedVariationOn f (Set.Icc 0 1)) (hδ : 0 < δ) :
+    ∀ᶠ X : ℝ in atTop, ∀ {Z : ℝ}, 1 ≤ Z → Z ≤ X → ∀ {S : ℝ}, 0 ≤ S →
+      ∀ {a : ℕ}, 0 < a → S*a ≤ X^2 → ∀ {F : Finset ℕ}, Within F (2*S) →
+      ∀ (A : ∀ s, Finset (DC (s*a))), (∀ s ∈ F, ∀ χ ∈ A s, χ ≠ 1) →
+      ∑ s ∈ F, ∑ χ ∈ A s, ‖D f X Z χ‖ ≤
+        16 * radius f 1 * X^δ * (S^2*a * Real.sqrt X) :=
+  uniform_prime_twists.hybrid hf hδ
+
+end
+end PrimeVariance

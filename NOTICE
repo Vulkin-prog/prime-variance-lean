@@ -22,3 +22,19 @@ https://github.com/Vlado-V/ordinary-chowla/tree/eb022d3b81880c295389e55757edebb5
 See ErdosGRH/NOTICE and the accompanying Apache 2.0 licenses.
 The proof of Mixed.difference in PrimeBridge.lean adapts the unit forward
 difference identity in Chowla/PrimeTwist/Regular.lean of the same projects.
+
+Dirichlet nonvanishing
+AffineGRH reproduces the 802 Lean modules of the dependency closure of
+AffineGRH.New.Main, including New.grh. This directory was taken unchanged
+from the following Apache 2.0 project, Git tree 5a6a1b1ba1a4b564e157a2588cfc34a6ff504051
+https://github.com/Vulkin-prog/affine-elliott-lean/tree/0ab1014590b54c25ad1ccee5bb29ad43281ac785/AffineGRH
+The 4.37.0-rc2 headers describe the earlier port. This project checks
+the code with Lean and Mathlib 4.37.1.
+The port adapts the readable edition by Anthropic, PBC of Levent Alpöge's
+Lean proof, from
+https://github.com/Goldbach-Proofs/binary-goldbach-chowla/tree/ed8973cdab5372e520a9be0f301d96791eddc615
+See THIRD_PARTY/grh/GRH-NOTICE and THIRD_PARTY/grh/GRH-ATTRIBUTION.md.
+The manifests grh.json and modules.json in the same directory describe
+the previous adaptations and are preserved from the Elliott project.
+This project uses the half-plane nonvanishing theorem to prove a bound
+for prime sums with the contribution at the pole removed.
