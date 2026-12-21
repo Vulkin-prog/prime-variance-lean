@@ -556,3 +556,11 @@ Partial summation handles weights with bounded magnitude and total variation. In
 ### Prefix restrictions with a smooth variable
 
 The bisection argument for §6 now works for any condition on the column set preserved by splitting it at an integer. In particular a smooth factor may be tested only on intervals. At each level the cost of summing the remaining rectangles is bounded by the initial square root of the product of the cardinalities. This gives `Sift.Frame.long_box` for a smooth factor at scale $M\ge V$ and any complementary polynomial at scale $N$ with $NM\le T$. The latter has length $O(V^2)$ as $T\le V^3$. Its second moment enters twice. The fourth moment of the smooth factor enters once.
+
+### Exact separation for three factors
+
+The grouped Dirichlet polynomials can be kept short while imposing the cutoff $abc\le j$ exactly. Put $b_T(n)=\lfloor 8T\log n\rfloor$. For $1\le j\le T$ and positive integers $a,b,c$, `Sift.bucket_iff` proves
+$$
+abc\le j \iff b_T(a)+b_T(b)+b_T(c)\le b_T(j).
+$$
+Indeed $8T\log(1+1/j)\ge 4$ is greater than the loss from the three floors. Restricting $a,b,c$ individually to $[1,j]$, both sides of the comparison of the codes are strictly below $\lfloor32T^2\rfloor+1$. Expand the prefix on the cyclic group of order $\lfloor32T^2\rfloor+2$. Each term now factors into three one-variable phases. The sum of the absolute values of the Fourier coefficients is at most twice the harmonic allowance. This argument uses neither contour integration nor a boundary error. See `Sift.triple_cut` and `Sift.FourthDual.cut`.

@@ -52,3 +52,4 @@ public import PrimeVariance.LongCompletion
 public import PrimeVariance.SmoothFourth
 public import PrimeVariance.MomentFamily
 public import PrimeVariance.IntervalCut
+public import PrimeVariance.TripleCut

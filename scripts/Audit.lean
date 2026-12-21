@@ -364,3 +364,9 @@ import PrimeResults
 #print axioms PrimeVariance.Sift.Frame.complement
 #print axioms PrimeVariance.Sift.Frame.one_interval
 #print axioms PrimeVariance.Sift.Frame.long_box
+#print axioms PrimeVariance.Sift.finite_cutoff
+#print axioms PrimeVariance.Sift.spectral_mass
+#print axioms PrimeVariance.Sift.bucket_iff
+#print axioms PrimeVariance.Sift.cut_expansion
+#print axioms PrimeVariance.Sift.triple_cut
+#print axioms PrimeVariance.Sift.FourthDual.cut
