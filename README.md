@@ -17,6 +17,8 @@ For a faster build of the arithmetic arguments alone, run **lake build PrimeVari
 
 ## Results
 
+**[The Gaussian limit for the finite Euler product](PrimeVariance/EulerLimit.lean) is proved.** This is the transform side of Proposition 12.3. The transfer to primitive characters is in progress.
+
 **[Theorem 1.3](PrimeVariance/Exceptional.lean) and [Corollary 1.4](PrimeVariance/NearThreshold.lean) are proved.** For $0<\eta\le1/18$ the bound $V(X,q)\ge(\eta/2)X\log X$ holds for $X^{2/3-\eta}\le q\le X$ with at most $X^{7\eta}$ exceptions for all sufficiently large $X$.
 
 **[Proposition 8.1](PrimeVariance/ExceptionalMixed.lean) is proved.** Both counts follow from the bound $X^\nu(1+P^2/Q)$, with the same exceptional set for both parities throughout $Q\le q\le X$.

@@ -205,3 +205,13 @@ import PrimeResults
 #print axioms PrimeVariance.Gaussian.good_product_limit
 #print axioms PrimeVariance.Gaussian.finite_bound
 #print axioms PrimeVariance.Gaussian.finite_limit
+#print axioms PrimeVariance.Gaussian.euler_quotient
+#print axioms PrimeVariance.Gaussian.adequate_exists
+#print axioms PrimeVariance.Gaussian.rest_bound
+#print axioms PrimeVariance.Gaussian.rest_limit
+#print axioms PrimeVariance.Gaussian.model_average
+#print axioms PrimeVariance.Gaussian.model_power
+#print axioms PrimeVariance.Gaussian.model_split
+#print axioms PrimeVariance.Gaussian.model_bound
+#print axioms PrimeVariance.Gaussian.model_follows
+#print axioms PrimeVariance.Gaussian.model_limit

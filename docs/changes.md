@@ -407,3 +407,7 @@ $$
  \sum_{p\in S}\frac{\log p}p\le 1+\log n\le 2+\lambda^{-1}\log H
 $$
 for $\log X\ge1$ and $H\ge(\log X)^\lambda$. Splitting off the primes below $\exp(1/\varepsilon)$ bounds $\sum_{p\in S}1/p$ by a constant plus $\varepsilon$ times the last display. Applying the two estimates to the same sum $d$ of local absolute errors, and using $(e^d-1)^2\le d e^{2d}$, gives precisely the square-root majorant required by the integral. The argument works for arbitrary subsets, including those varying with the parameters.
+
+### Finite cutoffs in the diagonal
+
+For each width $H$ one can take a finite set of primes so large that any finite subset of its complement contributes at most $1/H$ to the sum of absolute errors of the inverse zeta factors. The majorant has exponent $1+2/H$ in the prime and is uniform in all frequencies. The set may subsequently be enlarged. This gives a relative error bounded by $\exp(1/H)-1$ from omitted primes and allows the proof of the diagonal limit to work with finite probability spaces throughout.
