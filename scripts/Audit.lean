@@ -287,3 +287,13 @@ import PrimeResults
 #print axioms PrimeVariance.Vaughan.rectangle.cut
 #print axioms PrimeVariance.Vaughan.total_dyad₂
 #print axioms PrimeVariance.Vaughan.hyperbola_cut
+#print axioms PrimeVariance.Vaughan.cut_swap
+#print axioms PrimeVariance.Vaughan.Boxes.typeII
+#print axioms PrimeVariance.Vaughan.identity
+#print axioms PrimeVariance.Vaughan.grouped_bound
+#print axioms PrimeVariance.Vaughan.remainder_bound
+#print axioms PrimeVariance.Vaughan.conv_eq
+#print axioms PrimeVariance.Vaughan.Boxes.convolution
+#print axioms PrimeVariance.Vaughan.simple_log
+#print axioms PrimeVariance.Vaughan.typeI
+#print axioms PrimeVariance.Vaughan.Method.estimate

@@ -466,3 +466,17 @@ If the column indices occupy an interval of $2^h$ consecutive integers, the same
 Bisect the column interval. Rows reaching the upper half give one complete rectangle against the lower half. They leave a prefix problem on the upper half. All other rows give a prefix problem on the lower half. The two residual problems have disjoint row sets and disjoint column sets. Thus the sum of their square-root factors is bounded by the original one by Cauchy. Iterating costs one rectangle bound per level, including the final one-column level.
 
 This replaces the truncated Perron formula at the end of §4 for applications in which the large sieve bounds hold on arbitrary subsets. No cutoff error or half-integer displacement is needed. The phase and the modulus may vary with the family index. The sets of rows, columns and the cutoff must be common to the family. See Vaughan.rectangle.cut and Vaughan.hyperbola_cut.
+
+### A common auxiliary cutoff for the Vaughan factors
+
+Use $T$ for the ambient length, $Z$ for the cutoff in Vaughan's identity and $U$ for the dividing line between Types I and II. The proof of Vaughan.Method.estimate only requires
+
+$$1\le U\le Z,\qquad UZ^2\le T.$$
+
+In both Type I candidates, the pieces with first variable at most $U$ use partial summation on the second variable. In the rest the second variable is at most $T/U$ and the grouped first variable is at most $Z^2\le T/U$. In the last term of the identity both variables exceed $Z$. The short Mangoldt term itself is a product with the convolution unit, so all four Type II estimates have the same form.
+
+More precisely, suppose that $K\ge4$ bounds $\log T$, $B$ bounds the character prefixes and $C\sqrt{|A||B'|}$ bounds the weighted sum of absolute values over each rectangle $A\times B'$ in the indicated dyadic ranges for coefficients bounded by $K$. Then at every endpoint $j\le T$ the weighted sum of absolute prime twists is bounded by
+
+$$4K^2 UB\sum_i w_i + 8K^6 C\sqrt T.$$
+
+The norm on the prime twists is outside each single character sum. The estimates use absolute values before summing over the family.

@@ -139,3 +139,4 @@ All declarations below are in the namespace PrimeVariance. The positive integer 
 The existing proof uses the verified half-plane nonvanishing theorem. Work on the distinct argument of §§3–5 is tracked here.
 
 * [RectangleCut.lean](../PrimeVariance/RectangleCut.lean) and [Bisection.lean](../PrimeVariance/Bisection.lean) give exact variable-prefix and dyadic decompositions.
+* [Bilinear.lean](../PrimeVariance/Bilinear.lean), [VaughanIdentity.lean](../PrimeVariance/VaughanIdentity.lean), [ConvolutionCut.lean](../PrimeVariance/ConvolutionCut.lean), [LinearCut.lean](../PrimeVariance/LinearCut.lean) and [Vaughan.lean](../PrimeVariance/Vaughan.lean) reduce the weighted family estimate to two finite hypotheses on character prefixes and rectangles.
