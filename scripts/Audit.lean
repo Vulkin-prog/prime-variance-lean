@@ -429,3 +429,10 @@ import PrimeResults
 #print axioms PrimeVariance.Sift.optimal
 #print axioms PrimeVariance.Sift.direct_raw
 #print axioms PrimeVariance.Sift.proposition_8_1
+#print axioms PrimeVariance.Sift.direct_signal
+#print axioms PrimeVariance.Sift.direct_average
+#print axioms PrimeVariance.Sift.direct_primitive
+#print axioms PrimeVariance.Sift.direct_weighted
+#print axioms PrimeVariance.Sift.theorem_1_3
+#print axioms PrimeVariance.Sift.near_direct
+#print axioms PrimeVariance.Sift.corollary_1_4

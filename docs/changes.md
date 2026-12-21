@@ -635,3 +635,13 @@ $$
 $$
 
 The choice of the set is independent of $v$. First take $v_0=\max(1/3,\log P/\log X)$. If $P\le 2X^{F(v_0)}$, the ordinary large sieve suffices. Otherwise $v_0<2/5$ and the moment estimate applies. The factor 2 from the height $2X$ is absorbed in $X^\nu$. The comparison `Sift.linear_lt` shows $F(v)<E(v)$ for every interior point, where $E$ denotes (1.8) of v1. The endpoint values agree, respectively $1/6$ and $2/5$. The separate route through half-plane nonvanishing gives an even smaller count in this range.
+
+### Direct improvement to Theorem 1.3 and explicit Corollary 1.4
+
+The unweighted and weighted estimates hold with the same direct count as Proposition 8.1, with independently chosen positive losses in the variance and in the count. Keep the sum with the product of the original weight and the smooth test unevaluated until projecting. This reduces the analytic input to the ordinary prime number theorem. The descent to all nonprincipal characters discards multiples of bad conductors, charging only their number of possible cofactors. See `Sift.theorem_1_3`.
+
+With $0<\eta\le1/30$ one can take $P=X^{1/3+2\eta}$ and $Q=X^{2/3-\eta}$. For any $\nu>0$ the lower bound $(\eta/2)X\log X$ then holds up to $X$ with at most
+$$
+X^{\max(1/6+4\eta,2/15+8\eta)+\nu}
+$$
+exceptions. The choice $\eta=\min(\xi/5,(\xi+1/30)/9,1/30)$ and $\nu=\eta$ proves the original exponent $1/6+\xi$. See `Sift.near_direct` and `Sift.corollary_1_4`.

@@ -61,3 +61,4 @@ public import PrimeVariance.MovingSum
 public import PrimeVariance.AbsoluteRows
 public import PrimeVariance.LargeUnion
 public import PrimeVariance.DirectExceptional
+public import PrimeVariance.DirectVariance

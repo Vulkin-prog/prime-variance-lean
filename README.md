@@ -27,6 +27,8 @@ For a faster build of the arithmetic arguments alone, run **lake build PrimeVari
 
 **[Proposition 8.1](PrimeVariance/ExceptionalMixed.lean) is proved.** Both counts follow from the bound $X^\nu(1+P^2/Q)$, with the same exceptional set for both parities throughout $Q\le q\le X$.
 
+**[Theorem 1.3 and Corollary 1.4](PrimeVariance/DirectVariance.lean) and [Proposition 8.1](PrimeVariance/DirectExceptional.lean) also have direct proofs.** The count in (1.8) improves to $X^{\max(2v-1/2,4v-6/5)+\nu}$, strictly better at every interior point $1/3<v<2/5$. The argument uses the ordinary prime number theorem for the variance and a [fourth-thirds moment](PrimeVariance/PrimeMoment.lean) for the exceptional count. It requires no zero-density theorem or zero-free half-plane for Dirichlet series. [The derivation](docs/changes.md) distinguishes this improvement from the stronger count using nonvanishing.
+
 [PrimeResults.lean](PrimeResults.lean) discharges the analytic hypothesis using **New.grh**. The resulting theorems have no assumption of Dirichlet GRH or any other unproved prime estimate. The proof of the mixed moment differs from the original argument in the article. The estimates and the deduction from nonvanishing are available separately in the smaller libraries.
 
 **[Proposition 2.1](PrimeVariance/DirectMixed.lean) also has a direct proof.** Vaughan’s identity, Pólya–Vinogradov, and the two large sieves yield every saving $\kappa<\lambda/16$ in the exponent. The direct proof uses no zero estimates for Dirichlet series.
