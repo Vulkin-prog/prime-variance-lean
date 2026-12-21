@@ -449,3 +449,5 @@ An elementary comparison suffices in place of the mean-value formula with its Eu
 $$q\le \varphi^*(q)D(q)^4.$$
 
 Both sides are multiplicative and the prime and prime-power cases follow from $p\le(p-2)(1+1/p)^4$ for $p\ge3$ and $p\le(p-1)(1+1/p)^2$ for $p\ge2$. Reversing the divisor sum gives $\sum_{q\le 2Q}D(q)\le 2Q\zeta(2)$. With $T=1+32\zeta(2)$ and $Q\ge8$, at least $Q/16$ multiples of four in $(Q,2Q]$ have $D(q)\le T$. For $Q\ge4T^4$, the exact parity correction gives at least $Q/(4T^4)$ primitive characters of either sign at each such modulus. The constants are deliberately coarse.
+
+For the upper bound it suffices to use Chebyshev's estimate for the sum of von Mangoldt over the integers up to $2X$. If $R=|f(0)|+\operatorname{Var}_{[0,2]} f$, the proof gives a second moment at most $(1+2304R^2)Q^2 X\log X$. No prime number theorem enters this estimate. Hölder gives the finite inequality $(\sum |A|^{4/3})^3\le (\sum |A|)^2\sum |A|^2$. The positive proportion claim follows with one constant for both the size and the count thresholds.

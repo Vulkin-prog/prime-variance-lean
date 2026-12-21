@@ -82,5 +82,10 @@ theorem theorem_12_1 {k : ℕ} (hk : 2 ≤ k) (hf : BoundedVariationOn f (Set.Ic
     Fractional.Lower k f :=
   Fractional.lower uniform_prime_twists hk hf
 
+/-- Corollary 12.2, including the number of large values. -/
+theorem corollary_12_2 (hf : BoundedVariationOn f (Set.Icc 0 2))
+    (hf' : 0 < energyOn 2 f) : Fractional.FirstMoment f :=
+  Fractional.firstMoment (theorem_12_1 (by decide) hf) hf hf'
+
 end
 end PrimeVariance

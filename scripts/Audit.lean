@@ -270,3 +270,15 @@ import PrimeResults
 #print axioms PrimeVariance.Fractional.regular_lower
 #print axioms PrimeVariance.Fractional.size_lower
 #print axioms PrimeVariance.Fractional.size_upper
+#print axioms PrimeVariance.Fractional.points_size
+#print axioms PrimeVariance.Fractional.block_sieve
+#print axioms PrimeVariance.Fractional.prime_energy
+#print axioms PrimeVariance.Fractional.value_second
+#print axioms PrimeVariance.Fractional.interpolate
+#print axioms PrimeVariance.Fractional.interpolate_lower
+#print axioms PrimeVariance.Fractional.large_values
+#print axioms PrimeVariance.Fractional.height_two
+#print axioms PrimeVariance.Fractional.fourthirds
+#print axioms PrimeVariance.Fractional.fourthirds_block
+#print axioms PrimeVariance.Fractional.firstMoment
+#print axioms PrimeVariance.corollary_12_2

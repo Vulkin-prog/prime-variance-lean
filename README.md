@@ -2,7 +2,7 @@
 
 A Lean formalization of [Lower bounds for the variance of primes at individual moduli](https://doi.org/10.5281/zenodo.25442185) by Brice Pouly, [Hexagon 2612.04736v1](https://hexagonmath.org/2612.04736v1).
 
-**Work in progress.** The target is a single Palomar record covering this paper. No submission has been made.
+**All 15 numbered statements of v1 are proved in Lean.** The proof of some of these statements uses a formally proved theorem on Dirichlet nonvanishing. The article gives an argument without GRH. See [coverage and proof dependencies](docs/coverage.md). Review and preparation for a single Palomar record are in progress. No submission has been made.
 
 ## Build
 
@@ -16,6 +16,8 @@ The check builds [PrimeResults.lean](PrimeResults.lean) and audits the dependenc
 For a faster build of the arithmetic arguments alone, run **lake build PrimeVariance**. A full build also checks 802 modules in [AffineGRH](AffineGRH), carried over from the [Elliott proof](https://github.com/Vulkin-prog/affine-elliott-lean/tree/0ab1014590b54c25ad1ccee5bb29ad43281ac785/AffineGRH). The full proof of nonvanishing can take several hours on a small computer. No precompiled proof objects from that repository are required.
 
 ## Results
+
+**[Corollary 12.2](PrimeVariance/FirstMoment.lean) is proved.** For $X^{2/3+\delta}\le Q\le X/2$ and $\|f\|_2>0$, the first moment on $(Q,2Q]$ divided by $Q^2$ has order $\sqrt{X\log X}$. For either parity, at least $c Q^2$ of the absolute values reach $c\sqrt{X\log X}$.
 
 **[Theorem 12.1](PrimeVariance/Fractional.lean) is proved.** For $k\ge 2$ and $h_k(\log q/\log X)\ge\delta>0$ the lower bound holds with exponent $2k/(2k-1)$ and coefficient $\sqrt{h_k}/(k!)^{1/(2k)}$, uniformly in both primitive parity families.
 

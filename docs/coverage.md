@@ -17,12 +17,12 @@ Numbering follows the [published v1](https://doi.org/10.5281/zenodo.25442185). A
 | Proposition 8.1 | Exceptional set estimate | Both counts proved via New.grh, with a smaller bound |
 | Lemma 10.1 | Hybrid short moment | Stronger inequality proved via New.grh |
 | Theorem 12.1 | Fractional moments | Proved via New.grh for every fixed k ≥ 2 |
-| Corollary 12.2 | First moments | Block size proved, moment comparison pending |
+| Corollary 12.2 | First moments | Both conclusions proved via Theorem 12.1 |
 | Proposition 12.3 | Gaussian moments | Proved uniformly in the full range for both primitive parities |
 
 ## Analytic inputs
 
-[PrimeResults.lean](../PrimeResults.lean) supplies the nonvanishing theorem to the bridge. Its declarations theorem_1_1, theorem_1_2, theorem_1_3, corollary_1_4, near_explicit, theorem_1_5, moving_intervals, proposition_2_1, proposition_8_1, short_mixed, lemma_10_1 and theorem_12_1 use only the standard Lean axioms. The lower-level files retain the explicit statements of every estimate used in this alternative proof. The original paper proves these results without invoking Dirichlet GRH.
+[PrimeResults.lean](../PrimeResults.lean) supplies the nonvanishing theorem to the bridge. Its declarations theorem_1_1, theorem_1_2, theorem_1_3, corollary_1_4, near_explicit, theorem_1_5, moving_intervals, proposition_2_1, proposition_8_1, short_mixed, lemma_10_1, theorem_12_1 and corollary_12_2 use only the standard Lean axioms. The lower-level files retain the explicit statements of every estimate used in this alternative proof. The original paper proves these results without invoking Dirichlet GRH.
 
 ## Conventions
 
@@ -132,3 +132,4 @@ All declarations below are in the namespace PrimeVariance. The positive integer 
 * [PhaseTail.lean](../PrimeVariance/PhaseTail.lean), [PacketBound.lean](../PrimeVariance/PacketBound.lean) and [PhaseTransfer.lean](../PrimeVariance/PhaseTransfer.lean) give the full moment comparison before passage to the limit. [MomentRange.lean](../PrimeVariance/MomentRange.lean) checks the exponents and the admissible region. [MomentLimit.lean](../PrimeVariance/MomentLimit.lean) proves Gaussian.proposition_12_3. Neither the prime-twist estimate nor the half-plane nonvanishing proof is used here.
 * [FractionalHolder.lean](../PrimeVariance/FractionalHolder.lean) and [Plateau.lean](../PrimeVariance/Plateau.lean) give the dual estimate and the real smoothing. [FractionalWeights.lean](../PrimeVariance/FractionalWeights.lean) uses the subset estimate to compute the lower bound. [FractionalScale.lean](../PrimeVariance/FractionalScale.lean) and [Fractional.lean](../PrimeVariance/Fractional.lean) give Theorem 12.1 with the stated constant and uniformity.
 * [ConductorDensity.lean](../PrimeVariance/ConductorDensity.lean) bounds the number of characters of either sign in a dyadic block above and below by explicit multiples of the square of the endpoint.
+* [BlockSieve.lean](../PrimeVariance/BlockSieve.lean) gives the upper second moment by Chebyshev and the large sieve. [FirstInterpolation.lean](../PrimeVariance/FirstInterpolation.lean) proves the interpolation and the count of large values. [FourthThird.lean](../PrimeVariance/FourthThird.lean) and [FirstMoment.lean](../PrimeVariance/FirstMoment.lean) prove Corollary 12.2 using the case k = 2 of Theorem 12.1.
