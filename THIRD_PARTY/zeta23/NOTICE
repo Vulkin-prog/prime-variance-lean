@@ -1,0 +1,72 @@
+palomar-lfunction-gaussian
+Copyright 2025-2026 James Campbell Ross Stuart Kerr (QuantQJ)
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+Built on Mathlib (https://github.com/leanprover-community/mathlib4), Apache-2.0.
+
+Files by the author
+-------------------
+
+Challenge.lean, Solution.lean, Statements.lean, Verify.lean, and the sixteen proof files
+  LGauss.lean, LGauss/Limit.lean, LGauss/Abstract.lean, LGauss/Dirichlet.lean, LGauss/Product.lean,
+  LGauss/Sqrt5.lean, AxiomCheck.lean, AbstractGaussianCriterion.lean, PrimePowerBound.lean,
+  Reduction.lean, ExplicitFormula.lean, HorizontalDecay.lean, RealSideBound.lean,
+  ExpSumLowerBound.lean, TestFunctions.lean, GaussianTest.lean,
+which are the sixteen files of the folder lg/ of
+https://github.com/QuantQJ/lfunction-gaussian-lean at commit
+5e93eb51e34763aa7dab259e854e5e9616f078b2 (Apache-2.0), ported to Lean's module system (PORTING.md).
+The NOTICE of that repository says which of them come from
+https://github.com/QuantQJ/weil-gaussian-lean (same author, Apache-2.0).
+
+Third-party software included in this repository
+------------------------------------------------
+
+The 105 files under Zeta23/ are copies of files of the folder zeta23 of
+
+  anthropics/formal-math, https://github.com/anthropics/formal-math
+  commit 6bb031d7ecd6f25331359cd20e5d4333f389da9b
+  "Zeta23 - a Lean 4 formalization of critical-line zero-proportion theorems"
+  Copyright 2026 Anthropic, PBC
+  Licensed under the Apache License, Version 2.0 (file LICENSE at the root of that repository and
+  zeta23/LICENSE; the same text as the file LICENSE here).
+
+What was copied: the import closure, inside zeta23, of the sixteen proof files above (the modules
+they import and the modules those import), under the original module names and paths
+(zeta23/Zeta23/X.lean is Zeta23/X.lean here). No other file of formal-math is included.
+
+What was changed (every copied file is a modified file; each carries a notice before its `module`
+line, after the original header, which is kept):
+  - every file was ported to Lean's module system: `module`, `public import`,
+    `@[expose] public section` (one file was already a module upstream);
+  - 14 files have further edits, 26 places in all, needed to compile with Lean 4.35.0 and Mathlib
+    v4.35.0 instead of Lean 4.33.0-rc2 and Mathlib 51e6992efd06126df61a496bebf8f49482a4e129: added
+    imports, renamed Mathlib lemmas, and three kinds of small proof changes. No statement was
+    changed. PORTING.md lists every one of them, file by file, and verification/repairs.diff is
+    the diff;
+  - one file of the closure, Zeta23/FromPNTPlus/Tactic/AdditiveCombination.lean, is not included:
+    its only use was replaced by Mathlib's `linear_combination (norm := abel)`.
+
+The NOTICE file of zeta23 at that commit reads:
+
+  Zeta23 — a Lean 4 formalization of critical-line zero-proportion theorems
+  Copyright 2026 Anthropic, PBC
+
+  This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+  This product includes software derived from PrimeNumberTheoremAnd
+  (https://github.com/AlexKontorovich/PrimeNumberTheoremAnd),
+  Copyright the PrimeNumberTheoremAnd contributors, licensed under the Apache License, Version 2.0.
+  The derived files are the ones under Zeta23/FromPNTPlus/; each carries its upstream notice
+  (source file, upstream commit, original copyright line) and a description of the local modifications.
+  Some of those files in turn derive from mathlib (https://github.com/leanprover-community/mathlib4),
+  Copyright the mathlib contributors, Apache License, Version 2.0; their original headers are preserved.
+
+  This product depends on, but does not include, Lean 4 (https://github.com/leanprover/lean4) and
+  mathlib4 with its standard dependency set — fetched by the build tool from their public repositories at the
+  revisions pinned in lake-manifest.json: batteries, aesop, Qq, ProofWidgets4, import-graph, LeanSearchClient and
+  plausible are released under the Apache License, Version 2.0; Cli (leanprover/lean4-cli) is released under the
+  MIT License (Copyright (c) 2021 Marc Huisinga). None of these dependencies is included in this repository.
+
+Eleven of the 105 files are under Zeta23/FromPNTPlus/ and so derive from PrimeNumberTheoremAnd.
+Three of the edits made here in those files follow the corresponding changes of
+PrimeNumberTheoremAnd between its tags v4.32.2 and v4.35.0 (PORTING.md says which).

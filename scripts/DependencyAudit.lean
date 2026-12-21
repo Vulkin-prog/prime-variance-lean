@@ -16,10 +16,10 @@ private def source (env : Environment) (n : Name) : Name := Id.run do
   return env.header.moduleNames[i.toNat]!
 
 private def localModule (m : Name) : Bool :=
-  [`VarianceSolution, `PrimeResults, `PrimeVariance, `PrimeBridge].any (·.isPrefixOf m)
+  [`VarianceSolution, `PrimeResults, `PrimeVariance, `PrimeBridge, `PrimeSpectral].any (·.isPrefixOf m)
 
 private def vendor (m : Name) : Bool :=
-  (`AffineGRH).isPrefixOf m || (`ErdosGRH).isPrefixOf m
+  (`AffineGRH).isPrefixOf m || (`ErdosGRH).isPrefixOf m || (`Zeta23).isPrefixOf m
 
 public def main (targets : List String) : IO Unit := do
   initSearchPath (← findSysroot)

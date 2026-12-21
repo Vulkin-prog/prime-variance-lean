@@ -15,12 +15,13 @@ The bound also holds with centre $X/\varphi(q)$. The proof tests the prime weigh
 
 ## What is checked
 
-**All 15 numbered results are proved.** One [Comparator configuration](comparator.json) selects 20 theorems, one per numbered statement and five further conclusions. The [specification](VarianceChallenge.lean) imports only Mathlib. Its 20 proof placeholders identify the claims to compare. The [solution](VarianceSolution.lean) repeats the definitions and statements, with the proof library imported privately. It supplies every proof. Only `propext`, `Classical.choice` and `Quot.sound` are permitted.
+**All 15 numbered results are proved.** One [Comparator configuration](comparator.json) selects 21 theorems covering all 15 numbered statements, the bound for zeros in equation (7.3) and five extensions. The [specification](VarianceChallenge.lean) imports only Mathlib. Its 21 proof placeholders identify the claims to compare. The [solution](VarianceSolution.lean) repeats the definitions and statements, with the proof library imported privately. It supplies every proof. Only `propext`, `Classical.choice` and `Quot.sound` are permitted.
 
 | Paper | Results selected for comparison |
 |---|---|
 | [§1](docs/proof-map.md#individual-moduli) | Variance at both centres, individual primitive families, exceptional moduli, behaviour below the two-thirds threshold and differences at fixed endpoints |
 | [§§2–8](docs/proof-map.md#the-test-and-the-sieves) | Mixed moment, test cost, a large sieve and its adjoint, a paired moment, the second moment over fractions and the mixed estimate outside an exceptional set |
+| [§7](docs/proof-map.md#zeros-of-a-single-character) | Summability with multiplicities and a lower bound for the squared zero sum, separately in each primitive parity family |
 | [§§10–11](docs/proof-map.md#intervals) | Hybrid first moment and the short interval argument |
 | [§12](docs/proof-map.md#lower-moments) | Fractional moments at a single conductor, first moment and count of large values in a block, all even moments of the smooth test |
 
@@ -41,6 +42,8 @@ The weights $f$ are fixed complex functions of bounded variation on $[0,2]$, or 
 
 **Three estimates for characters.** Lemma 4.1 controls the sum of squared character sums at conductors $sa$, $s\le2S$ and $a\mid e$. For length $M\ge1$ it gives $28M+16S^2 e$ times the squared coefficient norm, also for the adjoint. Lemma 5.1 controls a polynomial multiplied by a smooth character sum of any length $H>0$. It sums the squared product over the family before taking a square root and retains the coefficient norm. Lemma 6.1 estimates the probability mean square of a polynomial in distinct positive fractions that are units modulo $q$. With numerators at most $U$ and denominators at most $J$, the error is at most $UJq^{-1+\varepsilon}$ times the squared coefficient norm. It also guarantees nonempty families for sufficiently large eligible moduli.
 
+**Zeros of one character.** At $X=q^u$ with $1\le u\le3/2-\delta$, the mean square of the weighted sum of nontrivial zeros in (7.3) is at least $((3/2-u)\|F\|_2^2-o(1))\log q$. This proof uses [the explicit formula](Zeta23/ThmE/MainChi.lean) for each character and [Theorem 1.2](PrimeVariance/DirectLower.lean), independently of GRH. The [source notes](THIRD_PARTY/zeta23/CHANGES.md) identify the port of Zeta23.
+
 **Below the two-thirds threshold.** Corollary 1.4 gives some $\eta,c>0$ with at most $X^{1/6+\xi}$ failures for any $\xi>0$. The direct estimate for prescribed $\eta,c$ uses the smaller of $1/3+s$ and $F(1/3+s)$, with $s=\eta+c<1/6$, plus any positive loss. The proof uses a fourth moment in place of the density argument of §9.
 
 **Short intervals.** For $R=\max(X^{3/5},(XZ)^{1/3})$ and $RX^\delta\le q\le Z\le X$, Theorem 1.5 gives $Z\|f\|_2^2\log(q/R)-o(Z\log X)$ for both the class variance and the primitive mean square on $(X,X+Z]$. The extension allows any interval of length $Z$ inside $[0,2X]$, replaces $R$ by $(XZ)^{1/3}$ and multiplies the logarithm by $3/2$. Lemma 10.1 bounds the first absolute moment of twisted sums on the original interval for nonprincipal primitive characters of conductor $sa$ with $S\le s\le2S$ and $Sa\le X^2$. Writing $D=S^2a$, the three terms are $D\sqrt X$, $\sqrt D X^{4/5}\sqrt{Z/X}$ and $Z$, up to a weight factor and an arbitrarily small power of $X$.
@@ -49,9 +52,9 @@ The weights $f$ are fixed complex functions of bounded variation on $[0,2]$, or 
 
 ### Which proofs use nonvanishing?
 
-Fourteen of the fifteen results, including the individual lower bound, have proofs independent of the half-plane nonvanishing theorem `New.grh`. For Theorem 1.5 the final diagonal needs a prime count in short intervals. The library [derives this count](PrimeBridge/Zeta.lean) using just the zeta case of `New.grh`, and [proves the implication](PrimeVariance/StripLower.lean) from the short interval prime number theorem separately. This differs from the argument for the count cited in the paper.
+Fourteen of the fifteen numbered results, including the individual lower bound, have proofs independent of the half-plane nonvanishing theorem `New.grh`. For Theorem 1.5 the final diagonal needs a prime count in short intervals. The library [derives this count](PrimeBridge/Zeta.lean) using just the zeta case of `New.grh`, and [proves the implication](PrimeVariance/StripLower.lean) from the short interval prime number theorem separately. This differs from the argument for the count cited in the paper.
 
-Three of the five additional targets use the full Dirichlet estimate. They give the smaller exceptional set, its consequence for a prescribed coefficient and a stronger lower bound for moving intervals. **No comparison target assumes GRH.** The included proof of nonvanishing comes from the [Elliott development](https://github.com/Vulkin-prog/affine-elliott-lean/tree/0ab1014590b54c25ad1ccee5bb29ad43281ac785). The proofs here require neither Elliott's nor Chowla's conjecture.
+Three of the five extensions use the full Dirichlet estimate. They give the smaller exceptional set, its consequence for a prescribed coefficient and a stronger lower bound for moving intervals. **No comparison target assumes GRH.** The included proof of nonvanishing comes from the [Elliott development](https://github.com/Vulkin-prog/affine-elliott-lean/tree/0ab1014590b54c25ad1ccee5bb29ad43281ac785). The proofs here require neither Elliott's nor Chowla's conjecture.
 
 ## Reproduce the checks
 
@@ -61,7 +64,7 @@ With elan, Git and Python 3 installed, run the following in the repository root.
     ./scripts/check.sh
     python3 scripts/routes.py
 
-The default build includes the proofs. The check script tests the separate specification and inspects 575 declarations for unexpected axioms. The Python script follows the compiled dependencies of the 20 targets and reports which route each uses. For a separate kernel comparison in a fresh checkout, use `lake comparator` on Linux with bubblewrap available. Allow several hours and ample disk space for the full build and replay. The smaller target `lake build PrimeVariance` omits the final composition with `New.grh`.
+The default build includes the proofs. The check script tests the separate specification and inspects 605 declarations for unexpected axioms. The Python script follows the compiled dependencies of the 21 targets and reports which route each uses. For a separate kernel comparison in a fresh checkout, use `lake comparator` on Linux with bubblewrap available. Allow several hours and ample disk space for the full build and replay. The smaller target `lake build PrimeVariance` omits the final composition with `New.grh`.
 
 The repository pins Lean **4.37.1** and Mathlib **v4.37.1**. The audited version of the paper is the public PDF with SHA-256 `981f8b3803a1526e608da13a029c9e6295448ff171f4d2e7d7247eedab1231d9`.
 

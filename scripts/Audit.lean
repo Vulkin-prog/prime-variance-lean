@@ -2,6 +2,7 @@ module
 
 import PrimeResults
 import VarianceSolution
+import Zeta23.ThmE.MainChi
 
 #print axioms New.grh
 
@@ -560,6 +561,36 @@ import VarianceSolution
 #print axioms PrimeVariance.Tradeoff.strong
 #print axioms PrimeVariance.prescribed_rate
 
+#print axioms Zeta23.ThmE.EF_lit_chi_L
+#print axioms PrimeVariance.Spectral.profile_C2
+#print axioms PrimeVariance.Spectral.profile_compact
+#print axioms PrimeVariance.Spectral.move_C2
+#print axioms PrimeVariance.Spectral.move_compact
+#print axioms PrimeVariance.Spectral.paperFT_move
+#print axioms PrimeVariance.Spectral.norm_paperFT_move
+#print axioms PrimeVariance.Spectral.paperFT_profile
+#print axioms PrimeVariance.Spectral.paperFT_scaled
+#print axioms PrimeVariance.Spectral.shrink_bv
+#print axioms PrimeVariance.Spectral.bounds_of_compact
+#print axioms PrimeVariance.Spectral.Bounds.pos
+#print axioms PrimeVariance.Spectral.Bounds.energy
+#print axioms PrimeVariance.Spectral.Bounds.move_nonpos
+#print axioms PrimeVariance.Spectral.move_log
+#print axioms PrimeVariance.Spectral.Bounds.primePair_eq
+#print axioms PrimeVariance.Spectral.Bounds.primePair_sum
+#print axioms PrimeVariance.Spectral.integral_paperFT_zero
+#print axioms PrimeVariance.Spectral.remove_conductor
+#print axioms PrimeVariance.Spectral.arch_le
+#print axioms PrimeVariance.Spectral.arch_le_cost
+#print axioms PrimeVariance.Spectral.square_compare
+#print axioms PrimeVariance.Spectral.range_margin
+#print axioms PrimeVariance.Spectral.catch_error
+#print axioms PrimeVariance.Spectral.large_moduli
+#print axioms PrimeVariance.Spectral.transfer
+#print axioms PrimeVariance.Spectral.explicit
+#print axioms PrimeVariance.Spectral.error
+#print axioms PrimeVariance.Spectral.lower
+
 #print axioms PrimeVariance.Registration.individual
 #print axioms PrimeVariance.Registration.primitiveParity
 #print axioms PrimeVariance.Registration.compareExponents
@@ -575,6 +606,7 @@ import VarianceSolution
 #print axioms PrimeVariance.Registration.fixedFactor
 #print axioms PrimeVariance.Registration.paired
 #print axioms PrimeVariance.Registration.fractions
+#print axioms PrimeVariance.Registration.spectral
 #print axioms PrimeVariance.Registration.mixedExceptions
 #print axioms PrimeVariance.Registration.hybrid
 #print axioms PrimeVariance.Registration.fractional

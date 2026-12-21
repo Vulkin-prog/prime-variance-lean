@@ -1,10 +1,13 @@
 module
 
+public import Mathlib.Analysis.Analytic.Order
 public import Mathlib.Analysis.BoundedVariation
 public import Mathlib.Analysis.Fourier.PoissonSummation
+public import Mathlib.Analysis.MellinTransform
 public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 public import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
 public import Mathlib.NumberTheory.DirichletCharacter.Orthogonality
+public import Mathlib.NumberTheory.LSeries.DirichletContinuation
 
 /-! # Lower bounds for the variance of primes at individual moduli
 
@@ -225,6 +228,19 @@ theorem fractions (hε : 0 < ε) :
       (∀ i l, i ≠ l → u i*j l ≠ j i*u l) → ∀ c : ι → ℂ,
         |avg q even (fun χ => ‖∑ i, c i * (χ (u i) * conj (χ (j i)))‖^2) - ∑ i, ‖c i‖^2| ≤
           U * J * (q:ℝ)^(-1+ε) * ∑ i, ‖c i‖^2 := by sorry
+
+/-- A nontrivial zero counted with its order of vanishing. Mathlib uses dx/x in the Mellin transform. -/
+def zeroTerm [NeZero q] (χ : CharMod q) (f : ℝ → ℂ) (X : ℝ)
+    (ρ : {z : ℂ // χ.LFunction z = 0 ∧ 0 < z.re ∧ z.re < 1}) : ℂ :=
+  ((analyticOrderAt χ.LFunction ρ).toNat : ℂ) * (mellin f ρ * (X:ℂ)^((ρ:ℂ)-1/2))
+
+/-- Equation (7.3), summability and the lower bound for each primitive parity family. -/
+theorem spectral (hf : ContDiff ℝ 2 f) (hc : HasCompactSupport f) (hp : tsupport f ⊆ Set.Ioi 0)
+    (hδ : 0 < δ) (hd : δ < 1/2) (hε : 0 < ε) :
+    ∀ᶠ q : ℕ in atTop, ∀ [NeZero q], q%4 ≠ 2 → ∀ u : ℝ, 1 ≤ u → u ≤ 3/2-δ →
+    (∀ χ : CharMod q, χ.IsPrimitive → Summable (zeroTerm χ f ((q:ℝ)^u))) ∧
+    ∀ even, ((3/2-u)*(∫ t : ℝ, ‖f t‖^2)-ε)*Real.log q ≤
+      avg q even (fun χ => ‖∑' ρ, zeroTerm χ f ((q:ℝ)^u) ρ‖^2) := by sorry
 
 /-- Proposition 8.1. The exceptional set can depend on the coefficient sequence. -/
 theorem mixedExceptions (hf : BoundedVariationOn f (Set.Icc 0 2))

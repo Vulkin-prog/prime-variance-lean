@@ -764,3 +764,23 @@ The proof of the corollary can be run with independent parameters. Fix $\eta\ge0
 * [prescribed_rate](../PrimeResults.lean) gives $r=3\eta+2c$ by the verified nonvanishing argument. For instance $c=\eta/2$ gives $4\eta$ before the loss when $0<\eta<1/9$. This sharpens the earlier convenient $7\eta$ and allows a larger interval of values of $\eta$.
 
 Take $Q=X^{2/3-\eta}$ and $P=X^{1/3+s+\delta}$ with $\delta>0$ small enough for $s+2\delta\le1/6$ and $5\delta\le\nu$. With both losses set to $\delta$, the lower bound is exactly $cX\log X$. The direct estimate uses the two pieces of the new exponent at $1/3+s+\delta$. The second argument uses $P^2/Q=X^{3\eta+2c+2\delta}$ and absorbs the factor two into $X^\delta$. Both counts apply to the entire interval.
+
+## Equation (7.3) without moving a contour a second time
+
+The prime sums in Theorem 1.2 are already normalised to give a lower bound of order $\log q$ for the square after division by $\sqrt X$. Thus a uniformly bounded absolute error after this division has negligible cost. We can use the compact-support explicit formula directly. The verification needs only $C^2$ regularity and compact support in the open positive half-line.
+
+Put $k(v)=e^{v/2}F(e^v)$ and $k_X(v)=k(v-\log X)$. For the Fourier convention $\widehat k(z)=\int k(v)e^{izv}dv$ one has
+
+$$
+\widehat k_X((\rho-1/2)/i)=X^{\rho-1/2}\widetilde F(\rho).
+$$
+
+For sufficiently large $X$, $k_X$ vanishes for $v\le0$. This removes both the term at $-\log n$ in the prime sum and the conductor term, whose coefficient is $k_X(0)$ by Fourier inversion. The positive leg gives $X^{-1/2}\sum_n\Lambda(n)\chi(n)F(n/X)$ with a minus sign in the formula. The gamma integral remaining after the conductor is set to one has absolute value bounded by the integral of the modulus with the original test $k$. Translation alters only the phase on the real line. Take the larger of the two constants for the two parities. The explicit formula proves absolute convergence as well.
+
+Suppose the support lies in $[a,2C]$ with $a>0$ and $C\ge1$. Apply Theorem 1.2 at $CX$ to $f(t)=F(Ct)$. Then $C\|f\|_2^2=\|F\|_2^2$. Both the margin for the theorem and $aX>1$ hold uniformly for $1\le u\le 3/2-\delta$ and $X=q^u$. The loss in the logarithmic width is exactly $\log C$. For any $D>0$ the elementary estimate
+
+$$
+|U|^2\le (1+1/D)|V|^2+(1+D)|U-V|^2
+$$
+
+applies to the normalised prime sum and the negative of the sum over zeros. Choose $D$ large for the prescribed relative loss and then take $q$ large for the bounded error. This gives (7.3) for composite conductors too. The full argument appears in [PrimeSpectral](../PrimeSpectral), with the external proof of the explicit formula identified [here](../THIRD_PARTY/zeta23/CHANGES.md).

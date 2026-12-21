@@ -11,6 +11,7 @@ FULL = {"smallerSet", "movingIntervals", "improvedRate"}
 ZETA = {"shortIntervals"}
 NONVANISHING = "New.grh"
 ZETA_BRIDGE = "PrimeVariance.short_prime_count"
+EXPLICIT_FORMULA = "Zeta23.ThmE.EF_lit_chi_L"
 TWIST_BRIDGE = "PrimeVariance.uniform_prime_twists"
 
 
@@ -52,10 +53,10 @@ def audit(name, data):
     if data[name][:2] != ("VarianceSolution", "theorem"):
         raise ValueError(f"Unexpected root {name}")
     seen = visit(name, data)
-    edges = {n for n in seen if data[n][0].split(".")[0] in ("AffineGRH", "ErdosGRH")}
+    edges = {n for n in seen if data[n][0].split(".")[0] in ("AffineGRH", "ErdosGRH", "Zeta23")}
     route = "Dirichlet" if key in FULL else "zeta" if key in ZETA else "direct"
     expected = {NONVANISHING: route != "direct", TWIST_BRIDGE: route == "Dirichlet",
-                ZETA_BRIDGE: route == "zeta"}
+                ZETA_BRIDGE: route == "zeta", EXPLICIT_FORMULA: key == "spectral"}
     for n, present in expected.items():
         if (n in seen) != present:
             raise ValueError(f"Check the path from {name} to {n}")
@@ -64,7 +65,8 @@ def audit(name, data):
         boundary.update(child for child in data[node][2] if child in edges)
     return {"input": route, "references": sorted(data[name][2]),
             "project_theorems": sum(data[n][1] == "theorem" for n in seen if n not in edges),
-            "analytic_boundary": sorted(boundary), "path_to_grh": path(NONVANISHING, seen)}
+            "analytic_boundary": sorted(boundary), "path_to_grh": path(NONVANISHING, seen),
+            "path_to_explicit_formula": path(EXPLICIT_FORMULA, seen)}
 
 
 def main():

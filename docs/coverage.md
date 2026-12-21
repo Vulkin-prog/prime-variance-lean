@@ -173,3 +173,9 @@ The primary proof of Theorems 1.1 and 1.2 now follows §§3–5. It is independe
 ### Corollary 1.4 with a prescribed coefficient
 
 [Tradeoff.lean](../PrimeVariance/Tradeoff.lean) separates the three parameters of the corollary. Tradeoff.direct uses Sift.theorem_1_3. Tradeoff.strong takes an explicit exceptional estimate as input. The declaration prescribed_rate in [PrimeResults.lean](../PrimeResults.lean) discharges it with the other proof of Theorem 1.3. See [the calculation](changes.md#prescribing-the-coefficient-in-corollary-14).
+
+## Equation (7.3) and the explicit formula
+
+* [Transform.lean](../PrimeSpectral/Transform.lean) gives the change of variables from Mathlib's Mellin transform to the real-line Fourier transform used in Zeta23. [Prime.lean](../PrimeSpectral/Prime.lean) identifies both legs of the prime term, including the vanishing leg, and checks the dilation used in Theorem 1.2.
+* [Archimedean.lean](../PrimeSpectral/Archimedean.lean) removes the conductor contribution by Fourier inversion. A fixed bound depending only on the test and parity suffices for the gamma factor.
+* [Transfer.lean](../PrimeSpectral/Transfer.lean) propagates the error with a small relative loss and a bounded absolute loss. [Main.lean](../PrimeSpectral/Main.lean) applies Zeta23.ThmE.EF_lit_chi_L and proves the lower bound with the actual multiplicity of each zero. The [porting record](../THIRD_PARTY/zeta23/CHANGES.md) gives the source revisions.

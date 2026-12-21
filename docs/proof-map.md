@@ -1,29 +1,30 @@
-# From the paper to the twenty comparison targets
+# From the paper to the twenty-one comparison targets
 
 The table follows the numbering of [the first edition](https://doi.org/10.5281/zenodo.25442185). Each name links to the claim in [VarianceChallenge.lean](../VarianceChallenge.lean). The [solution](../VarianceSolution.lean) supplies a proof of each claim in the namespace `PrimeVariance.Registration`. The sole [configuration](../comparator.json) includes every row, including the five marked as extensions. The final column records the use of half-plane nonvanishing in the proof chosen for this comparison.
 
 | Source | Target | Main argument | Input |
 |---|---|---|---|
-| Theorem 1.1 | [individual](../VarianceChallenge.lean#L34) | [Transfer from primitive families](../PrimeVariance/DirectLower.lean) | Direct |
-| Theorem 1.2 | [primitiveParity](../VarianceChallenge.lean#L64) | [Optimise the band](../PrimeVariance/DirectPrimitive.lean) | Direct |
-| Theorem 1.3 | [exceptions](../VarianceChallenge.lean#L96) | [One set for the two inequalities](../PrimeVariance/DirectVariance.lean) | Direct |
-| Corollary 1.4 | [nearThreshold](../VarianceChallenge.lean#L108) | [Choose the lower endpoint](../PrimeVariance/DirectVariance.lean) | Direct |
-| Theorem 1.5 | [shortIntervals](../VarianceChallenge.lean#L136) | [Translated test](../PrimeVariance/StripLower.lean) and [ordinary prime count](../PrimeBridge/Zeta.lean) | Zeta |
-| Proposition 2.1 | [mixedMoment](../VarianceChallenge.lean#L179) | [Individual mixed moment](../PrimeVariance/DirectMixed.lean) | Direct |
-| Proposition 2.2 | [testCost](../VarianceChallenge.lean#L186) | [Second moment of the test](../PrimeVariance/Cost.lean) | Direct |
-| Lemma 4.1 | [fixedFactor](../VarianceChallenge.lean#L201) | [Primitive large sieve](../PrimeVariance/LargeSieve.lean) | Direct |
-| Lemma 5.1 | [paired](../VarianceChallenge.lean#L210) | [Short sum paired with a polynomial](../PrimeVariance/Paired.lean) | Direct |
-| Lemma 6.1 | [fractions](../VarianceChallenge.lean#L220) | [Gram matrix on fractions](../PrimeVariance/FractionMoment.lean) | Direct |
-| Proposition 8.1 | [mixedExceptions](../VarianceChallenge.lean#L230) | [Uniform exceptional estimate](../PrimeVariance/DirectExceptional.lean) | Direct |
-| Lemma 10.1 | [hybrid](../VarianceChallenge.lean#L238) | [Three-term first moment](../PrimeVariance/DirectHybrid.lean) | Direct |
-| Theorem 12.1 | [fractional](../VarianceChallenge.lean#L253) | [Hölder duality](../PrimeVariance/Fractional.lean) | Direct |
-| Corollary 12.2 | [firstMoment](../VarianceChallenge.lean#L262) | [Interpolation and counting](../PrimeVariance/FirstMoment.lean) | Direct |
-| Proposition 12.3 | [evenMoment](../VarianceChallenge.lean#L272) | [Uniform moment limit](../PrimeVariance/MomentLimit.lean) | Direct |
-| Extension of §§1, 8 | [compareExponents](../VarianceChallenge.lean#L79) | [Existence and uniqueness](../PrimeVariance/ExceptionalRange.lean) and [comparison](../PrimeVariance/DensityScale.lean) | Direct |
-| Extension of 1.3 | [smallerSet](../VarianceChallenge.lean#L102) | [Uniform bounds for twisted sums](../PrimeVariance/Exceptional.lean) | Dirichlet |
-| Extension of 1.4 | [directRate](../VarianceChallenge.lean#L120) | [Two direct exponents](../PrimeVariance/Tradeoff.lean) | Direct |
-| Extension of 1.4 | [improvedRate](../VarianceChallenge.lean#L124) | [A prescribed coefficient](../PrimeVariance/Tradeoff.lean) | Dirichlet |
-| Extension of 1.5 | [movingIntervals](../VarianceChallenge.lean#L143) | [A wider translated band](../PrimeVariance/Short.lean) | Dirichlet |
+| Theorem 1.1 | [individual](../VarianceChallenge.lean#L37) | [Transfer from primitive families](../PrimeVariance/DirectLower.lean) | Direct |
+| Theorem 1.2 | [primitiveParity](../VarianceChallenge.lean#L67) | [Optimise the band](../PrimeVariance/DirectPrimitive.lean) | Direct |
+| Theorem 1.3 | [exceptions](../VarianceChallenge.lean#L99) | [One set for the two inequalities](../PrimeVariance/DirectVariance.lean) | Direct |
+| Corollary 1.4 | [nearThreshold](../VarianceChallenge.lean#L111) | [Choose the lower endpoint](../PrimeVariance/DirectVariance.lean) | Direct |
+| Theorem 1.5 | [shortIntervals](../VarianceChallenge.lean#L139) | [Translated test](../PrimeVariance/StripLower.lean) and [ordinary prime count](../PrimeBridge/Zeta.lean) | Zeta |
+| Proposition 2.1 | [mixedMoment](../VarianceChallenge.lean#L182) | [Individual mixed moment](../PrimeVariance/DirectMixed.lean) | Direct |
+| Proposition 2.2 | [testCost](../VarianceChallenge.lean#L189) | [Second moment of the test](../PrimeVariance/Cost.lean) | Direct |
+| Lemma 4.1 | [fixedFactor](../VarianceChallenge.lean#L204) | [Primitive large sieve](../PrimeVariance/LargeSieve.lean) | Direct |
+| Lemma 5.1 | [paired](../VarianceChallenge.lean#L213) | [Short sum paired with a polynomial](../PrimeVariance/Paired.lean) | Direct |
+| Lemma 6.1 | [fractions](../VarianceChallenge.lean#L223) | [Gram matrix on fractions](../PrimeVariance/FractionMoment.lean) | Direct |
+| Equation (7.3) | [spectral](../VarianceChallenge.lean#L238) | [Explicit formula for a translated weight](../PrimeSpectral/Main.lean) | Direct |
+| Proposition 8.1 | [mixedExceptions](../VarianceChallenge.lean#L246) | [Uniform exceptional estimate](../PrimeVariance/DirectExceptional.lean) | Direct |
+| Lemma 10.1 | [hybrid](../VarianceChallenge.lean#L254) | [Three-term first moment](../PrimeVariance/DirectHybrid.lean) | Direct |
+| Theorem 12.1 | [fractional](../VarianceChallenge.lean#L269) | [Hölder duality](../PrimeVariance/Fractional.lean) | Direct |
+| Corollary 12.2 | [firstMoment](../VarianceChallenge.lean#L278) | [Interpolation and counting](../PrimeVariance/FirstMoment.lean) | Direct |
+| Proposition 12.3 | [evenMoment](../VarianceChallenge.lean#L288) | [Uniform moment limit](../PrimeVariance/MomentLimit.lean) | Direct |
+| Extension of §§1, 8 | [compareExponents](../VarianceChallenge.lean#L82) | [Existence and uniqueness](../PrimeVariance/ExceptionalRange.lean) and [comparison](../PrimeVariance/DensityScale.lean) | Direct |
+| Extension of 1.3 | [smallerSet](../VarianceChallenge.lean#L105) | [Uniform bounds for twisted sums](../PrimeVariance/Exceptional.lean) | Dirichlet |
+| Extension of 1.4 | [directRate](../VarianceChallenge.lean#L123) | [Two direct exponents](../PrimeVariance/Tradeoff.lean) | Direct |
+| Extension of 1.4 | [improvedRate](../VarianceChallenge.lean#L127) | [A prescribed coefficient](../PrimeVariance/Tradeoff.lean) | Dirichlet |
+| Extension of 1.5 | [movingIntervals](../VarianceChallenge.lean#L146) | [A wider translated band](../PrimeVariance/Short.lean) | Dirichlet |
 
 **Direct** means that the proof does not depend on `New.grh`. The proofs in §12 do use classical analytic estimates near the line of real part one. **Zeta** uses the specialization to the character of conductor one for the prime count. **Dirichlet** uses estimates uniform in the character. Both specializations are supplied from the included [proof of nonvanishing](../AffineGRH/New/Reduction/OneSidedBound.lean) in [PrimeResults.lean](../PrimeResults.lean). Run `python3 scripts/routes.py --json` after building to see the paths in the compiled proofs. The script follows the types and values of declarations in the project, including the vendored code, down to `New.grh`. The axiom audit also checks `New.grh` itself.
 
@@ -61,6 +62,17 @@ The Ramanujan sum is written as $\sum_{d\mid(\ell,n)}d\mu(\ell/d)$, with the [ad
 * Lemma 5.1 bounds the squared moment of the product with $\sum_{j\in\mathbb Z}\overline{\omega(j)}W(j/H)$ for all $H>0$. The bound retains $\sum_n |z_n|^2$ and has a loss $(N\sqrt{Sa})^\delta$ for any $0<\delta\le1$. For the dyadic polynomial of the paper use its upper endpoint for $N$, which changes the bound by a fixed factor. The coefficient norm is at most $N X^{o(1)}$, the parameters have polynomial size and $a\le e$. Taking a square root gives the stated estimate. The character of conductor one is excluded, as it is in the application where $S$ grows by a fixed power.
 * Lemma 6.1 permits any distinct positive fractions whose numerators and denominators are prime to $q$. Distinctness is tested by cross multiplication. The absolute error is bounded by $UJq^{-1+\varepsilon}\sum |c_i|^2$ in the probability mean. The proof also covers $UJ>q$.
 * Proposition 8.1 selects **one coefficient sequence before the exceptional set**. It gives a positive saving uniform for $\delta\ge\theta>0$ with $P_0=(X/Q)X^\theta$ and the same two direct counts as Theorem 1.3. The quantifiers do not claim a set valid for all sequences simultaneously.
+
+## Zeros of a single character
+
+For $F$ of class $C^2$ with compact support in $(0,\infty)$ put $\widetilde F(s)=\int_0^\infty F(t)t^{s-1}dt$. At $X=q^u$ the sum inside (7.3) is
+
+$$
+Z_\chi(F,X)=\sum_{0<\Re\rho<1,\ L(\rho,\chi)=0}
+\operatorname{ord}_{\rho} L(s,\chi)\,\widetilde F(\rho) X^{\rho-1/2}.
+$$
+
+The formal sum runs over the distinct nontrivial zeros. The multiplicity is the order of vanishing of the character's L-function at that point. The proof uses the [explicit formula for primitive characters](../Zeta23/ThmE/MainChi.lean) from Zeta23. It checks summability and the lower bound for the mean of $|Z_\chi|^2$ over each parity separately, uniformly in $1\le u\le 3/2-\delta$. This applies to every smooth test in (7.3) and uses no hypothesis on the real parts of zeros. The square is taken before the average. No pair formed from two independently chosen characters occurs.
 
 ## Intervals
 

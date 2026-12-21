@@ -47,3 +47,14 @@ It uses only the classical zero-free region near the one-line.
 The proof in PrimeVariance/PrimitivePrefix.lean adapts the elementary
 Pólya–Vinogradov argument from AffineGRH/Lib/Analytic/PolyaVinogradov.lean
 in the same project. It needs no zero-free region.
+
+Zeros of primitive L-functions
+PrimeSpectral uses the explicit formula for compactly supported tests in
+Zeta23.ThmE.EF_lit_chi_L. Zeta23 is adapted from 85 modules of
+https://github.com/QuantQJ/palomar-lfunction-gaussian/tree/73b9ecfb367dcd9c69871c92d18b116e121663e8/Zeta23
+Copyright 2025-2026 James Campbell Ross Stuart Kerr (QuantQJ)
+as ported from the work of Anthropic, PBC
+https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/zeta23
+Copyright 2026 Anthropic, PBC
+Licensed under Apache 2.0. See THIRD_PARTY/zeta23 for the licence, the notice
+including earlier credits, the upstream porting record and the changes here.

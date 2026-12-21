@@ -17,6 +17,7 @@
     "PrimeVariance.Registration.fixedFactor",
     "PrimeVariance.Registration.paired",
     "PrimeVariance.Registration.fractions",
+    "PrimeVariance.Registration.spectral",
     "PrimeVariance.Registration.mixedExceptions",
     "PrimeVariance.Registration.hybrid",
     "PrimeVariance.Registration.fractional",

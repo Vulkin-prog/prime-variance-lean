@@ -1,6 +1,7 @@
 module
 
 public import PrimeVariance
+public import PrimeSpectral.Main
 public import PrimeBridge.Zeta
 public import AffineGRH.New.Main
 

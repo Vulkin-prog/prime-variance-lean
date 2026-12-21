@@ -25,6 +25,16 @@ globs = ["AffineGRH.+"]
 leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3, maxHeartbeats = 4000000, pp.unicode.fun = true }
 
 [[lean_lib]]
+name = "Zeta23"
+globs = ["Zeta23.+"]
+leanOptions = { relaxedAutoImplicit = false }
+
+[[lean_lib]]
+name = "PrimeSpectral"
+globs = ["PrimeSpectral.+"]
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
 name = "PrimeResults"
 leanOptions = { autoImplicit = false }
 

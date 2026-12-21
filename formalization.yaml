@@ -10,6 +10,8 @@ project:
     family, treat differences at two prescribed endpoints, and count the moduli
     where a larger lower bound can fail. The proofs use a band of Ramanujan
     sums, a large sieve with a fixed factor, and even moments of the test.
+    For X = q^u, 1 ≤ u ≤ 3/2−δ, we bound the mean square of the weighted
+    sum over the nontrivial zeros of each character as in equation (7.3).
     For η ≥ 0, c > 0 and η+c < 1/6, consider failures of V ≥ c X log X among
     X^(2/3−η) ≤ q ≤ X. With s = η+c, the direct argument gives at most X^(r+ν)
     failures for each ν > 0 and all sufficiently large X, where
@@ -39,7 +41,10 @@ sources:
     id: https://doi.org/10.5281/zenodo.25442185
     type: paper
     relationship: formalizes
-    location: Sections 1–12, all fifteen numbered theorems, corollaries, propositions and lemmas.
+    location: >-
+      All fifteen numbered theorems, corollaries, propositions and lemmas,
+      and equation (7.3) on zeros of Dirichlet L-functions. Sections 13 and 14
+      enter through the proof of Proposition 12.3.
     license: CC-BY-4.0
     note: >-
       First edition, also Hexagon 2612.04736v1. The proof of the exceptional
@@ -79,6 +84,17 @@ sources:
     relationship: background
     note: Earlier bounds and the comparison of individual modulus ranges in Section 1.
 related_formalizations:
+  - id: https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/zeta23
+    relationship: builds-on
+    note: >-
+      Zeta23 supplies the unconditional explicit formula for compactly supported
+      tests and primitive characters. Equation (7.3) uses EF_lit_chi_L.
+  - id: https://github.com/QuantQJ/palomar-lfunction-gaussian/tree/73b9ecfb367dcd9c69871c92d18b116e121663e8
+    relationship: adapts
+    note: >-
+      James Campbell Ross Stuart Kerr's port of Zeta23 in PALOMAR-2026-12-06-000030 v1
+      is the source of the 85 included modules. See THIRD_PARTY/zeta23/CHANGES.md
+      for the reduced import list and the changes for Lean 4.37.1.
   - id: https://github.com/Vulkin-prog/affine-elliott-lean/tree/0ab1014590b54c25ad1ccee5bb29ad43281ac785
     relationship: builds-on
     note: >-
@@ -122,8 +138,9 @@ review:
     dependence on prior results, local compilation and axiom lists.
     No independent human review is claimed.
 scope: >-
-  One comparison of twenty theorems in PrimeVariance.Registration. The fifteen
-  numbered statements have individual targets. Five additional targets compare
+  One comparison of twenty-one theorems in PrimeVariance.Registration. Each of
+  the fifteen numbered statements has its own target. Equation (7.3) includes
+  absolute convergence with multiplicities. Five further targets compare
   the two exception exponents, give a smaller exceptional set, quantify the cost
   of prescribing the coefficient by two methods and allow moving intervals.
   The permitted axioms are propext, Classical.choice and Quot.sound.
