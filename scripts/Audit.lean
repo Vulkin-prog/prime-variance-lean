@@ -139,3 +139,16 @@ import PrimeResults
 #print axioms PrimeVariance.Mixed.Exc.Scales.count
 #print axioms PrimeVariance.Mixed.Exc.raw
 #print axioms PrimeVariance.proposition_8_1
+#print axioms PrimeVariance.Mixed.Exc.signal
+#print axioms PrimeVariance.Mixed.Exc.main
+#print axioms PrimeVariance.Mixed.Exc.primitive_lower
+#print axioms PrimeVariance.Mixed.Exc.conductor_good
+#print axioms PrimeVariance.Mixed.Exc.Scales.loss
+#print axioms PrimeVariance.Mixed.Exc.transfer_at
+#print axioms PrimeVariance.Mixed.Exc.weighted
+#print axioms PrimeVariance.Mixed.Exc.unitCut_lifted
+#print axioms PrimeVariance.Mixed.Exc.exceptional
+#print axioms PrimeVariance.Mixed.Exc.power_count
+#print axioms PrimeVariance.theorem_1_3
+#print axioms PrimeVariance.corollary_1_4
+#print axioms PrimeVariance.near_explicit

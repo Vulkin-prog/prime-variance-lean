@@ -337,3 +337,13 @@ $$
 The normalized discrepancy outside this set is at most $X^{1-\kappa}$. In the finite proof the second moment above applies with $R=2Q/d$, $H=4Xd/Q$ and $B=2\sqrt X K$. Remove large values above $dX/K^4$ and sum over divisors and signs. The final union over powers of two costs at most $K^2$.
 
 Since $P\le Q$ and $X\le PQ$, the scale $1+P^2/Q$ is at most $2P$ and also at most $1+P^3/X$. For $P\le X^v$ in the range of (1.8), $0\le 3v-1<\frac32v+\tau-1$. Thus the second estimate of Proposition 8.1 follows without the density argument in §9. The alternative route uses more information on twisted prime sums than the original proof. The code deriving both published estimates is independent of the details of the nonvanishing proof.
+
+### Transfer to the variance in Theorem 1.3
+
+The proof of Mixed.Exc.primitive_lower uses the same smooth approximation for all $Q\le q\le X$. To reach the full variance with a prescribed loss $\nu$ in the count, first apply the primitive result on the slightly larger range starting at $Q/X^\gamma$, with loss $\nu/3$ and $0<\gamma\le\nu/3$ sufficiently small in terms of the other margins. Delete the multiples $jd$ of the excluded conductors with $j\le X^\gamma$. Extending the range costs a factor of at most $X^\gamma$ in the exceptional count. Deleting multiples costs at most another $X^\gamma$. The conductor transfer now uses all remaining divisors $d\ge q/X^\gamma$, with the loss in logarithmic width at most $\gamma\log X$.
+
+The proof gives the lower bound with coefficient $\|f\|_2^2$ for the full weighted nonprincipal second moment in addition to the primitive averages. To obtain the unweighted statement insert the indicator of $[0,1]$ on $[0,2]$. Taking a union with half of the prescribed count loss for each weight gives both results with one set of size at most $X^\nu(1+P^2/Q)$.
+
+### Corollary 1.4 with explicit exponents
+
+For $0<\eta\le1/18$ take $Q=X^{2/3-\eta}$, $P=X^{1/3+2\eta}$ and $\delta=\nu=\eta$, with lower bound loss $\varepsilon=\eta/2$. Then $P^2/Q=X^{5\eta}$ and $\log(PQ/X)=\eta\log X$. For all sufficiently large $X$ the variance is at least $(\eta/2)X\log X$ for all $Q\le q\le X$ with at most $X^{7\eta}$ exceptions. Choosing $\eta=\min(\xi/7,1/18)$ gives at most $X^\xi$ exceptions, improving the exponent in v1.

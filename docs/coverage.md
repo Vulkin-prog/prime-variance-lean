@@ -6,8 +6,8 @@ Numbering follows the [published v1](https://doi.org/10.5281/zenodo.25442185). A
 | --- | --- | --- |
 | Theorem 1.1 | Lower bound at one modulus | Both centres proved via New.grh |
 | Theorem 1.2 | Primitive characters of either parity | Lower bound proved via New.grh |
-| Theorem 1.3 | Exceptional moduli | Open |
-| Corollary 1.4 | Positive bound below the two-thirds threshold | Open |
+| Theorem 1.3 | Exceptional moduli | Both conclusions proved via New.grh with fewer exceptions |
+| Corollary 1.4 | Positive bound below the two-thirds threshold | Stronger count proved via New.grh |
 | Theorem 1.5 | Short interval variance | Both conclusions and an extension proved via New.grh |
 | Proposition 2.1 | Mixed moment | Full asymptotic estimate proved via New.grh |
 | Proposition 2.2 | Test function cost | Proved with power saving and arbitrary squarefree subsets |
@@ -22,7 +22,7 @@ Numbering follows the [published v1](https://doi.org/10.5281/zenodo.25442185). A
 
 ## Analytic inputs
 
-[PrimeResults.lean](../PrimeResults.lean) supplies the nonvanishing theorem to the bridge. Its declarations theorem_1_1, theorem_1_2, theorem_1_5, moving_intervals, proposition_2_1, short_mixed and lemma_10_1 use only the standard Lean axioms. The lower-level files retain the explicit statements of every estimate used in this alternative proof. The original paper proves these results without invoking Dirichlet GRH.
+[PrimeResults.lean](../PrimeResults.lean) supplies the nonvanishing theorem to the bridge. Its declarations theorem_1_1, theorem_1_2, theorem_1_3, corollary_1_4, near_explicit, theorem_1_5, moving_intervals, proposition_2_1, proposition_8_1, short_mixed and lemma_10_1 use only the standard Lean axioms. The lower-level files retain the explicit statements of every estimate used in this alternative proof. The original paper proves these results without invoking Dirichlet GRH.
 
 ## Conventions
 
@@ -110,3 +110,9 @@ All declarations below are in the namespace PrimeVariance. The positive integer 
 * [LocalWeights.lean](../PrimeVariance/LocalWeights.lean) proves the factorisation Mixed.Exc.term_packet. [Remainder.lean](../PrimeVariance/Remainder.lean) proves Mixed.Exc.Data.squared and Mixed.Exc.Data.remove_principal with the prefix estimate explicit.
 * [ExceptionalCount.lean](../PrimeVariance/ExceptionalCount.lean), [ExceptionalError.lean](../PrimeVariance/ExceptionalError.lean) and [ExceptionalTail.lean](../PrimeVariance/ExceptionalTail.lean) remove the exceptional moduli for the two signs at once. The result Mixed.Exc.finite_tail is uniform on the full tail.
 * [ExceptionalRange.lean](../PrimeVariance/ExceptionalRange.lean) checks both the uniqueness of the solution of (1.8) and the exponent comparison. [ExceptionalMixed.lean](../PrimeVariance/ExceptionalMixed.lean) proves the estimate under UniformTwists. The closed result is **PrimeVariance.proposition_8_1** in [PrimeResults.lean](../PrimeResults.lean).
+
+## Theorem 1.3 and Corollary 1.4
+
+* [ExceptionalSignal.lean](../PrimeVariance/ExceptionalSignal.lean) and [ExceptionalLower.lean](../PrimeVariance/ExceptionalLower.lean) give the sharp band lower bound for each primitive parity.
+* [ExceptionalMultiples.lean](../PrimeVariance/ExceptionalMultiples.lean) proves Mixed.Exc.weighted for both the primitive families and the full sum over nonprincipal characters. [Exceptional.lean](../PrimeVariance/Exceptional.lean) gives both parts of Theorem 1.3 with a single exceptional set. Only the primitive part excludes the congruence class two modulo four.
+* [NearThreshold.lean](../PrimeVariance/NearThreshold.lean) proves the stronger form of Corollary 1.4 with explicit exponents. The public conclusions in [PrimeResults.lean](../PrimeResults.lean) are theorem_1_3, corollary_1_4 and near_explicit.

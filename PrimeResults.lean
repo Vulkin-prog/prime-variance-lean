@@ -63,5 +63,19 @@ theorem proposition_8_1 (hf : BoundedVariationOn f (Set.Icc 0 2)) (hΦ : Cutoff 
     {θ ν : ℝ} (ht : 0 < θ) (hn : 0 < ν) : Exc.ExceptionalMixed f Φ θ ν :=
   Exc.mixed uniform_prime_twists hf hΦ ht hn
 
+/-- Theorem 1.3, with independent losses for the lower bound and the count. -/
+theorem theorem_1_3 (hf : BoundedVariationOn f (Set.Icc 0 2)) : Exc.ExceptionalLower f :=
+  Exc.exceptional uniform_prime_twists hf
+
+/-- The positive lower bound of Corollary 1.4, with at most X^ξ exceptional moduli. -/
+theorem corollary_1_4 {ξ : ℝ} (hξ : 0 < ξ) : Exc.Near ξ :=
+  Exc.near (theorem_1_3 Exc.unitCut_bv) hξ
+
+theorem near_explicit {η : ℝ} (hh : 0 < η) (hu : η ≤ 1/18) :
+    ∀ᶠ X : ℝ in atTop, ∃ E : Finset ℕ, (E.card:ℝ) ≤ X^(7*η) ∧
+      ∀ {q : ℕ}, ∀ [NeZero q], X^(2/3-η) ≤ (q:ℝ) → (q:ℝ) ≤ X → q ∉ E →
+        η/2*X*Real.log X ≤ V q X :=
+  Exc.near_explicit (theorem_1_3 Exc.unitCut_bv) hh hu
+
 end
 end PrimeVariance
