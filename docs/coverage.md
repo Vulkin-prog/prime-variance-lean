@@ -4,7 +4,7 @@ Numbering follows the [published v1](https://doi.org/10.5281/zenodo.25442185). A
 
 | Result | Claim | Status |
 | --- | --- | --- |
-| Theorem 1.1 | Lower bound at one modulus | Exact change of centre and Parseval proved. Main lower bound open |
+| Theorem 1.1 | Lower bound at one modulus | Both centres derived under Dirichlet nonvanishing |
 | Theorem 1.2 | Primitive characters of either parity | Lower bound derived under Dirichlet nonvanishing |
 | Theorem 1.3 | Exceptional moduli | Open |
 | Corollary 1.4 | Positive bound below the two-thirds threshold | Open |
@@ -91,3 +91,5 @@ All declarations below are in the namespace PrimeVariance. The positive integer 
 * [Approx.lean](../PrimeVariance/Approx.lean) proves approximation by smooth functions with compact support strictly inside the interval. [Projection.lean](../PrimeVariance/Projection.lean) proves the exact residual-square identity.
 * [FamilyScale.lean](../PrimeVariance/FamilyScale.lean) and [MainPairing.lean](../PrimeVariance/MainPairing.lean) account for the actual number of primitive characters of each parity. Mixed.UniformTwists.main derives the main term of §7 from the prime estimate. Mixed.main_project is the implication from this main term and the test cost to a lower bound with explicit losses.
 * [Width.lean](../PrimeVariance/Width.lean) fixes the power loss and accounts for the uniform error. [CoreLower.lean](../PrimeVariance/CoreLower.lean) applies Proposition 2.2 at the initial origin. [Conductor.lean](../PrimeVariance/Conductor.lean) proves Mixed.UniformTwists.conductor, the exact lower bound in Theorem 1.2 from the explicit estimate on individual prime twists.
+* [Imprimitive.lean](../PrimeVariance/Imprimitive.lean) and [Transfer.lean](../PrimeVariance/Transfer.lean) yield the finite loss estimate Mixed.transfer for induced characters. [ChangeWidth.lean](../PrimeVariance/ChangeWidth.lean) and [LargeConductors.lean](../PrimeVariance/LargeConductors.lean) give uniform control in the whole range of admissible moduli.
+* [Individual.lean](../PrimeVariance/Individual.lean) proves Mixed.individual_of_pairing and Mixed.UniformTwists.individual, including all moduli congruent to two modulo four in Theorem 1.1.

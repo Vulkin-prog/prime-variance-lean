@@ -282,3 +282,13 @@ $$
 $$
 
 Mixed.UniformTwists.main proves this mixed input for both interval origins from the uniform prime estimate. Mixed.main_project is independent of that method.
+
+### Transfer to all moduli in §7
+
+The induced sum $B$ differs from its primitive counterpart $A$ only at powers of primes dividing $q$. Let $K\ge1$ control the coefficients, the sum of von Mangoldt weights on these powers (at most $2K$), the divisor count and $q/\varphi(q)$. Young's inequality gives
+
+$$
+ (K-1)|A|^2\le K(|B|^2+4K^5).
+$$
+
+If the target $M$ is at most $EK$ and $1<q/T$ with $T\ge K^3$, it suffices to prove a mean lower bound $M$ at each parity and each possible primitive conductor $d\mid q$, $d\ge q/T$. Missing primitive families contribute zero. The resulting lower bound for the sum over nonprincipal characters divided by $\varphi(q)$ is $M-2E-4K^5$. One $E$ accounts for the multiplicative loss above. The other pays for all smaller conductors using $\tau(q)(q/T)EK\le\varphi(q)E$. Mixed.transfer applies equally to translated intervals.

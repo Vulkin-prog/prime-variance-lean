@@ -88,3 +88,10 @@ import PrimeBridge
 #print axioms PrimeVariance.Mixed.cost_initial
 #print axioms PrimeVariance.Mixed.conductor_of_pairing
 #print axioms PrimeVariance.Mixed.UniformTwists.conductor
+#print axioms PrimeVariance.Mixed.conductor_mass
+#print axioms PrimeVariance.Mixed.lift_error
+#print axioms PrimeVariance.Mixed.transfer
+#print axioms PrimeVariance.Mixed.Admissible.retain
+#print axioms PrimeVariance.Mixed.transfer_range
+#print axioms PrimeVariance.Mixed.individual_of_pairing
+#print axioms PrimeVariance.Mixed.UniformTwists.individual
