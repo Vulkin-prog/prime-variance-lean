@@ -535,3 +535,16 @@ import PrimeResults
 #print axioms PrimeVariance.Height.short_pnt_of_zeta
 #print axioms PrimeVariance.Height.short_pnt_of_rh
 #print axioms PrimeVariance.short_pnt
+#print axioms PrimeVariance.Height.prime_log_weight
+#print axioms PrimeVariance.Height.gm_loss
+#print axioms PrimeVariance.Height.PrimeCountGM.weight
+#print axioms PrimeVariance.Height.subdivision
+#print axioms PrimeVariance.Height.PrimeCountGM.theta
+#print axioms PrimeVariance.Height.powers_error
+#print axioms PrimeVariance.Height.PrimeCountGM.psi
+#print axioms PrimeVariance.Height.centered_psi
+#print axioms PrimeVariance.Height.PrimeCountGM.short
+#print axioms PrimeVariance.Height.theorem_1_5_of_prime_count
+#print axioms PrimeVariance.Height.prime_count_of_mass
+#print axioms PrimeVariance.Height.count_of_zeta
+#print axioms PrimeVariance.short_prime_count

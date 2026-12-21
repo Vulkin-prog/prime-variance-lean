@@ -1,7 +1,7 @@
 module
 
 public import PrimeBridge
-public import PrimeVariance.StripLower
+public import PrimeVariance.PrimeCount
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -19,10 +19,10 @@ namespace Height
 open Mixed ErdosGRH
 
 theorem mass_of_zeta (h : ZetaNonvanishingRightOfHalf) :
-    ∀ᶠ X : ℝ in atTop, PrimeMass (2*X) (X^(3/5:ℝ)) := by
+    ∀ᶠ X : ℝ in atTop, PrimeMass (2*X) (X^(11/20:ℝ)) := by
   obtain ⟨C,hC,est⟩ := engine
   let χ : DC 1 := 1
-  let η : ℝ := 1/40
+  let η : ℝ := 1/80
   have he : 0 < η := by unfold η; norm_num
   have he' : η ≤ 1/2 := by unfold η; norm_num
   have hb := bridgeInput_entireL χ (fun _ hs => entireL_one_ne_zero_of_zeta h hs)
@@ -52,8 +52,11 @@ theorem mass_of_zeta (h : ZetaNonvanishingRightOfHalf) :
     rw [hj₀,Icc_eq_empty_of_lt (by decide : (0 : ℕ) < 1),sum_empty,norm_zero]
     positivity
 
+theorem count_of_zeta (h : ZetaNonvanishingRightOfHalf) : PrimeCountGM :=
+  prime_count_of_mass (mass_of_zeta h)
+
 theorem short_pnt_of_zeta (h : ZetaNonvanishingRightOfHalf) : ShortPNT :=
-  short_pnt_of_mass (mass_of_zeta h)
+  (count_of_zeta h).short
 
 theorem short_pnt_of_rh (h : RiemannHypothesis) : ShortPNT :=
   short_pnt_of_zeta (zetaNonvanishing_of_RH h)

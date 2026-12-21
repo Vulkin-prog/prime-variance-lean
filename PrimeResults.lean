@@ -33,8 +33,11 @@ theorem theorem_1_2 (hf : BoundedVariationOn f (Set.Icc 0 2)) : ConductorLower f
   Vaughan.theorem_1_2 hf
 
 /-- Only the trivial character of conductor one is used in this application. -/
+theorem short_prime_count : Height.PrimeCountGM :=
+  Height.count_of_zeta (ErdosGRH.zetaNonvanishing_of_GRH New.grh)
+
 theorem short_pnt : Height.ShortPNT :=
-  Height.short_pnt_of_zeta (ErdosGRH.zetaNonvanishing_of_GRH New.grh)
+  short_prime_count.short
 
 /-- The two short interval assertions in Theorem 1.5. -/
 theorem theorem_1_5 (hf : BoundedVariationOn f (Set.Icc 0 1)) : ShortLower f :=

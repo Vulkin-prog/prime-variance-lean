@@ -747,3 +747,11 @@ $$
 The sum is centred at the actual number of integers. This differs from centring at the real length by less than one. For a prefix longer than $X^{3/5+\delta/2}$ use the same statement with $\delta/2$. For the shorter prefixes the trivial logarithmic bound suffices. Abel summation now gives the result for bounded variation, including complex weights. On passing from $q$ to an inducing modulus $d$, the upper endpoint stays fixed and the logarithmic cost is exactly $\log(q/d)$.
 
 The formal discharge of this input goes through a stronger global error bound for the principal character of conductor one. The integrated explicit formula uses only nonvanishing of the Riemann zeta function to the right of the critical line. The final composition uses the corresponding instance of the imported theorem New.grh. The proofs of both the mixed sum and the translated cost are independent of this input. The original paper instead uses the short interval theorem of Guth and Maynard. No claim is made here to have formalized their proof.
+
+### Comparing with Corollary 1.3 of Guth and Maynard
+
+[PrimeIncrement.lean](../PrimeVariance/PrimeIncrement.lean) states the prime-count estimate in [arXiv:2405.20552v2](https://arxiv.org/abs/2405.20552v2), Corollary 1.3. The lower exponent is $17/30+\delta$, the upper exponent is $99/100$, and the absolute remainder is at most $C_\delta y\exp(-(\log x)^{1/4})$. We prove its implication for Theorem 1.5 separately from our proof of the estimate itself.
+
+For $\delta=1/60$ the lower exponent is $7/12$. Replacing $\log x$ by $\log p$ costs at most $y/x$ per prime. [Subdivision.lean](../PrimeVariance/Subdivision.lean) bisects intervals longer than $2X^{3/5}$ until every length lies in $[X^{3/5},2X^{3/5}]$. For sufficiently large $X$ these lengths lie between $x^{7/12}$ and $x^{99/100}$ for **all** the new origins $X\le x\le 2X$. The relative errors add with the lengths. The bound for prime powers follows once on the full interval from Mathlib's estimate for $\psi-\theta$.
+
+[PrimeCount.lean](../PrimeVariance/PrimeCount.lean) proves the same prime count from a global error at most $X^{11/20}$ for each prefix up to $2X$, which [PrimeBridge/Zeta.lean](../PrimeBridge/Zeta.lean) supplies via nonvanishing. This distinguishes the cited theorem from the route that establishes it in this repository.
