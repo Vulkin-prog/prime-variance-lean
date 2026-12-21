@@ -31,3 +31,5 @@ public import PrimeVariance.EulerLimit
 public import PrimeVariance.PhaseCharacter
 public import PrimeVariance.ShortRatio
 public import PrimeVariance.MomentLimit
+public import PrimeVariance.Plateau
+public import PrimeVariance.FractionalWeights

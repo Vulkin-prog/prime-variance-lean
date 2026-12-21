@@ -16,7 +16,7 @@ Numbering follows the [published v1](https://doi.org/10.5281/zenodo.25442185). A
 | Lemma 6.1 | Character sums over reduced fractions | Proved, with an explicit finite strengthening |
 | Proposition 8.1 | Exceptional set estimate | Both counts proved via New.grh, with a smaller bound |
 | Lemma 10.1 | Hybrid short moment | Stronger inequality proved via New.grh |
-| Theorem 12.1 | Fractional moments | Open |
+| Theorem 12.1 | Fractional moments | Hölder and the smooth lower bound proved, final range pending |
 | Corollary 12.2 | First moments | Open |
 | Proposition 12.3 | Gaussian moments | Proved uniformly in the full range for both primitive parities |
 

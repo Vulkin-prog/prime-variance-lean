@@ -425,3 +425,17 @@ Group products by their rational values and keep any one representative in each 
 The proof takes $J=e^H X^{\lambda/(3k)}$ and uses the finite Lemma 6.1 with loss $q^{\lambda/3}$. Its contribution is at most $X^{-\lambda/3}$ times the truncated model moment. Rapid decay removes the frequency cutoff on the model and character sides. The selection of the prime set and of the order of the roots of unity is internal to the proof.
 
 The admissibility definition omits $H\le\log X$. For $H\ge 0$, $P=Ye^H$ and $Y=X/q\ge1$ we have $e^H\le P\le P^2/Y\le(P^2/Y)^k$. The size constraint bounds the last expression by $X$. The smooth weights are allowed to have support in the closures of the stated intervals as long as they vanish outside the corresponding half-open intervals. This includes the published test functions. See Gaussian.MomentRange.width_upper and Gaussian.proposition_12_3.
+
+### Real weights in the mixed moment
+
+The proof of Mixed.UniformTwists.main_on gives the same error bound for each subset of the squarefree band. Write $D_d$ for the real error for a single index. For arbitrary $0\le u_d\le1$ it follows that
+
+$$\sum_d u_d D_d\ \ge\ \sum_{d\, :\, D_d<0,\ u_d\ne0} D_d\ \ge\ -2X.$$
+
+Only the support of $u$ must lie in the admissible band. For a smooth weight equal to one on $[\eta,1-\eta]$ and supported inside $(\eta/2,1)$, the mass differs from $H$ by at most $2\eta H+C$. This avoids a separate partial summation for the smooth main term. The dependence on derivatives in the even moment remains.
+
+The other test $\Phi$ approximates $f$ in squared norm to accuracy $a$. Combining the overlap identity with Hölder and the even moment gives
+
+$$\left((k!)^{1/(2k)}\,\|A\|_{p_k}\right)^2\ \ge\ XH\,(\|f\|_2^2-6a)$$
+
+once the width is large enough and the mixed and even moment ranges overlap. The argument does not divide by the norm of either test. See Fractional.fractional_test.
