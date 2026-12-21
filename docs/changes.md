@@ -788,3 +788,7 @@ applies to the normalised prime sum and the negative of the sum over zeros. Choo
 ## Additional calculation in §11
 
 [Translated sampling](translated-sampling.md) gives the same power in the error term for the second moment of the test as at origin zero. Splitting a divisor of $dq$ before counting the dual frequencies removes the need to cut the divisor sum in two. The proof note is supplementary to the fixed comparison and uses only the existing analytic estimates for the test.
+
+## The distributional example in §12
+
+[The law of the test](exponential-law.md) checks the unnumbered consequence following Proposition 12.3, including the stated width. The limit holds for any choice of parity at each step. The proof uses Taylor estimates on short intervals for the derivatives of the characteristic functions. The argument controls the order of the two limits and requires no uniformity in the moment order. The paper's method of moments is valid as stated.
