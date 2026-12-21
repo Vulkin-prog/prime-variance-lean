@@ -577,3 +577,19 @@ Each input is used twice among the three second moments. Write $M,N,L$ for the l
 Theorems `Sift.Frame.small_box` and `Sift.Capacity.four_groups` through `Sift.Capacity.six_groups` verify these tests, including the cost of the cutoff in the first theorem.
 
 The regrouping algorithm sorts by the lower endpoint. As long as the product of the two smallest endpoints is at most $V$, it replaces those two factors by their Dirichlet convolution. The number of factors decreases. A degree $d$ records an upper endpoint multiplier $2^d$ and coefficient bound $K^d$. Convolution sends $d_1,d_2$ to $d_1+d_2+1$ by the divisor bound. Thus the sum of the degrees plus the number of factors is preserved, and is at most twelve for the six starting variables. Theorem `Sift.regroup` verifies termination and the required estimates, including empty and singleton products.
+
+### A direct four-thirds moment of prime sums
+
+Let $1/3\le v\le 2/5$, $V=T^v$, $S\le V$, $Se\le T^2$, $a\mid e$, and let $s$ run over any subset of $[S,2S]$ with $sa>1$. For every $\epsilon>0$ the theorem `Sift.prime_moment` gives, uniformly for $j\le T$ and sufficiently large $T$,
+$$
+\left(\sum_s\ \sum_{\chi\bmod sa}^*
+  \left|\sum_{n\le j}\Lambda(n)\chi(n)\right|^{4/3}\right)^3
+\le e^3 T^{4+\max(2v-1/2,4v-6/5)+\epsilon}.
+$$
+
+With $M=\mu\,1_{[1,V]}$ and products denoting Dirichlet convolution, the depth-three identity of Heath-Brown gives
+$$
+\Lambda=3 M\log -3M^2\mathbf{1}\log+M^3\mathbf{1}^2\log
+\qquad (n\le T).
+$$
+Indeed $(1-M\mathbf{1})^3\Lambda$ is supported above $V^3$. The symbol $1$ in the difference denotes the convolution identity and $\mathbf{1}$ is the constant arithmetic function. Each remaining term has at most six factors. Split each into dyadic pieces, discarding products whose lower endpoints already exceed $T$. A piece above $V$ comes from a smooth factor, so the interval estimate applies. In all other cases regroup as above. Summing the pieces gives the fourth-dual estimate with $K^{252}$ in place of the factor $T^\epsilon$. Take $K=T^{\epsilon/252}$, which eventually covers the divisor and logarithmic costs. This proof uses neither zero-density estimates nor half-plane nonvanishing. The application to exceptional moduli requires an additional argument.

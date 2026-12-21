@@ -55,3 +55,5 @@ public import PrimeVariance.IntervalCut
 public import PrimeVariance.TripleCut
 public import PrimeVariance.FiveFactors
 public import PrimeVariance.GroupCases
+public import PrimeVariance.Sixfold
+public import PrimeVariance.PrimeMoment
