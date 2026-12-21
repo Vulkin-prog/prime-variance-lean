@@ -183,3 +183,10 @@ import PrimeResults
 #print axioms PrimeVariance.Gaussian.chart_integral_limit
 #print axioms PrimeVariance.Gaussian.discrepancy_limit
 #print axioms PrimeVariance.Gaussian.compare
+#print axioms PrimeVariance.Gaussian.Expansion.prod
+#print axioms PrimeVariance.Gaussian.root_orthogonal
+#print axioms PrimeVariance.Gaussian.avg_prod
+#print axioms PrimeVariance.Gaussian.bundle_expansion
+#print axioms PrimeVariance.Gaussian.inverse_shape_expansion
+#print axioms PrimeVariance.Gaussian.good_bound
+#print axioms PrimeVariance.Gaussian.good_summable

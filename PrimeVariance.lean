@@ -24,3 +24,4 @@ public import PrimeVariance.NearThreshold
 public import PrimeVariance.PoleProduct
 public import PrimeVariance.ZetaShape
 public import PrimeVariance.Comparison
+public import PrimeVariance.EulerLocal

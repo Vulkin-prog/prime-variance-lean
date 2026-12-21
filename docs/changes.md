@@ -379,3 +379,11 @@ $$
  p_\pi=G_\pi/\sum_\tau G_\tau .
 $$
 These positive weights sum to one. They replace the selection of a maximizing permutation in the integral. The substitution $u'_{\pi(i)}=u_i+z_i/H$ gives $H^{-2k}G_\pi=\prod_i(1+|z_i|)^{-2}$ exactly. One power $H^{-k}$ comes from the Jacobian and the other from the normalization. The proof of Gaussian.compare allows the correction to the zeta quotient to grow like the square root of the product of $1+|t|$ over all the new coordinates $t$. The final majorant has exponent $-3/2$ in each variable and is integrable.
+
+### Local expansion off the modulus
+
+For a finite set of primes use independent uniform phases on the $m$-th roots of unity. Discrete and circular averages coincide on the needed monomials when the exponents on either side are strictly less than $m$. In the quadratic calculation $m>2$ suffices. For $p\nmid q$ truncate the geometric series after exponent $n\ge2$. With $a=p^{-1/2-s+t}$ and $b=p^{-1/2-t}$ the terms of degrees one and two in $p^{-1/2}$ are
+$$
+ \bar z b-za,\qquad (\bar z b)^2 .
+$$
+The correction to the coefficient of $za$ is included in the error. After averaging, the quadratic contribution from the product is exactly the negative of that from the inverse zeta factors. This proves an explicit summable bound $C_k p^{-3/2}$ for the normalized error uniformly in the truncation and the frequencies. It suffices to control the third-order remainder without computing the average of all cubic terms.
