@@ -169,3 +169,17 @@ import PrimeResults
 #print axioms PrimeVariance.Gaussian.poles_bound
 #print axioms PrimeVariance.Gaussian.shape_bound
 #print axioms PrimeVariance.Gaussian.global_bound
+#print axioms PrimeVariance.Gaussian.shape_rearrange
+#print axioms PrimeVariance.Gaussian.residual_limit
+#print axioms PrimeVariance.Gaussian.extract_poles
+#print axioms PrimeVariance.Gaussian.quotient_limit
+#print axioms PrimeVariance.Gaussian.relative_limit
+#print axioms PrimeVariance.Gaussian.ae_distinct
+#print axioms PrimeVariance.Gaussian.integral_chart
+#print axioms PrimeVariance.Gaussian.partition_sum
+#print axioms PrimeVariance.Gaussian.bundle_decay
+#print axioms PrimeVariance.Gaussian.benchmark_int
+#print axioms PrimeVariance.Gaussian.chart_majorant
+#print axioms PrimeVariance.Gaussian.chart_integral_limit
+#print axioms PrimeVariance.Gaussian.discrepancy_limit
+#print axioms PrimeVariance.Gaussian.compare

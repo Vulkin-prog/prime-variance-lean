@@ -18,7 +18,7 @@ Numbering follows the [published v1](https://doi.org/10.5281/zenodo.25442185). A
 | Lemma 10.1 | Hybrid short moment | Stronger inequality proved via New.grh |
 | Theorem 12.1 | Fractional moments | Open |
 | Corollary 12.2 | First moments | Open |
-| Proposition 12.3 | Gaussian moments | Paired pole contribution proved, reduction to these poles open |
+| Proposition 12.3 | Gaussian moments | Integral limit proved under explicit arithmetic estimates, application to the character test open |
 
 ## Analytic inputs
 
@@ -122,3 +122,4 @@ All declarations below are in the namespace PrimeVariance. The positive integer 
 * [LogSpace.lean](../PrimeVariance/LogSpace.lean) and [Mellin.lean](../PrimeVariance/Mellin.lean) prove uniform decay and the two-variable inversion formula for the smooth weights.
 * [Pole.lean](../PrimeVariance/Pole.lean) and [PoleLimit.lean](../PrimeVariance/PoleLimit.lean) evaluate one pair by real Laplace integrals. [PoleProduct.lean](../PrimeVariance/PoleProduct.lean) evaluates the sum over all bijections. The theorem Gaussian.poles_limit concerns the paired poles. The full multiplicative diagonal requires an additional comparison.
 * [Matching.lean](../PrimeVariance/Matching.lean) gives the finite matching inequality. [ZetaBound.lean](../PrimeVariance/ZetaBound.lean), [Frequency.lean](../PrimeVariance/Frequency.lean) and [ZetaShape.lean](../PrimeVariance/ZetaShape.lean) prove the polynomially weighted majorant Gaussian.global_bound for the quotient and the sum of poles.
+* [Surfaces.lean](../PrimeVariance/Surfaces.lean) and [PoleComparison.lean](../PrimeVariance/PoleComparison.lean) prove the pointwise cancellation and compare with the sum of poles away from coincidences. [Coordinates.lean](../PrimeVariance/Coordinates.lean) treats the Jacobian and null sets. [SpectralBounds.lean](../PrimeVariance/SpectralBounds.lean), [Dominant.lean](../PrimeVariance/Dominant.lean) and [ChartError.lean](../PrimeVariance/ChartError.lean) supply the integrable majorant. [Comparison.lean](../PrimeVariance/Comparison.lean) gives Gaussian.compare under the explicit hypotheses ModelRange and Follows. Instantiation by the arithmetic product remains a distinct requirement.

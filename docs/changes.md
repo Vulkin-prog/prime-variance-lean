@@ -370,3 +370,12 @@ $$
 Two triangle inequalities then bound the product of the within-side distances for $i,j$ and for $\pi(i),\pi(j)$ by $9D_{i,\pi(j)}D_{j,\pi(i)}$. Multiplication over ordered pairs gives the required bound, including ties. This argument trades a larger constant for a single finite optimization in place of greedy recursion.
 
 For the zeta quotient we use the entire factor $z\zeta(1+z)$. The classical zero-free estimate in the vendored analytic library gives a common polynomial bound of degree 22 for this function and its reciprocal on $\Re z\ge0$. This part of the proof does not use the half-plane nonvanishing theorem.
+
+### Integrating through collisions
+
+In the coordinates using conjugates on the second side, define
+$$
+ G_\pi=\prod_i(H^{-1}+|u_i-u'_{\pi(i)}|)^{-2},\qquad
+ p_\pi=G_\pi/\sum_\tau G_\tau .
+$$
+These positive weights sum to one. They replace the selection of a maximizing permutation in the integral. The substitution $u'_{\pi(i)}=u_i+z_i/H$ gives $H^{-2k}G_\pi=\prod_i(1+|z_i|)^{-2}$ exactly. One power $H^{-k}$ comes from the Jacobian and the other from the normalization. The proof of Gaussian.compare allows the correction to the zeta quotient to grow like the square root of the product of $1+|t|$ over all the new coordinates $t$. The final majorant has exponent $-3/2$ in each variable and is integrable.
