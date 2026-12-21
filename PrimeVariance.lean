@@ -12,3 +12,5 @@ public import PrimeVariance.Hybrid
 public import PrimeVariance.MixedMoment
 public import PrimeVariance.BandError
 public import PrimeVariance.Signal
+public import PrimeVariance.Projection
+public import PrimeVariance.MainPairing

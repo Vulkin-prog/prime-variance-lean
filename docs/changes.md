@@ -261,3 +261,24 @@ $1+(1-p\mathbf{1}_{p^2\mid n})/(p-1)$. This vanishes if $p^2\mid n$ and equals $
 Replace $h(X/(dk))$ by $\log X$. Only $d=1$ survives. The total absolute error is bounded by the convergent sum of $\tau(d)^2(1+2\log d)/d^2$. Subtract at the two endpoints and account for a possible term at the lower endpoint, at most one. This proves the claimed uniform $O(1)$ without extending a Dirichlet series.
 
 For the diagonal, the sharp Ramanujan summand equals $1/\varphi(d)$ on units and has modulus at most one everywhere. Charging the excluded prime powers separately for each $d$ works also for intervals not starting at zero.
+
+### Projection without a quotient in §7
+
+On each cell of a grid, the error of the left endpoint rule is bounded by the variation on that cell times its length. Adding the two incomplete end intervals and the last sample gives an error at most $4(|f(0)|+\mathrm{Var}(f))$ in the unnormalised Riemann sum. The estimates preserve point values at jumps.
+
+In the notation of the paper write $A$ for the prime sum and $B$ for the test. The inequality
+
+$$
+\mathbb E |A|^2\ \ge\ 2\Re \mathbb E(A\overline B)-\mathbb E|B|^2
+$$
+
+is sufficient. The coefficient from this inequality is exactly $\|f\|_2^2-\|f-\Phi\|_2^2$. Smooth approximation followed by multiplication by a cutoff supported strictly inside the open interval makes the last squared norm arbitrarily small. There is no need to divide by $\|\Phi\|_2^2$ or to separate the case $\|f\|_2=0$.
+
+For example, an error at most $2Z$ in the mixed moment after division by the family size and an additive error at most $Z$ in the second moment of the test give
+
+$$
+ \mathbb E|A|^2\ \ge\
+ Z H_I(\|f\|_2^2-\|f-\Phi\|_2^2)-5Z.
+$$
+
+Mixed.UniformTwists.main proves this mixed input for both interval origins from the uniform prime estimate. Mixed.main_project is independent of that method.

@@ -87,3 +87,6 @@ All declarations below are in the namespace PrimeVariance. The positive integer 
 
 * [BandIdentity.lean](../PrimeVariance/BandIdentity.lean), [BandFormula.lean](../PrimeVariance/BandFormula.lean) and [BandError.lean](../PrimeVariance/BandError.lean) prove band_asymptotic with one absolute error bound for every $1\le P_0\le P$.
 * [Signal.lean](../PrimeVariance/Signal.lean) proves Mixed.arithmetic_signal, reducing the diagonal to an ordinary weighted prime sum with error at most $2PK^2$ for a test weight bounded by $K$.
+* [Riemann.lean](../PrimeVariance/Riemann.lean) and [PrimeMass.lean](../PrimeVariance/PrimeMass.lean) treat real endpoints and arbitrary bounded variation weights. Mixed.Grid.signal accepts a separate bound for the untwisted prime sums.
+* [Approx.lean](../PrimeVariance/Approx.lean) proves approximation by smooth functions with compact support strictly inside the interval. [Projection.lean](../PrimeVariance/Projection.lean) proves the exact residual-square identity.
+* [FamilyScale.lean](../PrimeVariance/FamilyScale.lean) and [MainPairing.lean](../PrimeVariance/MainPairing.lean) account for the actual number of primitive characters of each parity. Mixed.UniformTwists.main derives the main term of §7 from the prime estimate. Mixed.main_project is the implication from this main term and the test cost to a lower bound with explicit losses.

@@ -75,3 +75,11 @@ import PrimeBridge
 #print axioms PrimeVariance.BandEstimate.error_summable
 #print axioms PrimeVariance.band_asymptotic
 #print axioms PrimeVariance.Mixed.arithmetic_signal
+#print axioms PrimeVariance.Mixed.Grid.riemann
+#print axioms PrimeVariance.Mixed.Grid.signal
+#print axioms PrimeVariance.Mixed.approximate_cutoff
+#print axioms PrimeVariance.Mixed.project
+#print axioms PrimeVariance.Mixed.Gap.q_large
+#print axioms PrimeVariance.Mixed.large_range
+#print axioms PrimeVariance.Mixed.UniformTwists.main
+#print axioms PrimeVariance.Mixed.main_project
