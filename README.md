@@ -1,6 +1,10 @@
 # Lower bounds for the variance of primes at individual moduli
 
-**Proof notes.** This branch adds a [sharper translated second moment](docs/translated-sampling.md) and a [proof of the exponential limit after Proposition 12.3](docs/exponential-law.md) to the [version selected for the single comparison](https://github.com/Vulkin-prog/prime-variance-lean/tree/ee507c1dca1c2d8ad825ade691d9069d1abea1ce). The 21 targets below are unchanged.
+**Proof notes.** This branch supplements the [version selected for the single comparison](https://github.com/Vulkin-prog/prime-variance-lean/tree/ee507c1dca1c2d8ad825ade691d9069d1abea1ce). The 21 targets below are unchanged.
+
+* [Translated test in §11](docs/translated-sampling.md) with one power margin.
+* [Number of primitive characters in Corollary 12.2](docs/parity-count.md) with the leading constant and an explicit error.
+* [Exponential limit after Proposition 12.3](docs/exponential-law.md) for the normalized square of the test.
 
 **[Brice Pouly](https://orcid.org/0009-0008-8491-2467)** · [Paper, first edition](https://doi.org/10.5281/zenodo.25442185) · [Hexagon 2612.04736v1](https://hexagonmath.org/2612.04736v1) · **Lean 4.37.1**
 

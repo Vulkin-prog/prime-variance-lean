@@ -792,3 +792,7 @@ applies to the normalised prime sum and the negative of the sum over zeros. Choo
 ## The distributional example in §12
 
 [The law of the test](exponential-law.md) checks the unnumbered consequence following Proposition 12.3, including the stated width. The limit holds for any choice of parity at each step. The proof uses Taylor estimates on short intervals for the derivatives of the characteristic functions. The argument controls the order of the two limits and requires no uniformity in the moment order. The paper's method of moments is valid as stated.
+
+## Size of the families in the proof of Corollary 12.2
+
+[Counting by parity](parity-count.md) computes the exact leading coefficient for a whole block with real endpoints. It gives the explicit error $10Q(1+\log(2Q))^2$ for every $Q\ge1$. The argument in the comparison proof already gives upper and lower bounds on the correct scale without evaluating the coefficient.

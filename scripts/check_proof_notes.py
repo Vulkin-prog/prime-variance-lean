@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compile the three proof notes without changing the comparison interface."""
+"""Compile the proof notes without changing the comparison interface."""
 import os
 import re
 import subprocess
@@ -9,6 +9,7 @@ from pathlib import Path
 MODULES = {
     "MomentMethod": "PrimeVariance.Law",
     "ExponentialLaw": "PrimeVariance.Gaussian",
+    "ParityCount": "PrimeVariance.Fractional",
     "TranslatedCost": "PrimeVariance.Cost",
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
@@ -18,7 +19,8 @@ def audit(build):
     folder = Path("ProofNotes")
     (build / folder).mkdir()
     env = os.environ.copy()
-    env["LEAN_PATH"] = os.pathsep.join([str(build), *(str(Path(p).resolve()) for p in env["LEAN_PATH"].split(os.pathsep) if p)])
+    roots = [str(Path(p).resolve()) for p in env["LEAN_PATH"].split(os.pathsep) if p]
+    env["LEAN_PATH"] = os.pathsep.join([str(build), *roots])
     lean = ["lean", "-DautoImplicit=false"]
     names = []
     for module, namespace in MODULES.items():
@@ -27,8 +29,8 @@ def audit(build):
         subprocess.run(lean + ["-o", dst, src], check=True, env=env)
         declarations = re.findall(r"^theorem\s+(\S+)", src.read_text(), re.M)
         names.extend(namespace + "." + n for n in declarations)
-    if len(names) != 43 or len(set(names)) != len(names):
-        raise SystemExit("Check the list of theorems in the three notes.")
+    if len(names) != 61 or len(set(names)) != len(names):
+        raise SystemExit("Check the list of theorems in the proof notes.")
     script = build / "Audit.lean"
     script.write_text(
         "".join(f"import ProofNotes.{m}\n" for m in MODULES)
