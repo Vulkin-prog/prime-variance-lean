@@ -74,3 +74,4 @@ public import PrimeVariance.StripStage
 public import PrimeVariance.StripMixed
 public import PrimeVariance.StripLower
 public import PrimeVariance.PrimeCount
+public import PrimeVariance.Tradeoff

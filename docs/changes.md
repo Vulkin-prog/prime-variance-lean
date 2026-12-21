@@ -755,3 +755,12 @@ The formal discharge of this input goes through a stronger global error bound fo
 For $\delta=1/60$ the lower exponent is $7/12$. Replacing $\log x$ by $\log p$ costs at most $y/x$ per prime. [Subdivision.lean](../PrimeVariance/Subdivision.lean) bisects intervals longer than $2X^{3/5}$ until every length lies in $[X^{3/5},2X^{3/5}]$. For sufficiently large $X$ these lengths lie between $x^{7/12}$ and $x^{99/100}$ for **all** the new origins $X\le x\le 2X$. The relative errors add with the lengths. The bound for prime powers follows once on the full interval from Mathlib's estimate for $\psi-\theta$.
 
 [PrimeCount.lean](../PrimeVariance/PrimeCount.lean) proves the same prime count from a global error at most $X^{11/20}$ for each prefix up to $2X$, which [PrimeBridge/Zeta.lean](../PrimeBridge/Zeta.lean) supplies via nonvanishing. This distinguishes the cited theorem from the route that establishes it in this repository.
+
+### Prescribing the coefficient in Corollary 1.4
+
+The proof of the corollary can be run with independent parameters. Fix $\eta\ge0$, $c>0$ with $s=\eta+c<1/6$, and $\nu>0$. On $X^{2/3-\eta}\le q\le X$ the number of failures of $V(X,q)\ge cX\log X$ is at most $X^{r+\nu}$ for sufficiently large $X$.
+
+* [Tradeoff.direct](../PrimeVariance/Tradeoff.lean) gives $r=\min(1/3+s,\max(1/6+2s,2/15+4s))$, independently of half-plane nonvanishing.
+* [prescribed_rate](../PrimeResults.lean) gives $r=3\eta+2c$ by the verified nonvanishing argument. For instance $c=\eta/2$ gives $4\eta$ before the loss when $0<\eta<1/9$. This sharpens the earlier convenient $7\eta$ and allows a larger interval of values of $\eta$.
+
+Take $Q=X^{2/3-\eta}$ and $P=X^{1/3+s+\delta}$ with $\delta>0$ small enough for $s+2\delta\le1/6$ and $5\delta\le\nu$. With both losses set to $\delta$, the lower bound is exactly $cX\log X$. The direct estimate uses the two pieces of the new exponent at $1/3+s+\delta$. The second argument uses $P^2/Q=X^{3\eta+2c+2\delta}$ and absorbs the factor two into $X^\delta$. Both counts apply to the entire interval.

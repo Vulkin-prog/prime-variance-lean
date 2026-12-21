@@ -94,5 +94,12 @@ theorem corollary_12_2 (hf : BoundedVariationOn f (Set.Icc 0 2))
     (hf' : 0 < energyOn 2 f) : Fractional.FirstMoment f :=
   Fractional.firstMoment (theorem_12_1 (by decide) hf) hf hf'
 
+
+/-- Prescribed coefficient c on the entire tail starting at X^(2/3-η).
+The proof uses the verified half-plane nonvanishing estimate. -/
+theorem prescribed_rate {η c : ℝ} (hh : 0 ≤ η) (hc : 0 < c) (hs : η+c < 1/6) :
+    Tradeoff.Bound η c (3*η+2*c) :=
+  Tradeoff.strong (theorem_1_3 Exc.unitCut_bv) hh hc hs
+
 end
 end PrimeVariance

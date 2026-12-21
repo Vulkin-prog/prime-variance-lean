@@ -548,3 +548,11 @@ import PrimeResults
 #print axioms PrimeVariance.Height.prime_count_of_mass
 #print axioms PrimeVariance.Height.count_of_zeta
 #print axioms PrimeVariance.short_prime_count
+#print axioms PrimeVariance.Tradeoff.choose
+#print axioms PrimeVariance.Tradeoff.scales
+#print axioms PrimeVariance.Tradeoff.width
+#print axioms PrimeVariance.Tradeoff.direct_count
+#print axioms PrimeVariance.Tradeoff.direct
+#print axioms PrimeVariance.Tradeoff.strong_count
+#print axioms PrimeVariance.Tradeoff.strong
+#print axioms PrimeVariance.prescribed_rate

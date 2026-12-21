@@ -169,3 +169,7 @@ The primary proof of Theorems 1.1 and 1.2 now follows §§3–5. It is independe
 * [StripDiagonal.lean](../PrimeVariance/StripDiagonal.lean) introduces Height.ShortPNT, a statement about unweighted increments of the Mangoldt sum. [StripPrimitive.lean](../PrimeVariance/StripPrimitive.lean) and [StripLower.lean](../PrimeVariance/StripLower.lean) give both conclusions of Theorem 1.5 assuming just that input.
 * [PrimeBridge/Zeta.lean](../PrimeBridge/Zeta.lean) uses the explicit formula for conductor one. [PrimeResults.lean](../PrimeResults.lean) supplies the required nonvanishing theorem by restriction to the zeta case. This proof of the prime count differs from the reference to Guth and Maynard in v1.
 * The final route also proves the exact input from [Guth and Maynard, Corollary 1.3](https://arxiv.org/abs/2405.20552v2) as PrimeVariance.short_prime_count. The deduction of Theorem 1.5 from that statement alone is [Height.theorem_1_5_of_prime_count](../PrimeVariance/Subdivision.lean). It does not import the nonvanishing library.
+
+### Corollary 1.4 with a prescribed coefficient
+
+[Tradeoff.lean](../PrimeVariance/Tradeoff.lean) separates the three parameters of the corollary. Tradeoff.direct uses Sift.theorem_1_3. Tradeoff.strong takes an explicit exceptional estimate as input. The declaration prescribed_rate in [PrimeResults.lean](../PrimeResults.lean) discharges it with the other proof of Theorem 1.3. See [the calculation](changes.md#prescribing-the-coefficient-in-corollary-14).
