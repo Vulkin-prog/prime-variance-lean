@@ -2,3 +2,12 @@ Prime variance formalization
 Based on the paper by Brice Pouly, DOI 10.5281/zenodo.25442185.
 New proofs and notes prepared by OpenAI Codex (GPT-6).
 Lean and Mathlib 4.37.1.
+
+Divisor estimates
+The argument in PrimeVariance/Divisors.lean was informed by the
+Jacobsthal prime factor estimates in OpenAI's math release, Apache 2.0,
+https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1
+as used in the Elliott formalization at
+https://github.com/Vulkin-prog/affine-elliott-lean/tree/0ab1014590b54c25ad1ccee5bb29ad43281ac785/OAI/NumberTheory/Jacobsthal
+The present proof uses individual local factors and a finite product over
+small indices to absorb the constant.

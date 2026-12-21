@@ -5,7 +5,7 @@ Numbering follows the [published v1](https://doi.org/10.5281/zenodo.25442185). A
 | Result | Claim | Status |
 | --- | --- | --- |
 | Theorem 1.1 | Lower bound at one modulus | Exact change of centre and Parseval proved. Main lower bound open |
-| Theorem 1.2 | Primitive characters of either parity | Orthogonality proved. Lower bound open |
+| Theorem 1.2 | Primitive characters of either parity | Orthogonality and family counts proved. Lower bound open |
 | Theorem 1.3 | Exceptional moduli | Open |
 | Corollary 1.4 | Positive bound below the two-thirds threshold | Open |
 | Theorem 1.5 | Short interval variance | Open |
@@ -27,3 +27,5 @@ All declarations below are in the namespace PrimeVariance. The positive integer 
 * [Variance.lean](../PrimeVariance/Variance.lean) proves sum_classMass, variance_eq, varianceAt_eq, shift_to_X and V_le_shift. The last two give the exact relation and the one-way implication used in Theorem 1.1.
 * [Character.lean](../PrimeVariance/Character.lean) gives gram_energy for any finite family. Applying it to all characters and subtracting twist_one gives parseval and (1.4) in V_eq.
 * [Primitive.lean](../PrimeVariance/Primitive.lean) proves sum_lifts, moebius_select, gram_primitive, and the two parity cases of (3.1) in gram_family.
+* [Count.lean](../PrimeVariance/Count.lean) gives phiStar_eq_card, primitive_empty for the excluded moduli, and twice_card_family for (3.2).
+* [Divisors.lean](../PrimeVariance/Divisors.lean) proves divisor_subpower and eventually_family_lower for both signs.

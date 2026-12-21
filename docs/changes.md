@@ -17,3 +17,15 @@ This also follows for arbitrary real weights and either cutoff from **varianceAt
 ## Open analytical steps
 
 Expanding the squares leaves a subtractive term of order at least $X^2/q$ on the main scale. The positive diagonal on its own cannot give the claimed bound. The mixed moment and the cost of the Ramanujan test in §2 are key estimates still to prove. The two parity families also need their own cardinalities for the normalisation in Theorem 1.2.
+
+## §3 · Counts with explicit errors
+
+For $q>0$ the two counts obey
+
+$$
+2m_{q,\sigma}=\varphi^*(q)+\sigma\left(\mu(q)+\mathbf 1_{2\mid q}\mu(q/2)\right).
+$$
+
+The formula is **twice_card_family**. It follows by applying the parity projection at 1. Only $r=1,2$ can divide the difference $1-(-1)$. The error in (3.2) is therefore at most one for each parity.
+
+Write $\tau(q)$ for the number of divisors. For $q\not\equiv 2\pmod4$, the local factors give $q\le \varphi^*(q)\tau(q)^2$ by multiplication over coprime factors (**phiStar_lower**). For all sufficiently large such $q$, both families are nonempty and $q\le4m_{q,\sigma}\tau(q)^2$ (**eventually_family_lower**). These finite inequalities make the loss from normalisation explicit.
