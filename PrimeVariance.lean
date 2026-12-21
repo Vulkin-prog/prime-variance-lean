@@ -47,3 +47,4 @@ public import PrimeVariance.ConductorTotal
 public import PrimeVariance.DirectMixed
 public import PrimeVariance.DirectLower
 public import PrimeVariance.FourthDual
+public import PrimeVariance.ShiftEnergy

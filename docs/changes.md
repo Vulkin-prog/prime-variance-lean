@@ -529,3 +529,14 @@ This treatment also avoids any need for a quantitative prime number theorem in T
 For a finite family $A_i$, a bound $(\sum_i w_i |A_i|)^4\le B\sum_i w_i^4$ for nonnegative weights follows if $|A_i|^2=|P_i Q_i R_i|$ and the three second moments have product at most $B$. Two applications of Cauchy–Schwarz suffice. Theorem `Sift.split_values` gives the corresponding truncation estimates. If $B=KT^4We^3$, truncation at $L=KR^3TW/S^{3/2}$ leaves an absolute sum at most $Te\sqrt S/R$ above $L$ and a second moment at most $KR^2T^2We/S$ below or at $L$.
 
 The candidate $W=T^{\max(2v-1/2,4v-6/5)}$ satisfies the scale conditions in `Sift.Capacity`. Its exponent is strictly below $E(v)$ for $1/3<v<2/5$ and agrees at the two endpoints. These are finite reductions. Applying the moment criterion to the prime sums is a separate step.
+
+### A shifted fourth moment for short intervals
+
+For $m^2\le q$, `Sift.short_fourth` gives
+$$
+\sum_{\chi\bmod q}^*\left|\sum_{i=1}^m f(i)\chi(a+i)\right|^4\le 34K^2qm^2,
+\qquad |f(i)|\le 1.
+$$
+Here $a$ is an arbitrary nonnegative integer. The arithmetic bound $K$ controls the divisor function and harmonic sums up to $m$.
+
+Separate the upper triangle in the square, then enlarge the family to all characters for its second moment. Orthogonality leaves $h(a+j)\equiv k(a+i)\pmod q$ with $1\le h,k,i,j\le m$. The quotient of $hj+q-ki$ by $q$ is either zero or one. Given this quotient, the value of $hj-ki$ is determined. The quotient of $i$ by $h/\gcd(h,k)$ then determines both $i$ and $j$. Summation uses $\sum_{k\le m}\gcd(h,k)\le m\tau(h)$. The proof applies to composite moduli.

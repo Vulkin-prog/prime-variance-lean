@@ -343,3 +343,8 @@ import PrimeResults
 #print axioms PrimeVariance.Sift.capacity_power
 #print axioms PrimeVariance.Sift.three_tests
 #print axioms PrimeVariance.Sift.split_values
+#print axioms PrimeVariance.Sift.sum_gcd_le
+#print axioms PrimeVariance.Sift.congr_card
+#print axioms PrimeVariance.Sift.congr_total
+#print axioms PrimeVariance.Sift.sum_side
+#print axioms PrimeVariance.Sift.short_fourth
