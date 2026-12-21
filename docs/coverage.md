@@ -147,3 +147,9 @@ The primary proof of Theorems 1.1 and 1.2 now follows §§3–5. It is independe
 * [OrdinaryPNT.lean](../PrimeVariance/OrdinaryPNT.lean) keeps the common sum over primes in the diagonal contribution, then evaluates that sum with Mathlib’s Chebyshev.tendsto_psi_div_atTop. [DirectLower.lean](../PrimeVariance/DirectLower.lean) proves Vaughan.theorem_1_2 and Vaughan.theorem_1_1, including both centres at every modulus.
 
 * For §12, Fractional.plateau_pairing in [FractionalWeights.lean](../PrimeVariance/FractionalWeights.lean) uses Vaughan.raw_on followed by Vaughan.raw_limit. Thus Fractional.lower and Fractional.firstMoment are independent of any hypothesis on zeros in the critical strip.
+
+## A direct proof of Proposition 8.1
+
+* [PrimeMoment.lean](../PrimeVariance/PrimeMoment.lean) proves the fourth-thirds moment with the depth-three Heath-Brown identity. [SplitPrimes.lean](../PrimeVariance/SplitPrimes.lean) and [MovingSum.lean](../PrimeVariance/MovingSum.lean) apply it at varying cutoffs.
+* [BandRange.lean](../PrimeVariance/BandRange.lean) switches at the square root scale. [AbsoluteRows.lean](../PrimeVariance/AbsoluteRows.lean) and [LargeUnion.lean](../PrimeVariance/LargeUnion.lean) bound the complete rows and the exceptional set.
+* [OptimalSize.lean](../PrimeVariance/OptimalSize.lean) gives both counts for the same set. [DirectExceptional.lean](../PrimeVariance/DirectExceptional.lean) proves Sift.proposition_8_1. The savings are explicit in the mixed estimate and no zero estimate enters this proof.

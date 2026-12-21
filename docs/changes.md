@@ -623,3 +623,15 @@ $$
 x\le 2K^{32}\left(x/K^{40}+K^{420}\sqrt{xW}\right).
 $$
 For $K\ge128$ the first term is at most $x/2$. This gives $|U|\le K^{906}W/d$, so a harmonic sum suffices for the $d$-variable. The two orientations, divisor choices and all blocks up to the full height give a single exceptional set of size at most $K^{911}W$ in `Sift.finite_tail`. Outside this set the error before normalization is at most $qX/K$. No information about zeros enters this estimate.
+
+### Direct improvement to Proposition 8.1
+
+The estimate `Sift.proposition_8_1` has no input about zeros. Use $\kappa=\min(\theta/640,\nu/912)$ for the mixed saving and choose $K=X^\kappa$. For fixed coefficients in the band, one exceptional set works throughout $Q\le q\le X$, for both parities. It satisfies
+
+$$
+|E|\le P X^\nu,\qquad
+|E|\le X^{F(v)+\nu}\quad(P\le X^v,\ 1/3\le v\le 2/5),
+\qquad F(v)=\max(2v-1/2,4v-6/5).
+$$
+
+The choice of the set is independent of $v$. First take $v_0=\max(1/3,\log P/\log X)$. If $P\le 2X^{F(v_0)}$, the ordinary large sieve suffices. Otherwise $v_0<2/5$ and the moment estimate applies. The factor 2 from the height $2X$ is absorbed in $X^\nu$. The comparison `Sift.linear_lt` shows $F(v)<E(v)$ for every interior point, where $E$ denotes (1.8) of v1. The endpoint values agree, respectively $1/6$ and $2/5$. The separate route through half-plane nonvanishing gives an even smaller count in this range.

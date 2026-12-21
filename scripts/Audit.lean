@@ -422,3 +422,10 @@ import PrimeResults
 #print axioms PrimeVariance.Sift.Setup.count
 #print axioms PrimeVariance.Sift.Setup.outside
 #print axioms PrimeVariance.Sift.finite_tail
+#print axioms PrimeVariance.Sift.linear_endpoints
+#print axioms PrimeVariance.Sift.DirectCount.first
+#print axioms PrimeVariance.Sift.DirectCount.improved
+#print axioms PrimeVariance.Sift.DirectCount.density
+#print axioms PrimeVariance.Sift.optimal
+#print axioms PrimeVariance.Sift.direct_raw
+#print axioms PrimeVariance.Sift.proposition_8_1
