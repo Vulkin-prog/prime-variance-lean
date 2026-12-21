@@ -376,3 +376,11 @@ import PrimeResults
 #print axioms PrimeVariance.Sift.Capacity.four_groups
 #print axioms PrimeVariance.Sift.Capacity.five_groups
 #print axioms PrimeVariance.Sift.Capacity.six_groups
+#print axioms PrimeVariance.Sift.Factor.Valid.join
+#print axioms PrimeVariance.Sift.bundle_valid
+#print axioms PrimeVariance.Sift.ordered_perm
+#print axioms PrimeVariance.Sift.case_four
+#print axioms PrimeVariance.Sift.case_five
+#print axioms PrimeVariance.Sift.case_six
+#print axioms PrimeVariance.Sift.regroup
+#print axioms PrimeVariance.Sift.Frame.reduced_box

@@ -575,3 +575,5 @@ Each input is used twice among the three second moments. Write $M,N,L$ for the l
 * Six factors with every pair product greater than $V$ are impossible since their product would exceed $V^3$.
 
 Theorems `Sift.Frame.small_box` and `Sift.Capacity.four_groups` through `Sift.Capacity.six_groups` verify these tests, including the cost of the cutoff in the first theorem.
+
+The regrouping algorithm sorts by the lower endpoint. As long as the product of the two smallest endpoints is at most $V$, it replaces those two factors by their Dirichlet convolution. The number of factors decreases. A degree $d$ records an upper endpoint multiplier $2^d$ and coefficient bound $K^d$. Convolution sends $d_1,d_2$ to $d_1+d_2+1$ by the divisor bound. Thus the sum of the degrees plus the number of factors is preserved, and is at most twelve for the six starting variables. Theorem `Sift.regroup` verifies termination and the required estimates, including empty and singleton products.
