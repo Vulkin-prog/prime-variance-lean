@@ -601,3 +601,7 @@ $$
 YR^8 Z^2\le YS^2R^{12}\le T.
 $$
 The estimate for one conductor band now requires the endpoint inequality at $S$ alone. The bound for the sum over all bands still follows by imposing it at $P$.
+
+### Large and small prime sums in the adjoint estimate
+
+The prime sums can be split anew at each upper limit $j$. For any finite set of rows $U$, apply the triangle inequality to the large values and Cauchy with the adjoint sieve to the small values. This only uses a first absolute moment over the rows. It avoids a loss when the upper limit or a column weight varies. The large part is charged proportionally to $|U|/K^{40}$ and the small part to $K^{420}\sqrt{W|U|}$, with common factors recorded in `Sift.Moving.smooth_packet`. Here $K$ absorbs fixed constants and logarithmic and divisor losses. The two available values of $W$ come from `quality_sieve` and `quality_moment`. The pointwise estimate for a short sum retains the prescribed gcd, by Möbius inversion before applying the character estimate.

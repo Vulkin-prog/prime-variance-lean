@@ -57,3 +57,4 @@ public import PrimeVariance.FiveFactors
 public import PrimeVariance.GroupCases
 public import PrimeVariance.Sixfold
 public import PrimeVariance.PrimeMoment
+public import PrimeVariance.MovingSum

@@ -398,3 +398,14 @@ import PrimeResults
 #print axioms PrimeVariance.Sift.prime_moment_finite
 #print axioms PrimeVariance.Sift.prime_moment
 #print axioms PrimeVariance.Vaughan.Scales.room
+#print axioms PrimeVariance.Sift.quality_moment
+#print axioms PrimeVariance.Sift.quality_sieve
+#print axioms PrimeVariance.Sift.response_sparse
+#print axioms PrimeVariance.Sift.response_dense
+#print axioms PrimeVariance.Sift.response_prime
+#print axioms PrimeVariance.Sift.column_prefix
+#print axioms PrimeVariance.Sift.column_bound
+#print axioms PrimeVariance.Sift.Moving.pointwise
+#print axioms PrimeVariance.Sift.Moving.fixed_column
+#print axioms PrimeVariance.Sift.Moving.varying_column
+#print axioms PrimeVariance.Sift.Moving.smooth_packet
