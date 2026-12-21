@@ -53,3 +53,4 @@ public import PrimeVariance.SmoothFourth
 public import PrimeVariance.MomentFamily
 public import PrimeVariance.IntervalCut
 public import PrimeVariance.TripleCut
+public import PrimeVariance.FiveFactors

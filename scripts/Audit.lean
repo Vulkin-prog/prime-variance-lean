@@ -370,3 +370,9 @@ import PrimeResults
 #print axioms PrimeVariance.Sift.cut_expansion
 #print axioms PrimeVariance.Sift.triple_cut
 #print axioms PrimeVariance.Sift.FourthDual.cut
+#print axioms PrimeVariance.Sift.Frame.pair_cost
+#print axioms PrimeVariance.Sift.Frame.triple_test
+#print axioms PrimeVariance.Sift.Frame.small_box
+#print axioms PrimeVariance.Sift.Capacity.four_groups
+#print axioms PrimeVariance.Sift.Capacity.five_groups
+#print axioms PrimeVariance.Sift.Capacity.six_groups

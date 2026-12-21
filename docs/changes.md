@@ -564,3 +564,14 @@ $$
 abc\le j \iff b_T(a)+b_T(b)+b_T(c)\le b_T(j).
 $$
 Indeed $8T\log(1+1/j)\ge 4$ is greater than the loss from the three floors. Restricting $a,b,c$ individually to $[1,j]$, both sides of the comparison of the codes are strictly below $\lfloor32T^2\rfloor+1$. Expand the prefix on the cyclic group of order $\lfloor32T^2\rfloor+2$. Each term now factors into three one-variable phases. The sum of the absolute values of the Fourier coefficients is at most twice the harmonic allowance. This argument uses neither contour integration nor a boundary error. See `Sift.triple_cut` and `Sift.FourthDual.cut`.
+
+### Grouping the short factors
+
+Each input is used twice among the three second moments. Write $M,N,L$ for the lower endpoints of three grouped factors and $Y=MNL\le T$. Apart from the common divisor costs a product of length $D$ costs $eD\max(V^2,D)$ in its second moment. To reach the target one only has to bound the product of the three maxima by $T^2W$.
+
+* If $M\le V$ and $NL\le V^2$, use $M^2,NL,NL$. The product of the maxima is $V^6$.
+* For four factors of sizes at most $V$, take the two largest $M\ge N$ and combine the two smallest into $L$. If $NL>V^2$, use $MN,ML,NL$. The cost of the maxima is $V^2YL\le V^2T^{3/2}$.
+* For five factors when no two can be merged below $V$, let $L$ be the largest and take two pairs $M,N$ from the others. Then $ML,NL\le V^2$ since $T\le V^3$. Also $MN\le T^{4/5}$. The cost is at most $V^4T^{4/5}$.
+* Six factors with every pair product greater than $V$ are impossible since their product would exceed $V^3$.
+
+Theorems `Sift.Frame.small_box` and `Sift.Capacity.four_groups` through `Sift.Capacity.six_groups` verify these tests, including the cost of the cutoff in the first theorem.
