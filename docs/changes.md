@@ -540,3 +540,15 @@ $$
 Here $a$ is an arbitrary nonnegative integer. The arithmetic bound $K$ controls the divisor function and harmonic sums up to $m$.
 
 Separate the upper triangle in the square, then enlarge the family to all characters for its second moment. Orthogonality leaves $h(a+j)\equiv k(a+i)\pmod q$ with $1\le h,k,i,j\le m$. The quotient of $hj+q-ki$ by $q$ is either zero or one. Given this quotient, the value of $hj-ki$ is determined. The quotient of $i$ by $h/\gcd(h,k)$ then determines both $i$ and $j$. Summation uses $\sum_{k\le m}\gcd(h,k)\le m\tau(h)$. The proof applies to composite moduli.
+
+### Completion and the smooth factor
+
+For every $q>1$ and every length $m$, `Sift.shifted_fourth` proves
+$$
+\sum_{\chi\bmod q}^*\left|\sum_{i=1}^m \chi(a+i)\right|^4\le 8192 K^9 q m^2.
+$$
+Here $K\ge 4$ is an arithmetic bound at a scale at least $2q$. For $m^2\ge q$ expand the primitive character by Fourier inversion. On a dyadic range of absolute frequencies $L\le\ell\le2L$, the transform of the interval has magnitude at most $C=\min(m,q/L)$. Apply the one-modulus sieve to the square of the dual polynomial before normalizing the Gauss sum. Its cost is at most
+$$(112 L^2+16 q)K(2LC^2)^2\le 512 K q^3 m^2.$$
+This uses $LC\le q$ and $q\le m^2$. The two signs are summed separately. The fourth power of the Gauss normalization contributes $q^{-2}$.
+
+Partial summation handles weights with bounded magnitude and total variation. In particular this covers $1$ and $\log$. For a family of conductors $sa>1$ with $S\le s\le 2S$, $S\le V$ and $a\mid e$, `Sift.frame_band` puts the estimate in the form $K^{16}V^2 e\,m^2$. It retains a single power of the fixed factor $e$ and permits further restriction of the smooth variable to any subinterval.

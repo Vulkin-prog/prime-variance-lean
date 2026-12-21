@@ -48,3 +48,6 @@ public import PrimeVariance.DirectMixed
 public import PrimeVariance.DirectLower
 public import PrimeVariance.FourthDual
 public import PrimeVariance.ShiftEnergy
+public import PrimeVariance.LongCompletion
+public import PrimeVariance.SmoothFourth
+public import PrimeVariance.MomentFamily

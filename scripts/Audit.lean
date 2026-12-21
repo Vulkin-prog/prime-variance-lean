@@ -348,3 +348,14 @@ import PrimeResults
 #print axioms PrimeVariance.Sift.congr_total
 #print axioms PrimeVariance.Sift.sum_side
 #print axioms PrimeVariance.Sift.short_fourth
+#print axioms PrimeVariance.Sift.power_sum
+#print axioms PrimeVariance.Sift.frequency
+#print axioms PrimeVariance.Sift.completed
+#print axioms PrimeVariance.Sift.long_fourth
+#print axioms PrimeVariance.Sift.shifted_fourth
+#print axioms PrimeVariance.Sift.solid_fourth
+#print axioms PrimeVariance.Sift.sample_coeffs
+#print axioms PrimeVariance.Sift.poly_prefixes
+#print axioms PrimeVariance.Sift.smooth_fourth
+#print axioms PrimeVariance.Sift.frame_band
+#print axioms PrimeVariance.Sift.Frame.depth_maximum
