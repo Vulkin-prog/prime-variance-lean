@@ -68,3 +68,6 @@ All declarations below are in the namespace PrimeVariance. The positive integer 
 * [DivisorSums.lean](../PrimeVariance/DivisorSums.lean) proves multiplicativity of the Ramanujan sum, its exact value at an integer and the average moebius_ramanujan.
 * [Conductors.lean](../PrimeVariance/Conductors.lean) gives sum_conductors, the bijection with lifted primitive characters, and expand_congruence.
 * [Translate.lean](../PrimeVariance/Translate.lean) proves Translate.expand_full, the combined expansion of the two divisibility conditions in §3 on units.
+* [Mangoldt.lean](../PrimeVariance/Mangoldt.lean) and [WeightBound.lean](../PrimeVariance/WeightBound.lean) give the bound for prime powers on excluded residue classes, and the pointwise test bound of §2.
+* [Shift.lean](../PrimeVariance/Shift.lean) and [OffDiagonal.lean](../PrimeVariance/OffDiagonal.lean) extract the diagonal and keep track of the exact parity correction.
+* [Model.lean](../PrimeVariance/Model.lean) and [Restoration.lean](../PrimeVariance/Restoration.lean) extend the character formula, estimate the resulting error and prove Mixed.reduction. The remaining input is a bound for the expanded sums over nonzero shifts.

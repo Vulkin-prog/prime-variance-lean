@@ -37,3 +37,12 @@ import PrimeVariance
 #print axioms PrimeVariance.moebius_ramanujan
 #print axioms PrimeVariance.expand_congruence
 #print axioms PrimeVariance.Translate.expand_full
+#print axioms PrimeVariance.excluded_mass
+#print axioms PrimeVariance.Mixed.weight_le
+#print axioms PrimeVariance.Mixed.progression_units
+#print axioms PrimeVariance.Mixed.paired_eq
+#print axioms PrimeVariance.Mixed.projection_error
+#print axioms PrimeVariance.Mixed.model_bound
+#print axioms PrimeVariance.Mixed.shifts_error
+#print axioms PrimeVariance.Mixed.signal_bounds
+#print axioms PrimeVariance.Mixed.reduction

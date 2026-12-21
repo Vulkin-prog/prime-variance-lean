@@ -163,3 +163,22 @@ $$
 $$
 
 On the support of the divisibility condition the factor for $u$ equals $\varphi(u)$. Expand $c_v$ over $b\mid v$ and apply one orthogonality identity modulo $be$. Group its characters by their exact conductor, uniquely $sa$ with $s\mid b$, $a\mid e$. For fixed $s$ the remaining sum over $b/s$ is exactly **moebius_ramanujan**. The principal case $sa=1$ is included. This performs the separation and conductor inversion together. It avoids introducing a pair of characters and then checking the multiplicity of their product. The outside unit condition at $e$ remains necessary after passing to smaller conductors.
+
+### Restoring nonunits
+
+**Proved in Lean.** A prime power $p^j\le X$ with $(p^j,c)>1$ divides $c^{\lfloor\log X/\log 2\rfloor}$. Summing the nonnegative function $\Lambda$ over the divisors of this one integer gives
+
+$$
+\sum_{\substack{n\le X\\(n,c)>1}}\Lambda(n)
+\le \frac{\log X}{\log 2}\log c.
+$$
+
+The result **excluded_mass** also covers arbitrary subsets. The error for $c=q\ell$ is controlled separately for each index. Before restoring the omitted terms, the expression obtained by extending the sum over characters is defined at every integer. Its absolute value is at most $\ell K^3$ by **Mixed.model_bound**, where $K$ bounds the relevant divisor counts. The factor $\ell$ cancels against the coefficient. For at most $M q/r$ shifts, **Mixed.shifts_error** gives an aggregate error at most $P K^8 M q/r$ when $K$ also covers the other elementary and weight factors.
+
+**Mixed.reduction** keeps the two signs separate until the last sum. In its notation $X$ is an upper bound on the integers in the prime sum, so it can be taken twice as large as the scale of the paper. If each expanded sum is bounded by $(q/r)R$, the absolute error before division by $q$ is bounded by
+
+$$
+ qK^2(P K^8 M +R)+2X K^6 .
+$$
+
+This is a finite reduction. It does not by itself estimate $R$.
