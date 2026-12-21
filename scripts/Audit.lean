@@ -297,3 +297,14 @@ import PrimeResults
 #print axioms PrimeVariance.Vaughan.simple_log
 #print axioms PrimeVariance.Vaughan.typeI
 #print axioms PrimeVariance.Vaughan.Method.estimate
+#print axioms PrimeVariance.Vaughan.box_norm
+#print axioms PrimeVariance.Vaughan.weighted_of_max
+#print axioms PrimeVariance.Vaughan.weight_sum
+#print axioms PrimeVariance.Vaughan.Scales.medium_box
+#print axioms PrimeVariance.Vaughan.Scales.long_box
+#print axioms PrimeVariance.Vaughan.Scales.medium_linear
+#print axioms PrimeVariance.Vaughan.Scales.long_linear
+#print axioms PrimeVariance.Vaughan.Scales.price_medium
+#print axioms PrimeVariance.Vaughan.Scales.price_long
+#print axioms PrimeVariance.Vaughan.Tests.estimate
+#print axioms PrimeVariance.Vaughan.Tests.tiny

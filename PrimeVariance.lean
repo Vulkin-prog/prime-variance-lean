@@ -38,3 +38,4 @@ public import PrimeVariance.ConductorDensity
 public import PrimeVariance.FirstMoment
 public import PrimeVariance.Bisection
 public import PrimeVariance.Vaughan
+public import PrimeVariance.PairedTests

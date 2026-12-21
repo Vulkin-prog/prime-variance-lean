@@ -480,3 +480,12 @@ More precisely, suppose that $K\ge4$ bounds $\log T$, $B$ bounds the character p
 $$4K^2 UB\sum_i w_i + 8K^6 C\sqrt T.$$
 
 The norm on the prime twists is outside each single character sum. The estimates use absolute values before summing over the family.
+
+### Selecting the short factor
+
+Take $T=Z^3$, with $Y$ the shift length before multiplication by the outer divisor $d$, and let $R$ be a desired power saving. Suppose $Y R^8\le Z$ and $YS^2R^{12}\le T$. For $S\ge R^2$ the two ranges admit a common bound.
+
+* When $SR^2\le Z$, take $U=Z$. Use a pointwise estimate for the short character sum and two ordinary large sieve estimates. With $D=S^2 e$, $1\le N\le M\le T/U$ and $MN\le T$ the inequality needed is $(M+D)(N+D)R^2\le4TSe d^2$.
+* When $Z\le SR^2$, take $U=Y R^8$. Use the paired estimate on the shorter polynomial. The two corresponding bounds are $N\sqrt{Se}+D\le2DR^3$ and $(M+D)YR^8\le2Te$.
+
+The inequality for Type I in the second range uses $(YS)^3R^{18}\le T^2$, obtained by multiplying the cube of the second scale condition by $Y^3\le T$ and taking square roots. The remaining small values of $S$ admit a trivial estimate for the prime sum when $d\ge R^8$. The small-divisor case calls for the separate arithmetic estimate from §3.
