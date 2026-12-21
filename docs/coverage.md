@@ -15,7 +15,7 @@ Numbering follows the [published v1](https://doi.org/10.5281/zenodo.25442185). A
 | Lemma 5.1 | Paired moment | Proved for Schwartz weights and all positive lengths |
 | Lemma 6.1 | Character sums over reduced fractions | Proved, with an explicit finite strengthening |
 | Proposition 8.1 | Exceptional set estimate | Open |
-| Lemma 10.1 | Hybrid short moment | Open |
+| Lemma 10.1 | Hybrid short moment | Stronger inequality derived under Dirichlet nonvanishing |
 | Theorem 12.1 | Fractional moments | Open |
 | Corollary 12.2 | First moments | Open |
 | Proposition 12.3 | Gaussian moments | Open |
@@ -75,3 +75,9 @@ All declarations below are in the namespace PrimeVariance. The positive integer 
 * [Small.lean](../PrimeVariance/Small.lean) proves Mixed.Block.principal and Mixed.Block.small for arbitrary origins of the shift interval. [SingleSieve.lean](../PrimeVariance/SingleSieve.lean) gives first and second moment bounds with arbitrary bounded coefficients in one interval.
 * [Layers.lean](../PrimeVariance/Layers.lean), [ConductorBound.lean](../PrimeVariance/ConductorBound.lean) and [FiniteMixed.lean](../PrimeVariance/FiniteMixed.lean) prove Mixed.finite_mixed from a uniform twisted prime sum bound. Mixed.PrimeEstimate is an explicit hypothesis at this step.
 * [Variation.lean](../PrimeVariance/Variation.lean), [ScaledGrid.lean](../PrimeVariance/ScaledGrid.lean) and [ShiftInterval.lean](../PrimeVariance/ShiftInterval.lean) discharge the weight and support hypotheses for a bounded variation function paired against a Schwartz cutoff. Mixed.Grid.scheme applies both at zero and in a translated interval.
+
+## The prime estimate and Lemma 10.1
+
+* [SharpTwists.lean](../PrimeVariance/SharpTwists.lean) gives partial summation for the centred prime sums. [PrimeInput.lean](../PrimeVariance/PrimeInput.lean) handles all conductors up to $(2X)^2$ and all integer prefixes through $2X$ simultaneously.
+* [PrimeBridge.lean](../PrimeBridge.lean) proves Mixed.uniform_of_nonvanishing. It imports the analytic bridge from [ErdosGRH](../ErdosGRH/NOTICE) and takes Dirichlet nonvanishing to the right of $1/2$ as a hypothesis.
+* [Hybrid.lean](../PrimeVariance/Hybrid.lean) proves Mixed.UniformTwists.hybrid. It applies to arbitrary subsets of nonprincipal characters at the indicated moduli. It uses only the first term in the estimate of Lemma 10.1.

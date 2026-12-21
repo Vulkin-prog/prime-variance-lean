@@ -1,6 +1,6 @@
 name = "PrimeVariance"
 version = "0.1.0"
-defaultTargets = ["PrimeVariance"]
+defaultTargets = ["PrimeVariance", "PrimeBridge"]
 
 [[require]]
 name = "mathlib"
@@ -9,4 +9,12 @@ rev = "v4.37.1"
 
 [[lean_lib]]
 name = "PrimeVariance"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "ErdosGRH"
+globs = ["ErdosGRH.+"]
+
+[[lean_lib]]
+name = "PrimeBridge"
 leanOptions = { autoImplicit = false }

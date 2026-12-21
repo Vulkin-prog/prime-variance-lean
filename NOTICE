@@ -11,3 +11,14 @@ as used in the Elliott formalization at
 https://github.com/Vulkin-prog/affine-elliott-lean/tree/0ab1014590b54c25ad1ccee5bb29ad43281ac785/OAI/NumberTheory/Jacobsthal
 The present proof uses individual local factors and a finite product over
 small indices to absorb the constant.
+
+Prime estimates and nonvanishing
+ErdosGRH contains the 14 Lean modules required by ErdosGRH.Bridge.Engine
+and ErdosGRH.Bridge.Nonvanishing. They were copied unchanged from
+https://github.com/Vulkin-prog/affine-elliott-lean/tree/0ab1014590b54c25ad1ccee5bb29ad43281ac785/ErdosGRH
+Vlado Vojdanovski's ordinary-chowla project includes the analytic bridge
+by Rahil Banthia, with material from Anthropic and Mathlib.
+https://github.com/Vlado-V/ordinary-chowla/tree/eb022d3b81880c295389e55757edebb56e03eb8d
+See ErdosGRH/NOTICE and the accompanying Apache 2.0 licenses.
+The proof of Mixed.difference in PrimeBridge.lean adapts the unit forward
+difference identity in Chowla/PrimeTwist/Regular.lean of the same projects.

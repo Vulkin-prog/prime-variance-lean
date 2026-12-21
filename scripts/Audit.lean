@@ -1,4 +1,5 @@
 import PrimeVariance
+import PrimeBridge
 
 #print axioms PrimeVariance.shift_to_X
 #print axioms PrimeVariance.V_eq
@@ -61,3 +62,7 @@ import PrimeVariance
 #print axioms PrimeVariance.Mixed.Grid.layers
 #print axioms PrimeVariance.Mixed.Grid.covers
 #print axioms PrimeVariance.Mixed.Grid.scheme
+#print axioms PrimeVariance.Mixed.Samples.abel
+#print axioms PrimeVariance.Mixed.ContourTwists.uniform
+#print axioms PrimeVariance.Mixed.uniform_of_nonvanishing
+#print axioms PrimeVariance.Mixed.UniformTwists.hybrid

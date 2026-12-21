@@ -217,3 +217,17 @@ This route trades the bilinear argument of §§4–7 for a strong uniform estima
 Let $x\ge 0$, $Z\ge 1$ and $0\le J\le 2$. On $(x,x+JZ]$ use the samples $f((n-x)/Z)$ for $f$ of bounded variation on $[0,J]$ and a smooth test $\Phi((m-x)/Z)$ supported there. With the prime bound available on each prefix, only variation in $n$ is needed. The last sample is kept separately. Interior differences have total cost bounded by the variation of $f$ times the supremum of $\Phi$, plus at most $3\sup |f|\sup |\Phi'|$. In particular no reinterpretation of point values at jumps is needed.
 
 For $r\mid q$, $q\le Z$, the shifts $k\ne 0$ in $m=\pm n+kr$ lie in two windows of length at most $6Z/r$, starting at the floors of $-2Z/r$ and $2x/r$. The real number $M$ in the preceding bound can therefore be taken to be $6Z/q$. The height $X$ need only dominate $2,Z,x+JZ$.
+
+### The prime estimate and the hybrid first moment
+
+The unit forward difference of the integrated sum at an integer $j$ selects exactly the summands through $j$. For the principal character the pole term of the difference is $j-1/2$. Replacing that term by $j$ incurs an error of $1/2$.
+
+Assuming Dirichlet nonvanishing for real part greater than $1/2$ away from the pole, **Mixed.uniform_of_nonvanishing** gives, for any fixed $\delta>0$ and all sufficiently large $X$,
+
+$$
+\left|\sum_{n\le j}\big(\Lambda(n)\chi(n)-\mathbf{1}_{\chi=\chi_0}\big)\right|
+ \le \sqrt X\,X^\delta
+ \quad (j\le 2X,\ m\le (2X)^2).
+$$
+
+Two endpoints and partial summation then give the first moment in §10 with just $16(\lvert f(0)\rvert+\mathrm{Var}(f)) X^\delta S^2a\sqrt X$. This proof does not need primitivity, only nonprincipality. It depends on the stronger analytic input above. The original hybrid polynomial argument remains a distinct route.
