@@ -9,7 +9,7 @@ Numbering follows the [published v1](https://doi.org/10.5281/zenodo.25442185). A
 | Theorem 1.3 | Exceptional moduli | Open |
 | Corollary 1.4 | Positive bound below the two-thirds threshold | Open |
 | Theorem 1.5 | Short interval variance | Open |
-| Proposition 2.1 | Mixed moment | Open |
+| Proposition 2.1 | Mixed moment | Exact expansion on units proved. Estimates open |
 | Proposition 2.2 | Test function cost | Proved with power saving and arbitrary squarefree subsets |
 | Lemma 4.1 | Large sieve | Proved for the operator and its adjoint |
 | Lemma 5.1 | Paired moment | Proved for Schwartz weights and all positive lengths |
@@ -62,3 +62,9 @@ All declarations below are in the namespace PrimeVariance. The positive integer 
 * [Diagonal.lean](../PrimeVariance/Diagonal.lean) estimates the entire diagonal in one range. [Tail.lean](../PrimeVariance/Tail.lean) gives arbitrary power decay beyond the rectangle.
 * [Mean.lean](../PrimeVariance/Mean.lean), [SliceMoment.lean](../PrimeVariance/SliceMoment.lean) and [Recombine.lean](../PrimeVariance/Recombine.lean) assemble the finite estimate Cost.finite.
 * [Cost.lean](../PrimeVariance/Cost.lean) proves Cost.subset, cost_power and proposition_2_2, with uniformity expressed by one threshold for all moduli and endpoints.
+
+## Proposition 2.1
+
+* [DivisorSums.lean](../PrimeVariance/DivisorSums.lean) proves multiplicativity of the Ramanujan sum, its exact value at an integer and the average moebius_ramanujan.
+* [Conductors.lean](../PrimeVariance/Conductors.lean) gives sum_conductors, the bijection with lifted primitive characters, and expand_congruence.
+* [Translate.lean](../PrimeVariance/Translate.lean) proves Translate.expand_full, the combined expansion of the two divisibility conditions in §3 on units.

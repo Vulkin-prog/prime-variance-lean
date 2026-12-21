@@ -149,3 +149,17 @@ Thus every row of the sampling error is bounded by $C_\Phi\tau(dq)\tau(d)a/(D\va
 For $J=PD/Y$, all remaining fractions are distinct and $PJD\le q$. Lemma 6.1 in its finite form controls the relative error by $2PJ\tau(q)/m_{q,\sigma}$. Beyond $J$, reserve two powers of Schwartz decay for summability and take arbitrarily many more powers of $D^{-1}$. The normalized squared tail is eventually at most $D^{-2}$. The elementary inequality for the square of a sum with factors $1+1/D$ and $1+D$ absorbs the cross term.
 
 Let $K$ bound the divisor counts up to $X^2$, the masses of subsets of $[1,X]$, the energy and the sampling constant. Under the explicit size and tail conditions in **Cost.finite**, the error after division by $X$ is at most $37K^{10}/D$. Taking $K=X^{\varepsilon/11}$ works for large $X$ and absorbs the constant. This argument sharpens the auxiliary estimate. The width of the band used in Proposition 2.1 remains a separate constraint on the final lower bound.
+
+## §3 · A single conductor sum for each translate
+
+**Proved in Lean.** Write $x=\pm n$, $w=-kr$, $\ell=uv$ squarefree, $u\mid e$ and $(v,e)=1$. Assume $(x,ve)=1$. Write $C_c(x,w)$ for the sum of $\chi(x)\overline{\chi(w)}$ over the primitive characters of conductor $c$. The identity **Translate.expand_full** gives
+
+$$
+\mathbf1_{e\mid x-w}c_{uv}(x-w)=
+\frac{\varphi(u)\mathbf1_{(w,e)=1}}{\varphi(e)}
+\sum_{st=v}\frac{s}{\varphi(s)}
+     \frac{\mu(t)c_t(w)}{\varphi(t)}
+     \sum_{a\mid e} C_{sa}(x,w).
+$$
+
+On the support of the divisibility condition the factor for $u$ equals $\varphi(u)$. Expand $c_v$ over $b\mid v$ and apply one orthogonality identity modulo $be$. Group its characters by their exact conductor, uniquely $sa$ with $s\mid b$, $a\mid e$. For fixed $s$ the remaining sum over $b/s$ is exactly **moebius_ramanujan**. The principal case $sa=1$ is included. This performs the separation and conductor inversion together. It avoids introducing a pair of characters and then checking the multiplicity of their product. The outside unit condition at $e$ remains necessary after passing to smaller conductors.

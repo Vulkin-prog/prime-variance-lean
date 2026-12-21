@@ -31,3 +31,9 @@ import PrimeVariance
 #print axioms PrimeVariance.Cost.subset
 #print axioms PrimeVariance.cost_power
 #print axioms PrimeVariance.proposition_2_2
+#print axioms PrimeVariance.sum_conductors
+#print axioms PrimeVariance.ramanujan_mul
+#print axioms PrimeVariance.ramanujan_norm_gcd
+#print axioms PrimeVariance.moebius_ramanujan
+#print axioms PrimeVariance.expand_congruence
+#print axioms PrimeVariance.Translate.expand_full
