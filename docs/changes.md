@@ -29,3 +29,24 @@ $$
 The formula is **twice_card_family**. It follows by applying the parity projection at 1. Only $r=1,2$ can divide the difference $1-(-1)$. The error in (3.2) is therefore at most one for each parity.
 
 Write $\tau(q)$ for the number of divisors. For $q\not\equiv 2\pmod4$, the local factors give $q\le \varphi^*(q)\tau(q)^2$ by multiplication over coprime factors (**phiStar_lower**). For all sufficiently large such $q$, both families are nonempty and $q\le4m_{q,\sigma}\tau(q)^2$ (**eventually_family_lower**). These finite inequalities make the loss from normalisation explicit.
+
+## §6 · A finite bound for the fraction moment
+
+**Proved in Lean.** Write $F=\mathcal F_{q,\sigma}$ and $E=\sum_i |c_i|^2$. For pairwise distinct positive rational numbers $x_i=d_i/j_i$ with $d_i\le U$, $j_i\le J$ and both entries units modulo $q$, **FractionBox.second_moment** proves
+
+$$
+\left|\sum_{\chi\in F}\left|\sum_i c_i\chi(x_i)\right|^2-|F|E\right|
+\le 2 UJ \tau(q) E .
+$$
+
+This holds for every positive modulus including those with an empty family. The normalised statement requires a nonempty family. Presentations of the fractions need not be reduced. The estimate holds without $UJ\le q$, though only some ranges give a small relative error. The asymptotic statement **lemma_6_1** bounds the absolute error of the mean by $UJq^{-1+\varepsilon}E$ for each $\varepsilon>0$ and all sufficiently large $q\not\equiv2\pmod4$, uniformly in both signs, the rectangle, and the coefficients.
+
+### A direct count for both signs
+
+For one fixed residue modulo $r\mid q$, include both signs of each fraction that give this residue. Two distinct signed fractions $d/j,d'/j'$ in the fibre have $r\le |dj'-jd'|$. Send them to the points where the rays through $(dJ,jU)$ and $(d'J,j'U)$ meet the top and the two vertical sides of $[-1,1]\times[0,1]$. Each vector has maximum norm at most $UJ$. Hence the two boundary points have determinant of absolute value at least $r/(UJ)$.
+
+Parametrise these three sides by distance along the boundary, starting at the midpoint of the top and using negative coordinates to the left. The coordinates run from $-2$ to $2$. Moving one coordinate of a boundary point by $h$ changes its determinant against a fixed boundary point by at most $|h|$. The distance along the boundary is thus at least $r/(UJ)$. Packing in this interval gives at most $1+4UJ/r$ signed fractions. This replaces the split into dyadic denominator ranges and removes the additive logarithm in the fibre bound.
+
+### Passing to the moment
+
+For a fixed row $i$, the positive copy of $x_i$ accounts for at least one of the points. The sum of both multiplicities over $j\ne i$ is therefore at most $4UJ/r$. In (3.1), use $|\mu|\le1$ and $\varphi(r)\le r$. The sum of the absolute values of the off-diagonal entries in each row is at most $2UJ\tau(q)$. The diagonal is exactly $|F|$. The kernel has symmetric absolute values, so $2|c_i c_j|\le |c_i|^2+|c_j|^2$ gives the finite bound. This proof includes the case when the two signs agree modulo $r$.

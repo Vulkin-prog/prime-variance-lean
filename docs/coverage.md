@@ -13,7 +13,7 @@ Numbering follows the [published v1](https://doi.org/10.5281/zenodo.25442185). A
 | Proposition 2.2 | Test function cost | Open |
 | Lemma 4.1 | Large sieve | Open |
 | Lemma 5.1 | Paired moment | Open |
-| Lemma 6.1 | Character sums over reduced fractions | Primitive kernel proved. Estimate open |
+| Lemma 6.1 | Character sums over reduced fractions | Proved, with an explicit finite strengthening |
 | Proposition 8.1 | Exceptional set estimate | Open |
 | Lemma 10.1 | Hybrid short moment | Open |
 | Theorem 12.1 | Fractional moments | Open |
@@ -29,3 +29,10 @@ All declarations below are in the namespace PrimeVariance. The positive integer 
 * [Primitive.lean](../PrimeVariance/Primitive.lean) proves sum_lifts, moebius_select, gram_primitive, and the two parity cases of (3.1) in gram_family.
 * [Count.lean](../PrimeVariance/Count.lean) gives phiStar_eq_card, primitive_empty for the excluded moduli, and twice_card_family for (3.2).
 * [Divisors.lean](../PrimeVariance/Divisors.lean) proves divisor_subpower and eventually_family_lower for both signs.
+
+## Lemma 6.1
+
+* [Spacing.lean](../PrimeVariance/Spacing.lean) proves the real determinant and packing bounds, culminating in Spacing.rectangle.
+* [Fractions.lean](../PrimeVariance/Fractions.lean) proves the congruence and signed counting steps in FractionBox.fiber_bound and FractionBox.offdiag_hits.
+* [GramBound.lean](../PrimeVariance/GramBound.lean) gives gram_error_le for any family of characters.
+* [FractionMoment.lean](../PrimeVariance/FractionMoment.lean) proves FractionBox.second_moment, FractionBox.second_moment_mean and lemma_6_1. The proof uses no analytic hypotheses.

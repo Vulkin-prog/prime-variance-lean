@@ -9,9 +9,13 @@ A Lean formalization of [Lower bounds for the variance of primes at individual m
 Lean **4.37.1** and Mathlib **v4.37.1** are pinned. With elan installed, run
 
     lake exe cache get
-    lake build
+    ./scripts/check.sh
+
+The check builds the library and prints the axioms of selected results.
 
 ## Results
+
+**Lemma 6.1 is proved.** [The proof](PrimeVariance/FractionMoment.lean) gives a finite bound with explicit constant before normalisation. The total error is at most $2UJ\\tau(q)\\sum_x |c_x|^2$ for the sum over primitive characters of either parity. A geometric count handles both signs in one interval. The [derivation](docs/changes.md) explains the improvement over the dyadic estimate in §6.
 
 [Variance.lean](PrimeVariance/Variance.lean) defines the sum of squares around the empirical mean. For any real weights on a finite set of integers, it proves the exact cost of moving the centre. In the case of the paper, the additional term for centring at $X/\varphi(q)$ is $(X-\psi_q(X))^2/\varphi(q)$.
 
