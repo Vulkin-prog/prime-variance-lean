@@ -72,3 +72,4 @@ public import PrimeVariance.DirectHybrid
 public import PrimeVariance.BandSavings
 public import PrimeVariance.StripStage
 public import PrimeVariance.StripMixed
+public import PrimeVariance.StripLower

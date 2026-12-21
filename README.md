@@ -2,7 +2,7 @@
 
 A Lean formalization of [Lower bounds for the variance of primes at individual moduli](https://doi.org/10.5281/zenodo.25442185) by Brice Pouly, [Hexagon 2612.04736v1](https://hexagonmath.org/2612.04736v1).
 
-**All 15 numbered statements of v1 are proved in Lean.** Fourteen have proofs independent of GRH. The proof of Theorem 1.5 uses a formally verified proof of Dirichlet nonvanishing. See [coverage and proof dependencies](docs/coverage.md). Review and preparation for a single Palomar record are in progress. No submission has been made.
+**All 15 numbered statements of v1 are proved in Lean.** Fourteen have proofs independent of GRH. Theorem 1.5 has been reduced to the ordinary prime number theorem in short intervals, which is also proved here using the zeta case of verified nonvanishing. See [coverage and proof dependencies](docs/coverage.md). Review and preparation for a single Palomar record are in progress. No submission has been made.
 
 ## Build
 
@@ -37,7 +37,7 @@ For a faster build of the arithmetic arguments alone, run **lake build PrimeVari
 
 **[Lemma 10.1](PrimeVariance/DirectHybrid.lean) has a direct proof.** A discrete hybrid large sieve, Poisson summation, the fivefold Heath-Brown identity and a finite Fejér cutoff give the three terms in the paper. The result is uniform over subfamilies, includes both endpoints of the conductor band and holds for arbitrary complex weights of bounded variation.
 
-**[Theorem 1.5](PrimeVariance/Short.lean) is proved for both the class variance and each available primitive parity.** The new argument also proves the lower bound with coefficient $\frac32\log(q/(XZ)^{1/3})$ for $(XZ)^{1/3} X^\delta\le q\le Z\le X$. It is uniform in the origin of the interval inside $[0,2X]$. The [translated test cost](PrimeVariance/ShiftCost.lean) itself needs no hypothesis on primes.
+**[Theorem 1.5](PrimeVariance/StripLower.lean) is proved for both the class variance and each available primitive parity.** The [direct mixed estimate](PrimeVariance/StripMixed.lean) gives any exponent below $\lambda/3$ without zero estimates. The [only prime input](PrimeVariance/StripDiagonal.lean) in the final step concerns unweighted increments in $(X,X+Z]$. The [proof of that input](PrimeBridge/Zeta.lean) uses nonvanishing for the zeta function alone. A separate [argument using all Dirichlet characters](PrimeVariance/Short.lean) proves the lower bound with coefficient $\frac32\log(q/(XZ)^{1/3})$ for $(XZ)^{1/3} X^\delta\le q\le Z\le X$. It is uniform in the origin of the interval inside $[0,2X]$. The [translated test cost](PrimeVariance/ShiftCost.lean) itself needs no hypothesis on primes.
 
 **Proposition 2.2 is proved.** [The cost of the test](PrimeVariance/Cost.lean) is bounded by $XH_I\|\Phi\|_2^2 + X^{1-\lambda+\varepsilon}$ for every fixed $\varepsilon>0$ and all sufficiently large $X$, uniformly on the full band of §2. The same estimate holds for arbitrary squarefree subsets, with the corresponding mass. Lemma 6.1 supplies the second moment bound.
 

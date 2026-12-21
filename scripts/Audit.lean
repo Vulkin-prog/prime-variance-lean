@@ -522,3 +522,16 @@ import PrimeResults
 #print axioms PrimeVariance.Height.strip_pairing
 #print axioms PrimeVariance.Height.strip_average
 #print axioms PrimeVariance.Height.short_mixed
+#print axioms PrimeVariance.Height.strip_raw
+#print axioms PrimeVariance.Height.ShortPNT.prefixes
+#print axioms PrimeVariance.Height.ShortPNT.weighted
+#print axioms PrimeVariance.Height.projected_strip
+#print axioms PrimeVariance.Height.ShortPNT.primitive
+#print axioms PrimeVariance.Height.shorter_conductor
+#print axioms PrimeVariance.Height.ShortPNT.lift
+#print axioms PrimeVariance.Height.theorem_1_5_of_short_pnt
+#print axioms PrimeVariance.Height.short_pnt_of_mass
+#print axioms PrimeVariance.Height.mass_of_zeta
+#print axioms PrimeVariance.Height.short_pnt_of_zeta
+#print axioms PrimeVariance.Height.short_pnt_of_rh
+#print axioms PrimeVariance.short_pnt

@@ -8,7 +8,7 @@ Numbering follows the [published v1](https://doi.org/10.5281/zenodo.25442185). A
 | Theorem 1.2 | Primitive characters of either parity | Lower bound proved directly |
 | Theorem 1.3 | Exceptional moduli | Both conclusions proved directly, with an improved count |
 | Corollary 1.4 | Positive bound below the two-thirds threshold | Proved directly, with a stronger count also via New.grh |
-| Theorem 1.5 | Short interval variance | Both conclusions and an extension proved via New.grh |
+| Theorem 1.5 | Short interval variance | Both conclusions proved via a local prime count, discharged using the zeta case of New.grh. The extension uses all characters |
 | Proposition 2.1 | Mixed moment | Proved directly and with a stronger exponent via New.grh |
 | Proposition 2.2 | Test function cost | Proved with power saving and arbitrary squarefree subsets |
 | Lemma 4.1 | Large sieve | Proved for the operator and its adjoint |
@@ -166,3 +166,5 @@ The primary proof of Theorems 1.1 and 1.2 now follows §§3–5. It is independe
 * [GridVariation.lean](../PrimeVariance/GridVariation.lean) and [ShortEdges.lean](../PrimeVariance/ShortEdges.lean) bound the cumulative variation for arbitrary displacements. [ShortFibre.lean](../PrimeVariance/ShortFibre.lean) exchanges prefixes with the character sum and [ShortPair.lean](../PrimeVariance/ShortPair.lean) applies the hybrid bound. [BandSavings.lean](../PrimeVariance/BandSavings.lean) keeps track of both cutoffs.
 * [StripTotal.lean](../PrimeVariance/StripTotal.lean) adds the principal term and all conductor bands. [StripStage.lean](../PrimeVariance/StripStage.lean) restores divisibility restrictions, diagonal and parity. The estimate applies to general supported coefficients.
 * [ResidueMean.lean](../PrimeVariance/ResidueMean.lean) improves the treatment of small conductors by counting residue classes before applying the supremum bound. [StripMixed.lean](../PrimeVariance/StripMixed.lean) proves Height.short_mixed with every $\kappa<\lambda/3$.
+* [StripDiagonal.lean](../PrimeVariance/StripDiagonal.lean) introduces Height.ShortPNT, a statement about unweighted increments of the Mangoldt sum. [StripPrimitive.lean](../PrimeVariance/StripPrimitive.lean) and [StripLower.lean](../PrimeVariance/StripLower.lean) give both conclusions of Theorem 1.5 assuming just that input.
+* [PrimeBridge/Zeta.lean](../PrimeBridge/Zeta.lean) uses the explicit formula for conductor one. [PrimeResults.lean](../PrimeResults.lean) supplies the required nonvanishing theorem by restriction to the zeta case. This proof of the prime count differs from the reference to Guth and Maynard in v1.

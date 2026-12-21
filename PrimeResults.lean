@@ -1,7 +1,7 @@
 module
 
 public import PrimeVariance
-public import PrimeBridge
+public import PrimeBridge.Zeta
 public import AffineGRH.New.Main
 
 /-! # Prime variance with the analytic inputs discharged
@@ -32,9 +32,13 @@ theorem theorem_1_1 : IndividualLower :=
 theorem theorem_1_2 (hf : BoundedVariationOn f (Set.Icc 0 2)) : ConductorLower f :=
   Vaughan.theorem_1_2 hf
 
+/-- Only the trivial character of conductor one is used in this application. -/
+theorem short_pnt : Height.ShortPNT :=
+  Height.short_pnt_of_zeta (ErdosGRH.zetaNonvanishing_of_GRH New.grh)
+
 /-- The two short interval assertions in Theorem 1.5. -/
 theorem theorem_1_5 (hf : BoundedVariationOn f (Set.Icc 0 1)) : ShortLower f :=
-  uniform_prime_twists.interval hf
+  Height.theorem_1_5_of_short_pnt short_pnt hf
 
 /-- An extension of Theorem 1.5 to moving intervals and a larger band. -/
 theorem moving_intervals (hf : BoundedVariationOn f (Set.Icc 0 1)) : ExtendedShort f :=

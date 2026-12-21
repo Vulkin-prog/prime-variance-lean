@@ -736,3 +736,14 @@ $$
 Indeed, the possible indices in each residue class occupy different blocks of length $d$. The estimate is independent of the location of $w$. The sum of the scalar factors over the remaining partner is bounded by $X^{o(1)}/P_0$. Thus the price after summing the conductor factor is linear in the scale $S$, instead of quadratic with an extra fixed divisor.
 
 Set $R=X^{\lambda/3}$ here (an auxiliary saving, distinct from the threshold called $R$ in the paper). For $Se<R^2$ the new estimate pays at most $S/R^3$ up to subpower factors, and $ia\le 2Se\le 2Z$ as required. Otherwise the final term of the hybrid estimate saves $1/\sqrt{Se}\le 1/R$, and the two upper cutoffs control the other terms. The principal character is handled separately.
+
+### Where the short interval prime number theorem enters
+
+For Theorem 1.5 the direct proof needs only
+$$
+\sum_{X<n\le X+Z}(\Lambda(n)-1)=o(Z)
+\qquad (X^{3/5+\delta}\le Z\le X).
+$$
+The sum is centred at the actual number of integers. This differs from centring at the real length by less than one. For a prefix longer than $X^{3/5+\delta/2}$ use the same statement with $\delta/2$. For the shorter prefixes the trivial logarithmic bound suffices. Abel summation now gives the result for bounded variation, including complex weights. On passing from $q$ to an inducing modulus $d$, the upper endpoint stays fixed and the logarithmic cost is exactly $\log(q/d)$.
+
+The formal discharge of this input goes through a stronger global error bound for the principal character of conductor one. The integrated explicit formula uses only nonvanishing of the Riemann zeta function to the right of the critical line. The final composition uses the corresponding instance of the imported theorem New.grh. The proofs of both the mixed sum and the translated cost are independent of this input. The original paper instead uses the short interval theorem of Guth and Maynard. No claim is made here to have formalized their proof.
