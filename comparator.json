@@ -1,0 +1,31 @@
+{
+  "challenge_module": "VarianceChallenge",
+  "solution_module": "VarianceSolution",
+  "theorem_names": [
+    "PrimeVariance.Registration.individual",
+    "PrimeVariance.Registration.primitiveParity",
+    "PrimeVariance.Registration.compareExponents",
+    "PrimeVariance.Registration.exceptions",
+    "PrimeVariance.Registration.smallerSet",
+    "PrimeVariance.Registration.nearThreshold",
+    "PrimeVariance.Registration.directRate",
+    "PrimeVariance.Registration.improvedRate",
+    "PrimeVariance.Registration.shortIntervals",
+    "PrimeVariance.Registration.movingIntervals",
+    "PrimeVariance.Registration.mixedMoment",
+    "PrimeVariance.Registration.testCost",
+    "PrimeVariance.Registration.fixedFactor",
+    "PrimeVariance.Registration.paired",
+    "PrimeVariance.Registration.fractions",
+    "PrimeVariance.Registration.mixedExceptions",
+    "PrimeVariance.Registration.hybrid",
+    "PrimeVariance.Registration.fractional",
+    "PrimeVariance.Registration.firstMoment",
+    "PrimeVariance.Registration.evenMoment"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

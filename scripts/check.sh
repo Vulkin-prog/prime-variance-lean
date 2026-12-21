@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-lake build
+python3 scripts/check_surface.py
+lake build VarianceSolution VarianceChallenge
 lake env lean scripts/Audit.lean | awk -v expected="$(grep -c '^#print axioms ' scripts/Audit.lean)" '
   {print}
   /does not depend on any axioms/ {count++}

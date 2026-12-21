@@ -1,6 +1,6 @@
 name = "PrimeVariance"
 version = "0.1.0"
-defaultTargets = ["PrimeResults"]
+defaultTargets = ["VarianceSolution"]
 
 [[require]]
 name = "mathlib"
@@ -26,4 +26,12 @@ leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendi
 
 [[lean_lib]]
 name = "PrimeResults"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "VarianceChallenge"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "VarianceSolution"
 leanOptions = { autoImplicit = false }

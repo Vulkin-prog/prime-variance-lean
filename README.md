@@ -1,58 +1,72 @@
-# Prime variance at individual moduli
+# Lower bounds for the variance of primes at individual moduli
 
-A Lean formalization of [Lower bounds for the variance of primes at individual moduli](https://doi.org/10.5281/zenodo.25442185) by Brice Pouly, [Hexagon 2612.04736v1](https://hexagonmath.org/2612.04736v1).
+**[Brice Pouly](https://orcid.org/0009-0008-8491-2467)** · [Paper, first edition](https://doi.org/10.5281/zenodo.25442185) · [Hexagon 2612.04736v1](https://hexagonmath.org/2612.04736v1) · **Lean 4.37.1**
 
-**All 15 numbered statements of v1 are proved in Lean.** Fourteen have proofs independent of GRH. Theorem 1.5 has been reduced to the ordinary prime number theorem in short intervals, which is also proved here using the zeta case of verified nonvanishing. See [coverage and proof dependencies](docs/coverage.md). Review and preparation for a single Palomar record are in progress. No submission has been made.
+At a modulus of size $X^{3/4}$, a residue class has room for about $X^{1/4}$ integers. Could the prime weights in the reduced classes be almost equal? Theorem 1.1 rules this out. Their sum of squared deviations from the observed mean is at least $(1/8-o(1))X\log X$ at every such modulus.
 
-## Build
+More generally, put $\psi(X;q,a)=\sum_{n\le X,\ n\equiv a\bmod q}\Lambda(n)$, with $\Lambda$ the von Mangoldt function. Write $\overline\psi$ for the mean over the units modulo $q$. For fixed $0<\delta<1/3$, uniformly for $X^{2/3+\delta}\le q\le X$,
 
-Lean **4.37.1** and Mathlib **v4.37.1** are pinned. With elan installed, run
+$$
+V(X,q)=\sum_{a\bmod q}^{*}|\psi(X;q,a)-\overline\psi|^2
+\ \ge\ X\log(q^{3/2}/X)-o_\delta(X\log X).
+$$
+
+The bound also holds with centre $X/\varphi(q)$. The proof tests the prime weights against Ramanujan sums with periods between $X/q$ and $\sqrt q$, leaving small power margins at each end. The logarithmic width of that band gives the coefficient. At a fixed parity one can retain just the characters of exact conductor $q$, with a probability average on that family.
+
+## What is checked
+
+**All 15 numbered results are proved.** One [Comparator configuration](comparator.json) selects 20 theorems, one per numbered statement and five further conclusions. The [specification](VarianceChallenge.lean) imports only Mathlib. Its 20 proof placeholders identify the claims to compare. The [solution](VarianceSolution.lean) repeats the definitions and statements, with the proof library imported privately. It supplies every proof. Only `propext`, `Classical.choice` and `Quot.sound` are permitted.
+
+| Paper | Results selected for comparison |
+|---|---|
+| [§1](docs/proof-map.md#individual-moduli) | Variance at both centres, individual primitive families, exceptional moduli, behaviour below the two-thirds threshold and differences at fixed endpoints |
+| [§§2–8](docs/proof-map.md#the-test-and-the-sieves) | Mixed moment, test cost, a large sieve and its adjoint, a paired moment, the second moment over fractions and the mixed estimate outside an exceptional set |
+| [§§10–11](docs/proof-map.md#intervals) | Hybrid first moment and the short interval argument |
+| [§12](docs/proof-map.md#lower-moments) | Fractional moments at a single conductor, first moment and count of large values in a block, all even moments of the smooth test |
+
+The [statement map](docs/proof-map.md) gives the ranges, conventions and exact scope of the comparison. The [library guide](docs/coverage.md) traces the proofs, and the [research notes](docs/changes.md) document corrections and changes to the arguments.
+
+### How many moduli can be exceptional?
+
+For $X^{1/2+\delta}\le Q\le X$ and $(X/Q)X^\delta\le P\le X^{1/2-\delta}$, one may replace the logarithm in the lower bound by $\log(PQ/X)$, with a loss $\varepsilon\log X$ inside the bracket. The guarantee extends over $Q\le q\le X$ outside one exceptional set. The same set works for the weighted primitive estimates with a fixed function $f$ of bounded variation.
+
+* The direct proof gives at most $PX^\nu$ exceptions for every fixed $\nu>0$. When $P\le X^v$ and $1/3\le v\le2/5$, it also gives $X^{F(v)+\nu}$, where $F(v)=\max(2v-1/2,4v-6/5)$. This improves the exponent of the paper strictly in the interior.
+* A proof using verified nonvanishing gives at most $X^\nu(1+P^2/Q)$ exceptions. For instance, fix $\eta\ge0$, $c>0$ with $\eta+c<1/6$. On $X^{2/3-\eta}\le q\le X$, at most $X^{3\eta+2c+\nu}$ moduli fail $V(X,q)\ge cX\log X$ for all sufficiently large $X$.
+
+### What the auxiliary estimates say
+
+The weights $f$ are fixed complex functions of bounded variation on $[0,2]$, or on $[0,1]$ in short intervals, sampled on the designated interval only. The primitive averages are taken at $q\not\equiv2\bmod4$, separately for $\chi(-1)=1$ and $-1$. The unit variance has no parity restriction. All small power losses are fixed before the large scale tends to infinity.
+
+**Testing on a band.** Take a smooth cutoff times a linear combination of Ramanujan sums at squarefree periods $\ell$, with coefficients bounded by $(\log X)^3/\ell$. For a band inside $[(X/q)X^\lambda,\sqrt q X^{-\lambda}]$, Proposition 2.1 shows that averaging the mixed product over a primitive family retains its integer diagonal up to a power saving. The normalization is $1/q$, with the family size divided by $q$ multiplying the diagonal. The direct proof permits every saving below $\lambda/16$. For the particular coefficients $\mu(\ell)/\varphi(\ell)$, Proposition 2.2 bounds the probability mean square of the test by $X$ times the square of the cutoff norm times the sum of $1/\varphi(\ell)$ over the band, up to $o(X\log X)$. This allows the upper endpoint $\sqrt X X^{-\lambda}$. Proposition 8.1 controls the mixed moment for one fixed sequence across the moduli outside an exceptional set, with the direct counts above.
+
+**Three estimates for characters.** Lemma 4.1 controls the sum of squared character sums at conductors $sa$, $s\le2S$ and $a\mid e$. For length $M\ge1$ it gives $28M+16S^2 e$ times the squared coefficient norm, also for the adjoint. Lemma 5.1 controls a polynomial multiplied by a smooth character sum of any length $H>0$. It sums the squared product over the family before taking a square root and retains the coefficient norm. Lemma 6.1 estimates the probability mean square of a polynomial in distinct positive fractions that are units modulo $q$. With numerators at most $U$ and denominators at most $J$, the error is at most $UJq^{-1+\varepsilon}$ times the squared coefficient norm. It also guarantees nonempty families for sufficiently large eligible moduli.
+
+**Below the two-thirds threshold.** Corollary 1.4 gives some $\eta,c>0$ with at most $X^{1/6+\xi}$ failures for any $\xi>0$. The direct estimate for prescribed $\eta,c$ uses the smaller of $1/3+s$ and $F(1/3+s)$, with $s=\eta+c<1/6$, plus any positive loss. The proof uses a fourth moment in place of the density argument of §9.
+
+**Short intervals.** For $R=\max(X^{3/5},(XZ)^{1/3})$ and $RX^\delta\le q\le Z\le X$, Theorem 1.5 gives $Z\|f\|_2^2\log(q/R)-o(Z\log X)$ for both the class variance and the primitive mean square on $(X,X+Z]$. The extension allows any interval of length $Z$ inside $[0,2X]$, replaces $R$ by $(XZ)^{1/3}$ and multiplies the logarithm by $3/2$. Lemma 10.1 bounds the first absolute moment of twisted sums on the original interval for nonprincipal primitive characters of conductor $sa$ with $S\le s\le2S$ and $Sa\le X^2$. Writing $D=S^2a$, the three terms are $D\sqrt X$, $\sqrt D X^{4/5}\sqrt{Z/X}$ and $Z$, up to a weight factor and an arbitrarily small power of $X$.
+
+**Moments.** Proposition 12.3 evaluates the even moments of the smooth test on a band of logarithmic width $H$. In the stated range the $2k$-th moment divided by $(XH)^k$ tends to $k!$ times the product of the two squared cutoff norms raised to $k$. Theorem 12.1 gives a lower bound for the $2k/(2k-1)$ norm of the twisted prime sum, for fixed $k\ge2$ and $h=((1+1/k)\log q/\log X-1)/2\ge\delta>0$ with $q\le X$. Its leading coefficient on the scale $\sqrt{X\log X}$ is $\sqrt h\,\|f\|_2/(k!)^{1/(2k)}$. Corollary 12.2 gives a first absolute moment of order $Q^2\sqrt{X\log X}$ over $Q<q\le2Q$ when $X^{2/3+\delta}\le Q\le X/2$ and $\|f\|_2>0$. At least $cQ^2$ of the absolute values reach $c\sqrt{X\log X}$.
+
+### Which proofs use nonvanishing?
+
+Fourteen of the fifteen results, including the individual lower bound, have proofs independent of the half-plane nonvanishing theorem `New.grh`. For Theorem 1.5 the final diagonal needs a prime count in short intervals. The library [derives this count](PrimeBridge/Zeta.lean) using just the zeta case of `New.grh`, and [proves the implication](PrimeVariance/StripLower.lean) from the short interval prime number theorem separately. This differs from the argument for the count cited in the paper.
+
+Three of the five additional targets use the full Dirichlet estimate. They give the smaller exceptional set, its consequence for a prescribed coefficient and a stronger lower bound for moving intervals. **No comparison target assumes GRH.** The included proof of nonvanishing comes from the [Elliott development](https://github.com/Vulkin-prog/affine-elliott-lean/tree/0ab1014590b54c25ad1ccee5bb29ad43281ac785). The proofs here require neither Elliott's nor Chowla's conjecture.
+
+## Reproduce the checks
+
+With elan, Git and Python 3 installed, run the following in the repository root.
 
     lake exe cache get
     ./scripts/check.sh
+    python3 scripts/routes.py
 
-The check builds [PrimeResults.lean](PrimeResults.lean) and audits the dependencies of every declaration in [scripts/Audit.lean](scripts/Audit.lean). It fails on missing output or axioms outside the standard list of propext, Classical.choice and Quot.sound.
+The default build includes the proofs. The check script tests the separate specification and inspects 575 declarations for unexpected axioms. The Python script follows the compiled dependencies of the 20 targets and reports which route each uses. For a separate kernel comparison in a fresh checkout, use `lake comparator` on Linux with bubblewrap available. Allow several hours and ample disk space for the full build and replay. The smaller target `lake build PrimeVariance` omits the final composition with `New.grh`.
 
-For a faster build of the arithmetic arguments alone, run **lake build PrimeVariance**. A full build also checks 802 modules in [AffineGRH](AffineGRH), carried over from the [Elliott proof](https://github.com/Vulkin-prog/affine-elliott-lean/tree/0ab1014590b54c25ad1ccee5bb29ad43281ac785/AffineGRH). The full proof of nonvanishing can take several hours on a small computer. No precompiled proof objects from that repository are required.
+The repository pins Lean **4.37.1** and Mathlib **v4.37.1**. The audited version of the paper is the public PDF with SHA-256 `981f8b3803a1526e608da13a029c9e6295448ff171f4d2e7d7247eedab1231d9`.
 
-## Results
+## Credits and licence
 
-**[Corollary 12.2](PrimeVariance/FirstMoment.lean) is proved.** For $X^{2/3+\delta}\le Q\le X/2$ and $\|f\|_2>0$, the first moment on $(Q,2Q]$ divided by $Q^2$ has order $\sqrt{X\log X}$. For either parity, at least $c Q^2$ of the absolute values reach $c\sqrt{X\log X}$.
+Brice Pouly is the author of the paper and the owner of the formalization project. He selected the paper and specified the verification goals. OpenAI Codex (GPT-6) developed and checked the Lean proofs, adapted earlier work, derived the extensions and prepared the documentation. The alignment checks were performed by the same agent. No independent human review or claim of priority for the extensions is implied.
 
-**[Theorem 12.1](PrimeVariance/Fractional.lean) is proved.** For $k\ge 2$ and $h_k(\log q/\log X)\ge\delta>0$ the lower bound holds with exponent $2k/(2k-1)$ and coefficient $\sqrt{h_k}/(k!)^{1/(2k)}$, uniformly in both primitive parity families.
-
-**[Proposition 12.3](PrimeVariance/MomentLimit.lean) is proved.** For every fixed $k\ge 1$ the $2k$-th moment of the smooth test, divided by $(XH)^k$, tends uniformly to $k!\,\|w\|_2^{2k}\|\Phi\|_2^{2k}$ in the stated range and for both parities. The proof uses the classical zero-free line and requires no half-plane nonvanishing theorem.
-
-**[Theorem 1.3](PrimeVariance/Exceptional.lean) and [Corollary 1.4](PrimeVariance/NearThreshold.lean) are proved.** For $0<\eta\le1/18$ the bound $V(X,q)\ge(\eta/2)X\log X$ holds for $X^{2/3-\eta}\le q\le X$ with at most $X^{7\eta}$ exceptions for all sufficiently large $X$.
-
-**[Proposition 8.1](PrimeVariance/ExceptionalMixed.lean) is proved.** Both counts follow from the bound $X^\nu(1+P^2/Q)$, with the same exceptional set for both parities throughout $Q\le q\le X$.
-
-**[Theorem 1.3 and Corollary 1.4](PrimeVariance/DirectVariance.lean) and [Proposition 8.1](PrimeVariance/DirectExceptional.lean) also have direct proofs.** The count in (1.8) improves to $X^{\max(2v-1/2,4v-6/5)+\nu}$, strictly better at every interior point $1/3<v<2/5$. The argument uses the ordinary prime number theorem for the variance and a [fourth-thirds moment](PrimeVariance/PrimeMoment.lean) for the exceptional count. It requires no zero-density theorem or zero-free half-plane for Dirichlet series. [The derivation](docs/changes.md) distinguishes this improvement from the stronger count using nonvanishing.
-
-[PrimeResults.lean](PrimeResults.lean) discharges the analytic hypothesis using **New.grh**. The resulting theorems have no assumption of Dirichlet GRH or any other unproved prime estimate. The proof of the mixed moment differs from the original argument in the article. The estimates and the deduction from nonvanishing are available separately in the smaller libraries.
-
-**[Proposition 2.1](PrimeVariance/DirectMixed.lean) also has a direct proof.** Vaughan’s identity, Pólya–Vinogradov, and the two large sieves yield every saving $\kappa<\lambda/16$ in the exponent. The direct proof uses no zero estimates for Dirichlet series.
-
-**[Theorems 1.1 and 1.2](PrimeVariance/DirectLower.lean) have direct proofs.** The evaluation of the diagonal needs only [the ordinary prime number theorem](PrimeVariance/OrdinaryPNT.lean). [The mixed estimate](PrimeVariance/MixedMoment.lean) gives a saving of any power below the slack in the band. [PrimeBridge.lean](PrimeBridge.lean) gives a separate route from Dirichlet nonvanishing to uniform prime estimates. [Hybrid.lean](PrimeVariance/Hybrid.lean) uses them to obtain the first term alone in Lemma 10.1.
-
-**[Lemma 10.1](PrimeVariance/DirectHybrid.lean) has a direct proof.** A discrete hybrid large sieve, Poisson summation, the fivefold Heath-Brown identity and a finite Fejér cutoff give the three terms in the paper. The result is uniform over subfamilies, includes both endpoints of the conductor band and holds for arbitrary complex weights of bounded variation.
-
-**[Theorem 1.5](PrimeVariance/StripLower.lean) is proved for both the class variance and each available primitive parity.** The [direct mixed estimate](PrimeVariance/StripMixed.lean) gives any exponent below $\lambda/3$ without zero estimates. The [only prime input](PrimeVariance/StripDiagonal.lean) in the final step concerns unweighted increments in $(X,X+Z]$. The [proof of that input](PrimeBridge/Zeta.lean) uses nonvanishing for the zeta function alone. A separate [argument using all Dirichlet characters](PrimeVariance/Short.lean) proves the lower bound with coefficient $\frac32\log(q/(XZ)^{1/3})$ for $(XZ)^{1/3} X^\delta\le q\le Z\le X$. It is uniform in the origin of the interval inside $[0,2X]$. The [translated test cost](PrimeVariance/ShiftCost.lean) itself needs no hypothesis on primes.
-
-**Proposition 2.2 is proved.** [The cost of the test](PrimeVariance/Cost.lean) is bounded by $XH_I\|\Phi\|_2^2 + X^{1-\lambda+\varepsilon}$ for every fixed $\varepsilon>0$ and all sufficiently large $X$, uniformly on the full band of §2. The same estimate holds for arbitrary squarefree subsets, with the corresponding mass. Lemma 6.1 supplies the second moment bound.
-
-**Lemma 4.1 is proved.** [The large sieve](PrimeVariance/LargeSieve.lean) holds with constant $28M+16 S^2 e$ for both the operator and its adjoint. The proof uses a finite Fourier grid and primitive Gauss sums.
-
-**Lemma 5.1 is proved.** [The paired moment estimate](PrimeVariance/Paired.lean) applies to all positive lengths and all Schwartz weights. The argument allows the dual scale to vary with the conductor.
-
-**Lemma 6.1 is proved.** [The proof](PrimeVariance/FractionMoment.lean) gives a finite bound with explicit constant before normalisation. The total error is at most $2UJ\tau(q)\sum_x |c_x|^2$ for the sum over primitive characters of either parity. A geometric count handles both signs in one interval. The [derivation](docs/changes.md) explains the improvement over the dyadic estimate in §6.
-
-[Variance.lean](PrimeVariance/Variance.lean) defines the sum of squares around the empirical mean. For any real weights on a finite set of integers, it proves the exact cost of moving the centre. In the case of the paper, the additional term for centring at $X/\varphi(q)$ is $(X-\psi_q(X))^2/\varphi(q)$.
-
-[Character.lean](PrimeVariance/Character.lean) proves Parseval with the principal character removed, and [Primitive.lean](PrimeVariance/Primitive.lean) proves the exact conductor and parity projection in (3.1).
-
-[The mass of the closed band](PrimeVariance/BandError.lean) differs from its logarithmic width by a bounded amount. The proof uses a finite convolution identity.
-
-[Coverage](docs/coverage.md) tracks which results are proved and which analytic inputs each proof uses. [Research notes](docs/changes.md) record changes to arguments, corrections and obstacles relative to the published version.
-
-The Lean development and documentation are licensed under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) for attribution. The [published paper](https://doi.org/10.5281/zenodo.25442185) has its own CC BY 4.0 licence.
+See [formalization.yaml](formalization.yaml) for sources, related work and automation, and [NOTICE](NOTICE) for the attributions. The Lean development and documentation use [Apache 2.0](LICENSE). The paper has a separate CC BY 4.0 licence.

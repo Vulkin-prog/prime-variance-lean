@@ -1,4 +1,7 @@
+module
+
 import PrimeResults
+import VarianceSolution
 
 #print axioms New.grh
 
@@ -556,3 +559,24 @@ import PrimeResults
 #print axioms PrimeVariance.Tradeoff.strong_count
 #print axioms PrimeVariance.Tradeoff.strong
 #print axioms PrimeVariance.prescribed_rate
+
+#print axioms PrimeVariance.Registration.individual
+#print axioms PrimeVariance.Registration.primitiveParity
+#print axioms PrimeVariance.Registration.compareExponents
+#print axioms PrimeVariance.Registration.exceptions
+#print axioms PrimeVariance.Registration.smallerSet
+#print axioms PrimeVariance.Registration.nearThreshold
+#print axioms PrimeVariance.Registration.directRate
+#print axioms PrimeVariance.Registration.improvedRate
+#print axioms PrimeVariance.Registration.shortIntervals
+#print axioms PrimeVariance.Registration.movingIntervals
+#print axioms PrimeVariance.Registration.mixedMoment
+#print axioms PrimeVariance.Registration.testCost
+#print axioms PrimeVariance.Registration.fixedFactor
+#print axioms PrimeVariance.Registration.paired
+#print axioms PrimeVariance.Registration.fractions
+#print axioms PrimeVariance.Registration.mixedExceptions
+#print axioms PrimeVariance.Registration.hybrid
+#print axioms PrimeVariance.Registration.fractional
+#print axioms PrimeVariance.Registration.firstMoment
+#print axioms PrimeVariance.Registration.evenMoment
