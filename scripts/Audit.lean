@@ -197,3 +197,11 @@ import PrimeResults
 #print axioms PrimeVariance.Gaussian.edge_identity
 #print axioms PrimeVariance.Gaussian.matched_bound
 #print axioms PrimeVariance.Gaussian.matched_limit
+#print axioms PrimeVariance.Gaussian.prime_product_divides
+#print axioms PrimeVariance.Gaussian.log_prime_sum_bound
+#print axioms PrimeVariance.Gaussian.DivisorRange.reciprocal
+#print axioms PrimeVariance.Gaussian.bad_product_bound
+#print axioms PrimeVariance.Gaussian.bad_product_limit
+#print axioms PrimeVariance.Gaussian.good_product_limit
+#print axioms PrimeVariance.Gaussian.finite_bound
+#print axioms PrimeVariance.Gaussian.finite_limit

@@ -395,3 +395,15 @@ $$
  \frac p{p-1}\frac{1-u}{1-\bar u},\qquad |u|^2=1/p
 $$
 away from the modulus. Its squared modulus is exactly $(p/(p-1))^2$. The same squared modulus occurs at the primes dividing $q$. The inverse zeta quotient cancels this common value after the off-diagonal factors cancel. The finite estimate in Gaussian.matched_bound allows any sequence of moduli and root orders. Its additional term $(3/4)^{n+1}$ comes from the truncation of the geometric series. At primes dividing $q$ the sharper Gaussian.bad_bound has a factor $1/p$ and no truncation error.
+
+### Avoiding a prime asymptotic for the exceptional Euler factors
+
+For any set of primes $S$ dividing $q$ and positive integer $n$,
+$$
+  \prod_{p\in S}p^{\lfloor n/p\rfloor+1}\mid n!\,q.
+$$
+With $n=\lceil\log X\rceil$, taking logarithms and using $n!\le n^n$ gives
+$$
+ \sum_{p\in S}\frac{\log p}p\le 1+\log n\le 2+\lambda^{-1}\log H
+$$
+for $\log X\ge1$ and $H\ge(\log X)^\lambda$. Splitting off the primes below $\exp(1/\varepsilon)$ bounds $\sum_{p\in S}1/p$ by a constant plus $\varepsilon$ times the last display. Applying the two estimates to the same sum $d$ of local absolute errors, and using $(e^d-1)^2\le d e^{2d}$, gives precisely the square-root majorant required by the integral. The argument works for arbitrary subsets, including those varying with the parameters.
