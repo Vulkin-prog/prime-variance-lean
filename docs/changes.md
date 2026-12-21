@@ -615,3 +615,11 @@ $$
 $$
 
 The exponents on $K$ here are bookkeeping costs. The argument allows an arbitrarily small fixed power of $X$ for $K$.
+
+### Counting the exceptional rows
+
+Take $U$ to consist of rows with absolute value greater than $dX/K^4$. Writing $x=d|U|$ gives
+$$
+x\le 2K^{32}\left(x/K^{40}+K^{420}\sqrt{xW}\right).
+$$
+For $K\ge128$ the first term is at most $x/2$. This gives $|U|\le K^{906}W/d$, so a harmonic sum suffices for the $d$-variable. The two orientations, divisor choices and all blocks up to the full height give a single exceptional set of size at most $K^{911}W$ in `Sift.finite_tail`. Outside this set the error before normalization is at most $qX/K$. No information about zeros enters this estimate.

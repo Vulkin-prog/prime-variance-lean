@@ -416,3 +416,9 @@ import PrimeResults
 #print axioms PrimeVariance.Sift.Setup.single_band
 #print axioms PrimeVariance.Sift.Setup.all_bands
 #print axioms PrimeVariance.Sift.Setup.absolute_rows
+#print axioms PrimeVariance.Sift.absorb_large
+#print axioms PrimeVariance.Sift.charge_count
+#print axioms PrimeVariance.Sift.Setup.large_count
+#print axioms PrimeVariance.Sift.Setup.count
+#print axioms PrimeVariance.Sift.Setup.outside
+#print axioms PrimeVariance.Sift.finite_tail
