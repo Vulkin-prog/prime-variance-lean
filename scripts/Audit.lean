@@ -308,3 +308,6 @@ import PrimeResults
 #print axioms PrimeVariance.Vaughan.Scales.price_long
 #print axioms PrimeVariance.Vaughan.Tests.estimate
 #print axioms PrimeVariance.Vaughan.Tests.tiny
+#print axioms PrimeVariance.Vaughan.norm_sum_le_of_isPrimitive
+#print axioms PrimeVariance.Paired.estimate_of_steps
+#print axioms PrimeVariance.Vaughan.smooth_prefix

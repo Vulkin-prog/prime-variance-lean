@@ -33,12 +33,18 @@ theorem derivative_decay (W : 𝓢(ℝ, ℂ)) :
   simpa only [Real.norm_eq_abs, norm_iteratedFDeriv_one] using
     SchwartzMap.one_add_le_sup_seminorm_apply (𝕜 := ℝ) (m := (4,1)) le_rfl le_rfl W x
 
-/-- One envelope works for every scale in [R,2R], even when R < 1. -/
-theorem step_bound (W : 𝓢(ℝ, ℂ)) :
-    ∃ C : ℝ, 0 < C ∧ ∀ {R H : ℝ}, 0 < R → R ≤ H → H ≤ 2 * R →
-    ∀ j, ‖step W H j‖ ≤ C * weight R j / ratio R j ^ 2 := by
-  obtain ⟨C,hC,h⟩ := derivative_decay W
-  refine ⟨16 * C, by positivity, ?_⟩
+def StepBound (W : 𝓢(ℝ, ℂ)) (C : ℝ) : Prop :=
+  ∀ {R H : ℝ}, 0 < R → R ≤ H → H ≤ 2 * R →
+    ∀ j, ‖step W H j‖ ≤ C * weight R j / ratio R j ^ 2
+
+theorem StepBound.mono {W : 𝓢(ℝ, ℂ)} {C C' : ℝ}
+    (h : StepBound W C) (hc : C ≤ C') : StepBound W C' := by
+  intro R H hr hl hu j
+  exact (h hr hl hu j).trans (div_le_div_of_nonneg_right
+    (mul_le_mul_of_nonneg_right hc (weight_pos hr j).le) (sq_nonneg _))
+
+theorem step_of_decay {W : 𝓢(ℝ, ℂ)} {C : ℝ}
+    (h : ∀ t : ℝ, (1+|t|)^4 * ‖fderiv ℝ W t‖ ≤ C) : StepBound W (16*C) := by
   intro R H hR h₁ h₂ j
   have hH := hR.trans_le h₁
   let x := ((j : ℝ) + 1) / H
@@ -70,7 +76,14 @@ theorem step_bound (W : 𝓢(ℝ, ℂ)) :
   apply hm.trans
   rw [weight]
   field_simp
-  exact h₁
+  exact mul_le_mul_of_nonneg_left h₁ ((mul_nonneg (by positivity) (norm_nonneg _)).trans (h x))
+
+/-- One envelope works for every scale in [R,2R], even when R < 1. -/
+theorem step_bound (W : 𝓢(ℝ, ℂ)) :
+    ∃ C : ℝ, 0 < C ∧ ∀ {R H : ℝ}, 0 < R → R ≤ H → H ≤ 2 * R →
+    ∀ j, ‖step W H j‖ ≤ C * weight R j / ratio R j ^ 2 := by
+  obtain ⟨C,hC,h⟩ := derivative_decay W
+  exact ⟨16 * C, by positivity, step_of_decay h⟩
 
 theorem positive_summable (W : 𝓢(ℝ, ℂ)) {H : ℝ} (hH : 0 < H)
     {ω : ℕ → ℂ} (hω : ∀ i, ‖ω i‖ ≤ 1) :

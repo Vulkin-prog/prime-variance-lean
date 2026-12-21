@@ -40,20 +40,20 @@ theorem long_eq (W : 𝓢(ℝ, ℂ)) {H : ℝ} (hH : 0 < H) {q : ℕ} [NeZero q]
 
 /-- The paired second moment for a general family with a polynomial sieve
 and a common dyadic range of conductors. -/
-theorem estimate (W : 𝓢(ℝ, ℂ)) {δ : ℝ} (hδ : 0 < δ) (hδ₁ : δ ≤ 1) :
-    ∃ C : ℝ, 0 < C ∧ ∀ {κ : Type*} {F : Finset κ} {q : κ → ℕ} [∀ u, NeZero (q u)]
+theorem estimate_of_steps {W : 𝓢(ℝ, ℂ)} {A B δ : ℝ} (hB : 1 ≤ B)
+    (hd : ∀ n : ℕ, n ≠ 0 → (n.divisors.card : ℝ) ≤ B * (n : ℝ)^δ)
+    (h₁ : TwoSteps (Smooth.conjugate W) A) (h₂ : TwoSteps (𝓕 W) A) (hδ : 0 < δ) (hδ₁ : δ ≤ 1) :
+    ∀ {κ : Type*} {F : Finset κ} {q : κ → ℕ} [∀ u, NeZero (q u)]
       (χ : ∀ u, DC (q u)) {D T H N : ℝ} {s : Finset ℕ},
       PolynomialSieve F (fun u n => χ u n) D →
       (∀ u ∈ F, (χ u).IsPrimitive) → (∀ u ∈ F, q u ≠ 1) →
       0 < T → (∀ u ∈ F, T ≤ (q u : ℝ) ∧ (q u : ℝ) ≤ 2 * T) →
       0 < H → 1 ≤ N → Within s N → ∀ z : ℕ → ℂ,
       ∑ u ∈ F, ‖poly s z (fun n => χ u n) * Ksum W H (χ u)‖ ^ 2 ≤
-        C * (N * Real.sqrt T) ^ δ * mass s z * H * (N * Real.sqrt T + D) := by
-  obtain ⟨B,hB,hd⟩ := divisor_bound hδ
-  obtain ⟨C,hC,h⟩ := variable_moment (Smooth.conjugate W)
-  obtain ⟨C',hC',h'⟩ := variable_moment (𝓕 W)
+        28 * B * ((2*A^2+2*A^2) + (2*A^2+2*A^2)) * (N * Real.sqrt T) ^ δ * mass s z * H * (N * Real.sqrt T + D) := by
+  let C := 2*A^2+2*A^2
+  have hC : 0 ≤ C := by unfold C; positivity
   have hB₀ : 0 < B := by linarith
-  refine ⟨28 * B * (C + C'), by positivity, ?_⟩
   intro κ F q inst χ D T H N s hS hp hq hT hbound hH hN hs z
   have hn : 0 < N := by linarith
   have hD := hS.nonneg
@@ -62,21 +62,21 @@ theorem estimate (W : 𝓢(ℝ, ℂ)) {δ : ℝ} (hδ : 0 < δ) (hδ₁ : δ ≤
   let X := N * Real.sqrt T
   have hx : 0 < X := mul_pos hn ht
   have main (R : ℝ) (hr : 0 < R) (hle : R ≤ Real.sqrt T) (A : ℝ) (ha : 0 ≤ A)
-      (hac : A ≤ C + C') :
+      (hac : A ≤ C + C) :
       A * ((28 * (N * R) + 16 * D) * (B * X ^ δ * (mass s z * R))) ≤
-        28 * B * (C + C') * X ^ δ * mass s z * R * (X + D) := by
+        28 * B * (C + C) * X ^ δ * mass s z * R * (X + D) := by
     have hl : 28 * (N * R) + 16 * D ≤ 28 * (X + D) := by
       have : N * R ≤ X := mul_le_mul_of_nonneg_left hle hn.le
       linarith
     calc
-      _ ≤ (C + C') * (28 * (X + D) * (B * X ^ δ * (mass s z * R))) := by
+      _ ≤ (C + C) * (28 * (X + D) * (B * X ^ δ * (mass s z * R))) := by
         exact mul_le_mul hac (mul_le_mul_of_nonneg_right hl (by positivity))
           (by positivity) (by positivity)
       _ = _ := by ring
   by_cases hshort : H ≤ Real.sqrt T
-  · have hs' := h χ hS hq hN hs z hδ hδ₁ hB hd hH (show N * H ≤ X from
+  · have hs' := variable_of_steps h₁ χ hS hq hN hs z hδ hδ₁ hB hd hH (show N * H ≤ X from
       mul_le_mul_of_nonneg_left hshort hn.le) (fun _ => H) (fun u _ => ⟨le_rfl, by linarith⟩)
-    refine le_trans ?_ (hs'.trans (main H hH hshort C hC.le (by linarith)))
+    refine le_trans ?_ (hs'.trans (main H hH hshort C hC (by linarith)))
     exact le_of_eq (sum_congr rfl fun u _ => by rw [norm_mul, short_eq, norm_mul])
   · let R := T / H
     have hr : 0 < R := div_pos hT hH
@@ -89,10 +89,10 @@ theorem estimate (W : 𝓢(ℝ, ℂ)) {δ : ℝ} (hδ : 0 < δ) (hδ₁ : δ ≤
       unfold R
       rw [← mul_div_assoc]
       exact ⟨div_le_div_of_nonneg_right h₁ hH.le, div_le_div_of_nonneg_right h₂ hH.le⟩
-    have hs' := h' χ hS hq hN hs z hδ hδ₁ hB hd hr
+    have hs' := variable_of_steps h₂ χ hS hq hN hs z hδ hδ₁ hB hd hr
       (show N * R ≤ X from mul_le_mul_of_nonneg_left hle hn.le)
         (fun u => (q u : ℝ) / H) hsc
-    have hhi := hs'.trans (main R hr hle C' hC'.le (by linarith))
+    have hhi := hs'.trans (main R hr hle C hC (by linarith))
     refine le_trans ?_ ((mul_le_mul_of_nonneg_left hhi (show 0 ≤ H ^ 2 / T by positivity)).trans_eq ?_)
     · rw [mul_sum]
       refine sum_le_sum fun u hu => ?_
@@ -101,6 +101,26 @@ theorem estimate (W : 𝓢(ℝ, ℂ)) {δ : ℝ} (hδ : 0 < δ) (hδ₁ : δ ≤
       exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hdiv (sq_nonneg _)) (sq_nonneg _)
     · unfold R X
       field_simp
+      unfold C
+      ring
+
+/-- The paired second moment for a general family with a polynomial sieve
+and a common dyadic range of conductors. -/
+theorem estimate (W : 𝓢(ℝ, ℂ)) {δ : ℝ} (hδ : 0 < δ) (hδ₁ : δ ≤ 1) :
+    ∃ C : ℝ, 0 < C ∧ ∀ {κ : Type*} {F : Finset κ} {q : κ → ℕ} [∀ u, NeZero (q u)]
+      (χ : ∀ u, DC (q u)) {D T H N : ℝ} {s : Finset ℕ},
+      PolynomialSieve F (fun u n => χ u n) D →
+      (∀ u ∈ F, (χ u).IsPrimitive) → (∀ u ∈ F, q u ≠ 1) →
+      0 < T → (∀ u ∈ F, T ≤ (q u : ℝ) ∧ (q u : ℝ) ≤ 2 * T) →
+      0 < H → 1 ≤ N → Within s N → ∀ z : ℕ → ℂ,
+      ∑ u ∈ F, ‖poly s z (fun n => χ u n) * Ksum W H (χ u)‖ ^ 2 ≤
+        C * (N * Real.sqrt T) ^ δ * mass s z * H * (N * Real.sqrt T + D) := by
+  obtain ⟨B,hB,hd⟩ := divisor_bound hδ
+  obtain ⟨A,hA,h⟩ := two_steps (Smooth.conjugate W)
+  obtain ⟨A',hA',h'⟩ := two_steps (𝓕 W)
+  have hB₀ : 0 < B := by linarith
+  exact ⟨_,by positivity,estimate_of_steps (A := A+A') hB hd
+    (h.mono (by linarith)) (h'.mono (by linarith)) hδ hδ₁⟩
 
 end Paired
 

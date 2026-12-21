@@ -39,3 +39,5 @@ public import PrimeVariance.FirstMoment
 public import PrimeVariance.Bisection
 public import PrimeVariance.Vaughan
 public import PrimeVariance.PairedTests
+public import PrimeVariance.PrimitivePrefix
+public import PrimeVariance.SmoothPrefix

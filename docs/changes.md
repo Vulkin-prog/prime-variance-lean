@@ -489,3 +489,7 @@ Take $T=Z^3$, with $Y$ the shift length before multiplication by the outer divis
 * When $Z\le SR^2$, take $U=Y R^8$. Use the paired estimate on the shorter polynomial. The two corresponding bounds are $N\sqrt{Se}+D\le2DR^3$ and $(M+D)YR^8\le2Te$.
 
 The inequality for Type I in the second range uses $(YS)^3R^{18}\le T^2$, obtained by multiplying the cube of the second scale condition by $Y^3\le T$ and taking square roots. The remaining small values of $S$ admit a trivial estimate for the prime sum when $d\ge R^8$. The small-divisor case calls for the separate arithmetic estimate from §3.
+
+### Uniformity in the smooth weight
+
+The proof of Lemma 5.1 now exposes its constant. Suppose the positive and reflected differences of both $\overline W$ and $\widehat W$ satisfy the step bound with constant $A$, and $\tau(n)\le B n^\delta$ with $B\ge1$. Then the constant multiplying the mass, $H$, the subpower and the sieve factor in the paired estimate can be taken to be $224BA^2$. The same step bound for $\overline W$ gives $|K|\le 2A\sqrt q(1+\log q)$ by partial summation for primitive characters of conductor greater than one. The proof of the primitive prefix estimate uses the finite Fourier transform on $\mathbb Z/q\mathbb Z$.

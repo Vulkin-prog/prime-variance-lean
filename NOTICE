@@ -43,3 +43,7 @@ The proof of regularL_lower in PrimeVariance/ZetaBound.lean adapts the
 lower bound used in New.norm_logDeriv_regularL_le in the above project,
 AffineGRH/Lib/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean.
 It uses only the classical zero-free region near the one-line.
+
+The proof in PrimeVariance/PrimitivePrefix.lean adapts the elementary
+Pólya–Vinogradov argument from AffineGRH/Lib/Analytic/PolyaVinogradov.lean
+in the same project. It needs no zero-free region.
