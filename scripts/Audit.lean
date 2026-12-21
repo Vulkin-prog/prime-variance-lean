@@ -339,3 +339,7 @@ import PrimeResults
 #print axioms PrimeVariance.Vaughan.lifted
 #print axioms PrimeVariance.Vaughan.theorem_1_2
 #print axioms PrimeVariance.Vaughan.theorem_1_1
+#print axioms PrimeVariance.Sift.linear_lt
+#print axioms PrimeVariance.Sift.capacity_power
+#print axioms PrimeVariance.Sift.three_tests
+#print axioms PrimeVariance.Sift.split_values

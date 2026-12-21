@@ -523,3 +523,9 @@ $$M(I)\sum_{n\le DX}\Lambda(n) f(n/X)\overline{\Phi(n/X)},$$
 where $M(I)$ is the mass of the squarefree set $I$ and $1\le D\le2$. The error in the pairing averaged over a primitive parity family is at most $2X$, uniformly on all subsets of the band. Only after this step do we replace the sum over primes by the integral. The ordinary prime number theorem, in its qualitative form $\psi(x)/x\to 1$, suffices. For any $\eta>0$ the replacement costs at most $\eta X M(I)$ for large $X$. This is absorbed by adding $2\eta$ to the squared approximation error at the projection step. This argument gives both Theorems 1.1 and 1.2 without any estimate for zeros of Dirichlet $L$-functions off the one-line.
 
 This treatment also avoids any need for a quantitative prime number theorem in Theorem 12.1. The error over arbitrary subsets is taken before smoothing the band coefficients. The common prime signal is then replaced by its integral with a fixed loss in the plateau approximation. The original factor involving the factorial is preserved. Corollary 12.2 now follows the same direct route.
+
+### A sufficient criterion for a direct proof in §9
+
+For a finite family $A_i$, a bound $(\sum_i w_i |A_i|)^4\le B\sum_i w_i^4$ for nonnegative weights follows if $|A_i|^2=|P_i Q_i R_i|$ and the three second moments have product at most $B$. Two applications of Cauchy–Schwarz suffice. Theorem `Sift.split_values` gives the corresponding truncation estimates. If $B=KT^4We^3$, truncation at $L=KR^3TW/S^{3/2}$ leaves an absolute sum at most $Te\sqrt S/R$ above $L$ and a second moment at most $KR^2T^2We/S$ below or at $L$.
+
+The candidate $W=T^{\max(2v-1/2,4v-6/5)}$ satisfies the scale conditions in `Sift.Capacity`. Its exponent is strictly below $E(v)$ for $1/3<v<2/5$ and agrees at the two endpoints. These are finite reductions. Applying the moment criterion to the prime sums is a separate step.

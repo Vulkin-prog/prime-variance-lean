@@ -46,3 +46,4 @@ public import PrimeVariance.ConductorFamily
 public import PrimeVariance.ConductorTotal
 public import PrimeVariance.DirectMixed
 public import PrimeVariance.DirectLower
+public import PrimeVariance.FourthDual
