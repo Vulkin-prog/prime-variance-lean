@@ -796,3 +796,7 @@ applies to the normalised prime sum and the negative of the sum over zeros. Choo
 ## Size of the families in the proof of Corollary 12.2
 
 [Counting by parity](parity-count.md) computes the exact leading coefficient for a whole block with real endpoints. It gives the explicit error $10Q(1+\log(2Q))^2$ for every $Q\ge1$. The argument in the comparison proof already gives upper and lower bounds on the correct scale without evaluating the coefficient.
+
+## A matching lower bound for the cost in §6
+
+[The sharp test](sharp-moment.md) has a second moment with an explicit main term given by the overlap of the coprime slices. For a full band the difference between this term and the upper bound of Proposition 2.2, after dividing by the energy and by $X$, is at most $C+2\log\log X$. For arbitrary subsets a power saving holds relative to the formula with the intersections retained, in the form of an additive error $X^{-\lambda+\varepsilon}$ after dividing by $X$. This result addresses the norm of the test used in the proof. It makes no prediction of equality for the variance of primes.
