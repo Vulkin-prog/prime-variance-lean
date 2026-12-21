@@ -182,3 +182,19 @@ $$
 $$
 
 This is a finite reduction. It does not by itself estimate $R$.
+
+### Principal and small conductors in §§3, 7 and 11
+
+For $\ell=ust$, $u=(e,\ell)$ and conductor $sa$ with $a\mid e$, **Mixed.small_scalar** uses
+$1/t \le us/P_0$ before summing over $t$. The remaining sum of $(t,w)/t$ costs at most $K^2$ for $w=-kr\ne 0$. This proof works at an arbitrary origin of the shift interval. The principal conductor has $s=a=1$, so $u/e\le 1$ eliminates the dependence on the outer divisor in **Mixed.Block.principal**.
+
+### A consequence of Lemma 4.1
+
+For $\#T\le M$, with $T$ in an interval of length $M\ge 1$ and $|z_k|\le C$, **Mixed.Window.mean_abs** gives
+
+$$
+\sum_{\chi\bmod m}^{*}\left|\sum_{k\in T}z_k\overline{\chi(k)}\right|
+\le 6 C (m\sqrt M + \sqrt m\, M).
+$$
+
+The single-modulus large sieve costs $28M+4m$ in the second moment. This application allows all bounded shift weights including the Ramanujan factors.

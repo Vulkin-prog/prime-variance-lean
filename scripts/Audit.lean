@@ -46,3 +46,8 @@ import PrimeVariance
 #print axioms PrimeVariance.Mixed.shifts_error
 #print axioms PrimeVariance.Mixed.signal_bounds
 #print axioms PrimeVariance.Mixed.reduction
+#print axioms PrimeVariance.Mixed.expanded
+#print axioms PrimeVariance.Mixed.small_scalar
+#print axioms PrimeVariance.Mixed.Block.principal
+#print axioms PrimeVariance.Mixed.Block.small
+#print axioms PrimeVariance.Mixed.Window.mean_abs
