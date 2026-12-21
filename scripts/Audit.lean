@@ -14,3 +14,10 @@ import PrimeVariance
 #print axioms PrimeVariance.Smooth.poisson_character
 #print axioms PrimeVariance.Paired.variable_moment
 #print axioms PrimeVariance.lemma_5_1
+#print axioms PrimeVariance.ramanujan_eq_phase
+#print axioms PrimeVariance.Smooth.poisson_ramTwist
+#print axioms PrimeVariance.Smooth.ramTwist_parity
+#print axioms PrimeVariance.bandMass_slices
+#print axioms PrimeVariance.local_mass
+#print axioms PrimeVariance.test_slices_le
+#print axioms PrimeVariance.test_dual_norm

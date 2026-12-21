@@ -10,7 +10,7 @@ Numbering follows the [published v1](https://doi.org/10.5281/zenodo.25442185). A
 | Corollary 1.4 | Positive bound below the two-thirds threshold | Open |
 | Theorem 1.5 | Short interval variance | Open |
 | Proposition 2.1 | Mixed moment | Open |
-| Proposition 2.2 | Test function cost | Open |
+| Proposition 2.2 | Test function cost | Exact transform and splitting proved. Moment bound open |
 | Lemma 4.1 | Large sieve | Proved for the operator and its adjoint |
 | Lemma 5.1 | Paired moment | Proved for Schwartz weights and all positive lengths |
 | Lemma 6.1 | Character sums over reduced fractions | Proved, with an explicit finite strengthening |
@@ -50,3 +50,10 @@ All declarations below are in the namespace PrimeVariance. The positive integer 
 * [Schwartz.lean](../PrimeVariance/Schwartz.lean) and [Poisson.lean](../PrimeVariance/Poisson.lean) prove the scaled Poisson identity and its version for primitive characters, Smooth.poisson_character.
 * [Samples.lean](../PrimeVariance/Samples.lean) and [SmoothMoment.lean](../PrimeVariance/SmoothMoment.lean) give partial summation, the limit of the boundary term, and Paired.variable_moment.
 * [Paired.lean](../PrimeVariance/Paired.lean) proves lemma_5_1. It keeps the squared coefficient norm and quantifies the subpower loss.
+
+## Proposition 2.2
+
+* [Ramanujan.lean](../PrimeVariance/Ramanujan.lean) connects the divisor formula to the additive characters in the definition of the test.
+* [RamanujanTransform.lean](../PrimeVariance/RamanujanTransform.lean) proves Smooth.poisson_ramTwist. [ParityTransform.lean](../PrimeVariance/ParityTransform.lean) pairs the two frequency signs.
+* [Band.lean](../PrimeVariance/Band.lean) proves the exact partition of the squarefree support and the identity local_mass.
+* [Test.lean](../PrimeVariance/Test.lean) gives test_slices_le and test_dual_norm, the reduction of the cost to the second moment of the transformed test.

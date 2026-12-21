@@ -89,3 +89,24 @@ $$
 Apply Abel summation and weighted Cauchy with $w_j$. The resulting square is bounded by the weighted sum of the squares of the products of $D_N$ with the ordinary character prefixes, with weights $C_W^2 w_j/v_j^4$. For each prefix multiply out the polynomials. Grouping by products and applying Cauchy on the divisors bounds the squared coefficient norm by $jE\max_{n\le Nj}\tau(n)$. Lemma 4.1 now applies. With $X_0\ge NR$, use $j\le Rv_j$, $Nj+D\le (NR+D)v_j$ and $\tau(n)\ll_\delta X_0^\delta v_j$. Together these cost at most three powers of $v_j$. This argument works even for $R<1$.
 
 For $H\le\sqrt T$ conjugate the short sum and use $R=H$. Otherwise exact Poisson summation (**Smooth.poisson_character**) replaces the length by $sa/H$ and introduces a factor of squared absolute value $H^2/(sa)$. Take $R=T/H$ so that this factor times $R$ is at most $H$. This removes the dyadic separation of the dual weight and the truncation at a large power of $X$ in the proof of Lemma 5.1. It does not change the main power saving.
+
+## §6 · The cost of the test
+
+**Exact reduction proved in Lean.** Write each squarefree index uniquely as $\ell=ad$ with $a\mid q$ and $(d,q)=1$. On units modulo $q$ we have $c_{ad}(n)=\mu(a)c_d(n)$. Let $B_a$ denote the test restricted to the remaining indices $d$ with $ad\in I$, with coefficients $\mu(d)/\varphi(d)$. Then
+
+$$
+B=\sum_{a\mid q}\frac{\mu(a)^2}{\varphi(a)}B_a,
+\qquad
+|B|^2\le\frac{q}{\varphi(q)}
+\sum_{a\mid q}\frac{\mu(a)^2}{\varphi(a)}|B_a|^2.
+$$
+
+This applies Cauchy before estimating the mean. The factor is exact by **local_mass**. The test on every slice has the same transformation. For each denominator, expand the Ramanujan sum over divisors, apply Poisson to the multiples and invert the divisor sum to impose coprimality of the new numerator. Combining the positive and negative frequencies in one parity family gives **test_dual_norm**. For $Y=X/q$ we get
+
+$$
+|B_a|^2=XY\left|\sum_d\frac{\mu(d)}{\varphi(d)}
+\sum_{\substack{j>0\\(j,dq)=1}}
+G_\sigma(jY/d)\chi(d)\overline{\chi(j)}\right|^2.
+$$
+
+The intended cancellation of the first factor $q/\varphi(q)$ is with the coprimality density in the diagonal. The cost estimate requires further bounds on sampling and truncation.
