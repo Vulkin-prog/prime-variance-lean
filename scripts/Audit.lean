@@ -504,3 +504,13 @@ import PrimeResults
 #print axioms PrimeVariance.Height.short_lift
 #print axioms PrimeVariance.Height.hybrid_saving
 #print axioms PrimeVariance.Height.short_price
+#print axioms PrimeVariance.Height.Strip.per_edge
+#print axioms PrimeVariance.Height.Strip.per_factor
+#print axioms PrimeVariance.Height.Strip.large_band
+#print axioms PrimeVariance.Height.Strip.small_cost
+#print axioms PrimeVariance.Height.Strip.dyadic_bound
+#print axioms PrimeVariance.Height.Strip.principal_bound
+#print axioms PrimeVariance.Height.Strip.combined
+#print axioms PrimeVariance.Height.Strip.expansion
+#print axioms PrimeVariance.Height.StripStage.finite
+#print axioms PrimeVariance.Height.finite_strip_cost

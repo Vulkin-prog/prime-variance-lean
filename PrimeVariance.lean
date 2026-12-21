@@ -70,3 +70,4 @@ public import PrimeVariance.WindowHeathBrown
 public import PrimeVariance.IntervalModes
 public import PrimeVariance.DirectHybrid
 public import PrimeVariance.BandSavings
+public import PrimeVariance.StripStage

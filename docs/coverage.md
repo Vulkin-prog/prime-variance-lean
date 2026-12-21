@@ -164,3 +164,4 @@ The primary proof of Theorems 1.1 and 1.2 now follows §§3–5. It is independe
 ## The displaced interval in Section 11
 
 * [GridVariation.lean](../PrimeVariance/GridVariation.lean) and [ShortEdges.lean](../PrimeVariance/ShortEdges.lean) bound the cumulative variation for arbitrary displacements. [ShortFibre.lean](../PrimeVariance/ShortFibre.lean) exchanges prefixes with the character sum and [ShortPair.lean](../PrimeVariance/ShortPair.lean) applies the hybrid bound. [BandSavings.lean](../PrimeVariance/BandSavings.lean) keeps track of both cutoffs.
+* [StripTotal.lean](../PrimeVariance/StripTotal.lean) adds the principal term and all conductor bands. [StripStage.lean](../PrimeVariance/StripStage.lean) restores divisibility restrictions, diagonal and parity. The estimate applies to general supported coefficients.
