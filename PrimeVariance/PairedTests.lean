@@ -107,12 +107,12 @@ theorem choose (h : Scales T Z Y S E Δ R) (hl : R^2 ≤ S) :
     have ht := Real.sq_sqrt (mul_nonneg h.spos.le h.epos.le)
     unfold pointBound
     linarith only [he,congrArg (fun x : ℝ => 4*K^4*Z*space S E*x) ht]
-  · refine ⟨Y*R^8,h.yone,h.room,test.long h hs,?_⟩
+  · refine ⟨Y*R^8,h.yone,h.room hs,test.long h hs,?_⟩
     refine (mul_le_mul_of_nonneg_left (test.paired_sum h)
       (show 0 ≤ Y*R^8*pointBound K S E by positivity)).trans ?_
     calc
       _ = 4*K^3*((Y*R^8)*√(S*E) * (space S E * √(Y*Δ))) := by unfold pointBound; ring
-      _ ≤ _ := mul_le_mul (by gcongr; norm_num) h.long_linear (by
+      _ ≤ _ := mul_le_mul (by gcongr; norm_num) (h.long_linear hs) (by
         have := h.capacity; have := zero_lt_one.trans_le h.capacity; positivity) (by positivity)
 
 end Tests

@@ -37,7 +37,6 @@ structure Scales (T Z Y S E Δ R : ℝ) : Prop where
   fixed : 1 ≤ E
   divides : E ≤ Δ
   lower : 1 ≤ S
-  room : Y*R^8 ≤ Z
   endpoint : Y*S^2*R^12 ≤ T
 
 def target (T S E Δ R : ℝ) := T*S*Δ*E/R
@@ -56,10 +55,29 @@ theorem spos : 0 < S := zero_lt_one.trans_le h.lower
 theorem done : 1 ≤ Δ := h.fixed.trans h.divides
 theorem dpos : 0 < Δ := zero_lt_one.trans_le h.done
 theorem yone : 1 ≤ Y*R^8 := one_le_mul_of_one_le_of_one_le h.shift (one_le_pow₀ h.unit)
-theorem zone : 1 ≤ Z := h.yone.trans h.room
+theorem zone : 1 ≤ Z := by
+  have ht := (one_le_mul_of_one_le_of_one_le
+    (one_le_mul_of_one_le_of_one_le h.shift (one_le_pow₀ (n := 2) h.lower))
+    (one_le_pow₀ h.unit)).trans h.endpoint
+  apply (Odd.strictMono_pow (by decide : Odd 3)).le_iff_le.mp
+  rw [h.cube,one_pow]
+  exact ht
 theorem zpos : 0 < Z := zero_lt_one.trans_le h.zone
 theorem tone : 1 ≤ T := h.cube ▸ one_le_pow₀ h.zone
 theorem tpos : 0 < T := zero_lt_one.trans_le h.tone
+/-- The extra constraint on Y is needed only in the paired range,
+where it follows from the endpoint inequality. -/
+theorem room (hs : Z ≤ S*R^2) : Y*R^8 ≤ Z := by
+  have := h.zpos
+  have := h.rpos
+  have := h.ypos
+  apply (mul_le_mul_iff_left₀ (show 0 < Z^2 by positivity)).mp
+  calc
+    _ ≤ Y*R^8*(S*R^2)^2 := by gcongr
+    _ = Y*S^2*R^12 := by ring
+    _ ≤ T := h.endpoint
+    _ = Z*Z^2 := by rw [← h.cube]; ring
+
 theorem height (hu : 0 < U) (hz : U ≤ Z) : Z^2 ≤ T/U := by
   rw [le_div_iff₀ hu]
   exact (mul_le_mul_of_nonneg_left hz (sq_nonneg _)).trans_eq (by rw [← h.cube]; ring)

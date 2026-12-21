@@ -42,8 +42,6 @@ structure Setting (T X Z Y K R P₀ P A Δ : ℝ) (r N : ℕ) (I : Finset ℕ)
   cube : Z^3 = T
   unit : 1 ≤ R
   shift : 1 ≤ Y
-  room : Y*R^8 ≤ Z
-  endpoint : Y*P^2*R^12 ≤ T
   gap : Y*R^16 ≤ P₀
   ppos : 0 ≤ P
   upper : P ≤ T
@@ -77,15 +75,12 @@ omit bl in
 theorem p₀pos : 0 < P₀ := lt_of_lt_of_le (mul_pos h.ypos (pow_pos h.rpos 16)) h.gap
 
 omit bl in
-theorem scales (he : 0 < e) (hed : (e:ℝ) ≤ Δ) (hl : 1 ≤ S) (hu : S ≤ P) :
-    Scales T Z Y S e Δ R := by
-  refine ⟨h.cube,h.unit,h.shift,by exact_mod_cast he,hed,hl,h.room,?_⟩
-  have := h.ypos
-  have := h.rpos
-  have : 0 ≤ S := zero_le_one.trans hl
-  exact le_trans (by gcongr) h.endpoint
+theorem scales (he : 0 < e) (hed : (e:ℝ) ≤ Δ) (hl : 1 ≤ S)
+    (hend : Y*S^2*R^12 ≤ T) : Scales T Z Y S e Δ R :=
+  ⟨h.cube,h.unit,h.shift,by exact_mod_cast he,hed,hl,hend⟩
 
 theorem single_edge (hd : (e:ℝ) ≤ Δ) (hs : Band s S a e) (hu : S ≤ P)
+    (hend : Y*S^2*R^12 ≤ T)
     (ht : t₀ ∈ initial P) (ht' : Squarefree t₀) (hi : ∀ i ∈ s, u₀*(i*t₀) ∈ I)
     (hz : R^2 ≤ S ∨ R^8 ≤ Δ) (hj : j ∈ Icc 1 N₀)
     (hx : 0 < x) (hw : Profile W (A*x)) (hc : Compact W) :
@@ -93,7 +88,7 @@ theorem single_edge (hd : (e:ℝ) ≤ Δ) (hs : Band s S a e) (hu : S ≤ P)
   have he := bl.epos
   have ha := bl.apos
   have hK := h.control.pos
-  have hsc := h.scales he hd hs.lower hu
+  have hsc := h.scales he hd hs.lower hend
   have hS := hsc.spos
   have hR := hsc.rpos
   have hΔ := hsc.dpos
@@ -134,6 +129,7 @@ variable (h : Setting T X Z Y K R P₀ P A Δ r N₀ I b f Φ)
 include h bl
 
 theorem single_factor (hd : (e:ℝ) ≤ Δ) (hs : Band s S a e) (hu : S ≤ P)
+    (hend : Y*S^2*R^12 ≤ T)
     (ht : t₀ ∈ initial P) (hi : ∀ i ∈ s, u₀*(i*t₀) ∈ I)
     (hz : R^2 ≤ S ∨ R^8 ≤ Δ) (c : Sign) :
     ‖∑ i ∈ s, amount r e u₀ a X N₀ f b Φ c i t₀‖ ≤ (1/t₀) * (4*K^22*T*Δ/R) := by
@@ -155,12 +151,13 @@ theorem single_factor (hd : (e:ℝ) ≤ Δ) (hs : Band s S a e) (hu : S ≤ P)
       exact cost_term _ _ _ _ _ _ _ _ _ _
     _ ≤ ∑ j ∈ Icc 1 N₀, w j * (1/t₀) * (K^21*T*Δ/R) := by
       rw [sum_comm]
-      exact sum_le_sum fun j hj => h.single_edge bl hd hs hu ht ht' hi hz hj (hw j hj)
+      exact sum_le_sum fun j hj => h.single_edge bl hd hs hu hend ht ht' hi hz hj (hw j hj)
         (hp j hj) (compact_edge h.cutoff h.xpos h.length hj)
     _ ≤ 4*K * (1/t₀) * (K^21*T*Δ/R) := by rw [← sum_mul,← sum_mul]; gcongr
     _ = _ := by ring
 
 theorem large_band (hd : (e:ℝ) ≤ Δ) (hs : Band s S a e) (hu : S ≤ P)
+    (hend : Y*S^2*R^12 ≤ T)
     (hz : R^2 ≤ S ∨ R^8 ≤ Δ) (c : Sign) :
     ‖∑ i ∈ s, ∑ t ∈ partners (slice I e u₀) P i,
       amount r e u₀ a X N₀ f b Φ c i t‖ ≤ 4*K^23*T*Δ/R := by
@@ -181,7 +178,7 @@ theorem large_band (hd : (e:ℝ) ≤ Δ) (hs : Band s S a e) (hu : S ≤ P)
       have hv : Band (U t) S a e := ⟨hs.lower,hs.divides,
         fun i hi => hs.bounds i (mem_filter.mp hi).1,
         fun i hi => hs.conductor i (mem_filter.mp hi).1⟩
-      exact h.single_factor bl hd hv hu ht
+      exact h.single_factor bl hd hv hu hend ht
         (fun i hi => ((mem_slice bl.upos).mp (mem_filter.mp hi).2).2) hz c
     _ ≤ K*(4*K^22*T*Δ/R) := by
       rw [← sum_mul]

@@ -397,3 +397,4 @@ import PrimeResults
 #print axioms PrimeVariance.Sift.bounds_sixteen
 #print axioms PrimeVariance.Sift.prime_moment_finite
 #print axioms PrimeVariance.Sift.prime_moment
+#print axioms PrimeVariance.Vaughan.Scales.room

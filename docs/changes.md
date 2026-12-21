@@ -593,3 +593,11 @@ $$
 \qquad (n\le T).
 $$
 Indeed $(1-M\mathbf{1})^3\Lambda$ is supported above $V^3$. The symbol $1$ in the difference denotes the convolution identity and $\mathbf{1}$ is the constant arithmetic function. Each remaining term has at most six factors. Split each into dyadic pieces, discarding products whose lower endpoints already exceed $T$. A piece above $V$ comes from a smooth factor, so the interval estimate applies. In all other cases regroup as above. Summing the pieces gives the fourth-dual estimate with $K^{252}$ in place of the factor $T^\epsilon$. Take $K=T^{\epsilon/252}$, which eventually covers the divisor and logarithmic costs. This proof uses neither zero-density estimates nor half-plane nonvanishing. The application to exceptional moduli requires an additional argument.
+
+### Localizing the geometric restriction
+
+In the direct proof of Proposition 2.1 the inequality $YR^8\le Z$ was previously supplied up front, with $Z^3=T$. It is only needed when $Z\le SR^2$. There it follows from
+$$
+YR^8 Z^2\le YS^2R^{12}\le T.
+$$
+The estimate for one conductor band now requires the endpoint inequality at $S$ alone. The bound for the sum over all bands still follows by imposing it at $P$.

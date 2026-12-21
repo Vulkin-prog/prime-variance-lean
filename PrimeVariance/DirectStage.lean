@@ -145,7 +145,7 @@ theorem setting (g : Gap q X X H P₀ P) (hr : 1 ≤ R) (hu : R^16 ≤ H)
   have hx := g.Xpos
   have hy := g.Yge
   exact ⟨h.control,h.allowance,rfl,Real.rpow_inv_natCast_pow (by positivity)
-    (by decide : 3 ≠ (0:ℕ)),hr,hy,room_of_gap g hr hu,endpoint_of_gap g hr hu,
+    (by decide : 3 ≠ (0:ℕ)),hr,hy,
     (mul_le_mul_of_nonneg_left hu (zero_le_one.trans hy)).trans g.low,zero_le_one.trans g.Pge,
     g.upper,hi,by exact_mod_cast Nat.div_pos (Nat.le_of_dvd g.pos (Nat.dvd_of_mem_divisors hd)) (Nat.pos_of_mem_divisors hd),quotient_area g hd,
     precise_box h.one (Nat.pos_of_mem_divisors hd),h.indices,
@@ -185,7 +185,7 @@ theorem Stage.finite (h : Stage X A K D F₀ Φ) (g : Gap q X X H P₀ P) (hr : 
     have hd' := Nat.pos_of_mem_divisors he
     have hde := Nat.div_pos (Nat.le_of_dvd g.pos (Nat.dvd_of_mem_divisors hd))
       (Nat.pos_of_mem_divisors hd)
-    exact (h.setting g hr hu hi hd).expansion hd' (heX.trans (by linarith))
+    exact (h.setting g hr hu hi hd).expansion (endpoint_of_gap g hr hu) hd' (heX.trans (by linarith))
       (Nat.cast_le.mpr (Nat.le_of_dvd hde (Nat.dvd_of_mem_divisors he))) c
 
 theorem finite_cost (g : Gap q X X H P₀ P) (hr : 1 ≤ R) (hu : R^16 ≤ H)

@@ -71,14 +71,15 @@ theorem small_cost (hc : 0 ≤ C) (hcu : C ≤ 4*R^12) :
     _ = 32*K^9*T*Δ/R := by field_simp; ring
     _ ≤ _ := by gcongr
 
-theorem dyadic_bound (hd : (e:ℝ) ≤ Δ) (hs : Band s S a e) (hu : S ≤ P) (c : Sign) :
+theorem dyadic_bound (hd : (e:ℝ) ≤ Δ) (hs : Band s S a e) (hu : S ≤ P)
+    (hend : Y*S^2*R^12 ≤ T) (c : Sign) :
     ‖subtotal r e u₀ a X P N₀ I f b Φ c s‖ ≤ 32*K^23*T*Δ/R := by
   by_cases hz : R^2 ≤ S ∨ R^8 ≤ Δ
   · have := h.control.pos
     have := h.control.scale
     have := h.dpos
     have := h.rpos
-    exact (h.large_band bl hd hs hu hz c).trans (by gcongr; norm_num)
+    exact (h.large_band bl hd hs hu hend hz c).trans (by gcongr; norm_num)
   push Not at hz
   have hS := zero_le_one.trans hs.lower
   have he := hd.trans hz.2.le
@@ -124,7 +125,7 @@ variable (h : Setting T X Z Y K R P₀ P A Δ r N₀ I b f Φ)
     (bl : Block T K P₀ P r e u₀ a (shiftsBox (4*(X/r))) (translate Φ 0 X) I b)
 include h bl
 
-theorem combined (hd : (e:ℝ) ≤ Δ) (c : Sign) :
+theorem combined (hend : Y*P^2*R^12 ≤ T) (hd : (e:ℝ) ≤ Δ) (c : Sign) :
     ‖subtotal r e u₀ a X P N₀ I f b Φ c (initial P)‖ ≤ 32*K^25*T*Δ/R := by
   let F := (initial P).filter fun i => ¬ i*a = 1
   let G := fun i => ∑ t ∈ partners (slice I e u₀) P i, amount r e u₀ a X N₀ f b Φ c i t
@@ -144,7 +145,9 @@ theorem combined (hd : (e:ℝ) ≤ Δ) (c : Sign) :
     have hs : Band (dyad F j) (2^j) a e := ⟨one_le_pow₀ (by norm_num),
       Nat.dvd_of_mem_divisors bl.factor_mem,fun i hh => (hi i hh).2,
       fun i hh => (mem_filter.mp (mem_filter.mp hh).1).2⟩
-    exact h.dyadic_bound bl hd hs hu c
+    have := h.ypos
+    have := h.rpos
+    exact h.dyadic_bound bl hd hs hu ((by gcongr : Y*(2^j)^2*R^12 ≤ Y*P^2*R^12).trans hend) c
   have he : ∑ i ∈ F, G i = ∑ j ∈ Finset.range (depth T), ∑ i ∈ dyad F j, G i :=
     (sum_fiberwise_of_maps_to (fun i hi => depth_index ht hi) _).symm
   have hu : ‖∑ i ∈ F, G i‖ ≤ (depth T:ℝ)*C := by
@@ -162,7 +165,7 @@ theorem combined (hd : (e:ℝ) ≤ Δ) (c : Sign) :
   ring
 
 omit bl in
-theorem expansion (he : 0 < e) (heT : (e:ℝ) ≤ T) (hd : (e:ℝ) ≤ Δ) (c : Sign) :
+theorem expansion (hend : Y*P^2*R^12 ≤ T) (he : 0 < e) (heT : (e:ℝ) ≤ T) (hd : (e:ℝ) ≤ Δ) (c : Sign) :
     ‖expandCells r e (shiftsBox (4*(X/r))) c (Icc 1 N₀) (mangoldtWeight f) (translate Φ 0 X) I b‖ ≤
       Δ * (32*K^27*T/R) := by
   have hK := h.control.pos
@@ -178,7 +181,7 @@ theorem expansion (he : 0 < e) (heT : (e:ℝ) ≤ T) (hd : (e:ℝ) ≤ Δ) (c : 
   · refine (norm_sum_le _ _).trans (sum_le_sum fun u hu =>
       (norm_sum_le _ _).trans (sum_le_sum fun a ha => ?_))
     exact h.combined (u₀ := u) (a := a)
-      ⟨h.control,h.support,h.p₀pos,h.upper,heT,hu,ha,h.range,h.smooth⟩ hd c
+      ⟨h.control,h.support,h.p₀pos,h.upper,heT,hu,ha,h.range,h.smooth⟩ hend hd c
   · rw [sum_const,sum_const,nsmul_eq_mul,nsmul_eq_mul,← mul_assoc]
     exact (mul_le_mul_of_nonneg_right (mul_le_mul hloc heu (by positivity) hK.le)
       (by positivity)).trans_eq (by ring)

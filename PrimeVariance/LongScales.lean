@@ -32,19 +32,19 @@ namespace Scales
 variable (h : Scales T Z Y S E Δ R)
 include h
 
-theorem cube_shift : Y^3 ≤ T := by
-  have he : Y ≤ Z := (le_mul_of_one_le_right h.ypos.le (one_le_pow₀ h.unit)).trans h.room
+theorem cube_shift (hs : Z ≤ S*R^2) : Y^3 ≤ T := by
+  have he : Y ≤ Z := (le_mul_of_one_le_right h.ypos.le (one_le_pow₀ h.unit)).trans (h.room hs)
   exact (pow_le_pow_left₀ h.ypos.le he 3).trans_eq h.cube
 
-theorem length_cube : (Y*S)^3*R^18 ≤ T^2 := by
+theorem length_cube (hs : Z ≤ S*R^2) : (Y*S)^3*R^18 ≤ T^2 := by
   have hy := h.ypos
   have hr := h.rpos
   apply le_of_sq_le_sq _ (sq_nonneg _)
   exact le_trans (b := (Y*S^2*R^12)^3*Y^3) (le_of_eq (by ring))
-    ((mul_le_mul (pow_le_pow_left₀ (by positivity) h.endpoint 3) h.cube_shift
+    ((mul_le_mul (pow_le_pow_left₀ (by positivity) h.endpoint 3) (h.cube_shift hs)
       (by positivity) (pow_nonneg h.tpos.le _)).trans_eq (by ring))
 
-theorem long_linear :
+theorem long_linear (hs : Z ≤ S*R^2) :
     (Y*R^8)*√(S*E) * (space S E * √(Y*Δ)) ≤ target T S E Δ R := by
   have hr := h.rpos
   have hd := h.dpos
@@ -59,7 +59,7 @@ theorem long_linear :
     Real.sq_sqrt (by positivity)]
   calc
     _ = (Y*S)^3*R^18 * S^2*Δ*E^2*E := by unfold space; ring
-    _ ≤ T^2 * S^2*Δ*E^2*Δ := by have := h.length_cube; have := h.divides; gcongr
+    _ ≤ T^2 * S^2*Δ*E^2*Δ := by have := h.length_cube hs; have := h.divides; gcongr
     _ = _ := by ring
 
 theorem long_sieve (hs : Z ≤ S*R^2) (hn : 1 ≤ N) (hm : N ≤ M) (hp : M*N ≤ T) :
