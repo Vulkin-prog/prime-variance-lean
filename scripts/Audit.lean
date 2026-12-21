@@ -190,3 +190,10 @@ import PrimeResults
 #print axioms PrimeVariance.Gaussian.inverse_shape_expansion
 #print axioms PrimeVariance.Gaussian.good_bound
 #print axioms PrimeVariance.Gaussian.good_summable
+#print axioms PrimeVariance.Gaussian.PairBound.prod
+#print axioms PrimeVariance.Gaussian.inverse_variation
+#print axioms PrimeVariance.Gaussian.chart_control
+#print axioms PrimeVariance.Gaussian.bad_bound
+#print axioms PrimeVariance.Gaussian.edge_identity
+#print axioms PrimeVariance.Gaussian.matched_bound
+#print axioms PrimeVariance.Gaussian.matched_limit

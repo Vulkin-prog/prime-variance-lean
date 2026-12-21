@@ -387,3 +387,11 @@ $$
  \bar z b-za,\qquad (\bar z b)^2 .
 $$
 The correction to the coefficient of $za$ is included in the error. After averaging, the quadratic contribution from the product is exactly the negative of that from the inverse zeta factors. This proves an explicit summable bound $C_k p^{-3/2}$ for the normalized error uniformly in the truncation and the frequencies. It suffices to control the third-order remainder without computing the average of all cubic terms.
+
+### Uniformity at each fixed prime
+
+The limiting local expression at the matched pair has the form
+$$
+ \frac p{p-1}\frac{1-u}{1-\bar u},\qquad |u|^2=1/p
+$$
+away from the modulus. Its squared modulus is exactly $(p/(p-1))^2$. The same squared modulus occurs at the primes dividing $q$. The inverse zeta quotient cancels this common value after the off-diagonal factors cancel. The finite estimate in Gaussian.matched_bound allows any sequence of moduli and root orders. Its additional term $(3/4)^{n+1}$ comes from the truncation of the geometric series. At primes dividing $q$ the sharper Gaussian.bad_bound has a factor $1/p$ and no truncation error.
