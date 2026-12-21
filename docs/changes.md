@@ -327,3 +327,13 @@ For a nonprincipal primitive character modulo $m$, remove complete periods from 
 For the smooth weight apply finite partial summation successively in the prime variable, in $r$ and in $k$. The mixed differences of $W(\pm kr/X)$ are controlled by two bounded derivatives when $RH\le8X$. The first partial summation uses one additional derivative and the variation of $f$. This separates the variables without a three-dimensional Fourier integral. Lemma 4.1 in the adjoint direction applies to the whole set of $s$ at once. The remaining conductor sum costs $\sum_{s\le P}1/s$.
 
 With a prime prefix bound $B$ and a common arithmetic and smoothness bound $K$, Mixed.Exc.Data.squared gives the explicit estimate $96\,000\,000 K^{19}B^2 H(R+P^2)$ for the sum of squares in $r\le R$ of the nonprincipal remainder at each fixed $e$. Mixed.Exc.Data.remove_principal controls the other part pointwise.
+
+### A smaller exceptional set in Proposition 8.1
+
+With the prime estimate from the nonvanishing proof, put $K=X^\kappa$ where $\kappa=\min(\theta/16,\nu/40)$. For the fixed test coefficients the two signs and the entire range $Q\le q\le X$ use a single set of size at most
+$$
+ X^\nu(1+P^2/Q).
+$$
+The normalized discrepancy outside this set is at most $X^{1-\kappa}$. In the finite proof the second moment above applies with $R=2Q/d$, $H=4Xd/Q$ and $B=2\sqrt X K$. Remove large values above $dX/K^4$ and sum over divisors and signs. The final union over powers of two costs at most $K^2$.
+
+Since $P\le Q$ and $X\le PQ$, the scale $1+P^2/Q$ is at most $2P$ and also at most $1+P^3/X$. For $P\le X^v$ in the range of (1.8), $0\le 3v-1<\frac32v+\tau-1$. Thus the second estimate of Proposition 8.1 follows without the density argument in §9. The alternative route uses more information on twisted prime sums than the original proof. The code deriving both published estimates is independent of the details of the nonvanishing proof.

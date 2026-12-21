@@ -132,3 +132,10 @@ import PrimeResults
 #print axioms PrimeVariance.proposition_2_1
 #print axioms PrimeVariance.short_mixed
 #print axioms PrimeVariance.lemma_10_1
+#print axioms PrimeVariance.Mixed.Exc.finite_exceptional
+#print axioms PrimeVariance.Mixed.Exc.finite_tail
+#print axioms PrimeVariance.Mixed.Exc.unique_tau
+#print axioms PrimeVariance.Mixed.Exc.Scales.count_power
+#print axioms PrimeVariance.Mixed.Exc.Scales.count
+#print axioms PrimeVariance.Mixed.Exc.raw
+#print axioms PrimeVariance.proposition_8_1

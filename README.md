@@ -17,6 +17,8 @@ For a faster build of the arithmetic arguments alone, run **lake build PrimeVari
 
 ## Results
 
+**[Proposition 8.1](PrimeVariance/ExceptionalMixed.lean) is proved.** Both counts follow from the bound $X^\nu(1+P^2/Q)$, with the same exceptional set for both parities throughout $Q\le q\le X$.
+
 [PrimeResults.lean](PrimeResults.lean) discharges the analytic hypothesis using **New.grh**. The resulting theorems have no assumption of Dirichlet GRH or any other unproved prime estimate. The proof of the mixed moment differs from the original argument in the article. The estimates and the deduction from nonvanishing are available separately in the smaller libraries.
 
 **[Theorem 1.1](PrimeVariance/Individual.lean), [Theorem 1.2](PrimeVariance/Conductor.lean), Proposition 2.1 and Lemma 10.1 are proved.** [The mixed estimate](PrimeVariance/MixedMoment.lean) gives a saving of any power below the slack in the band. [PrimeBridge.lean](PrimeBridge.lean) gives a separate route from Dirichlet nonvanishing to uniform prime estimates. [Hybrid.lean](PrimeVariance/Hybrid.lean) uses them to obtain the first term alone in Lemma 10.1.

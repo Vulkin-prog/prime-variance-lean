@@ -58,5 +58,10 @@ theorem lemma_10_1 (hf : BoundedVariationOn f (Set.Icc 0 1)) (hδ : 0 < δ) :
         16 * radius f 1 * X^δ * (S^2*a * Real.sqrt X) :=
   uniform_prime_twists.hybrid hf hδ
 
+/-- Both counts of Proposition 8.1 on the longer interval Q ≤ q ≤ X. -/
+theorem proposition_8_1 (hf : BoundedVariationOn f (Set.Icc 0 2)) (hΦ : Cutoff Φ 2)
+    {θ ν : ℝ} (ht : 0 < θ) (hn : 0 < ν) : Exc.ExceptionalMixed f Φ θ ν :=
+  Exc.mixed uniform_prime_twists hf hΦ ht hn
+
 end
 end PrimeVariance

@@ -14,7 +14,7 @@ Numbering follows the [published v1](https://doi.org/10.5281/zenodo.25442185). A
 | Lemma 4.1 | Large sieve | Proved for the operator and its adjoint |
 | Lemma 5.1 | Paired moment | Proved for Schwartz weights and all positive lengths |
 | Lemma 6.1 | Character sums over reduced fractions | Proved, with an explicit finite strengthening |
-| Proposition 8.1 | Exceptional set estimate | Finite second moment proved, count open |
+| Proposition 8.1 | Exceptional set estimate | Both counts proved via New.grh, with a smaller bound |
 | Lemma 10.1 | Hybrid short moment | Stronger inequality proved via New.grh |
 | Theorem 12.1 | Fractional moments | Open |
 | Corollary 12.2 | First moments | Open |
@@ -108,3 +108,5 @@ All declarations below are in the namespace PrimeVariance. The positive integer 
 
 * [Periods.lean](../PrimeVariance/Periods.lean) and [Adjoint.lean](../PrimeVariance/Adjoint.lean) prove the character estimates. [Regular.lean](../PrimeVariance/Regular.lean), [Columns.lean](../PrimeVariance/Columns.lean), [Sweep.lean](../PrimeVariance/Sweep.lean) and [Sections.lean](../PrimeVariance/Sections.lean) separate the weights.
 * [LocalWeights.lean](../PrimeVariance/LocalWeights.lean) proves the factorisation Mixed.Exc.term_packet. [Remainder.lean](../PrimeVariance/Remainder.lean) proves Mixed.Exc.Data.squared and Mixed.Exc.Data.remove_principal with the prefix estimate explicit.
+* [ExceptionalCount.lean](../PrimeVariance/ExceptionalCount.lean), [ExceptionalError.lean](../PrimeVariance/ExceptionalError.lean) and [ExceptionalTail.lean](../PrimeVariance/ExceptionalTail.lean) remove the exceptional moduli for the two signs at once. The result Mixed.Exc.finite_tail is uniform on the full tail.
+* [ExceptionalRange.lean](../PrimeVariance/ExceptionalRange.lean) checks both the uniqueness of the solution of (1.8) and the exponent comparison. [ExceptionalMixed.lean](../PrimeVariance/ExceptionalMixed.lean) proves the estimate under UniformTwists. The closed result is **PrimeVariance.proposition_8_1** in [PrimeResults.lean](../PrimeResults.lean).
