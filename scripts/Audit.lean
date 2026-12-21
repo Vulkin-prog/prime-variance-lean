@@ -469,3 +469,12 @@ import PrimeResults
 #print axioms PrimeVariance.Height.AtHeight.smooth
 #print axioms PrimeVariance.Height.four_norms
 #print axioms PrimeVariance.Height.AtHeight.box
+#print axioms PrimeVariance.Height.slice_sum
+#print axioms PrimeVariance.Height.partition_profile
+#print axioms PrimeVariance.Height.PartitionBounds.ones_expansion
+#print axioms PrimeVariance.Height.PartitionBounds.log_expansion
+#print axioms PrimeVariance.Height.PartitionBounds.mobius_expansion
+#print axioms PrimeVariance.Height.expand_list
+#print axioms PrimeVariance.Height.heath_brown_five
+#print axioms PrimeVariance.Height.remainder_zero
+#print axioms PrimeVariance.Height.expand_vonMangoldt

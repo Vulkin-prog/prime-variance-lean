@@ -686,3 +686,9 @@ $$
 K^{144}\left(U\sqrt{H^5}+2\sqrt U\,H^4+H^5\right)
 $$
 for the sum of absolute values over the whole frequency window and the character family. This estimate concerns complete products before restricting the product to the short interval.
+
+### Realizing the fivefold decomposition
+
+The identity [Height.heath_brown_five](../PrimeVariance/WindowHeathBrown.lean) is exact in the ring of arithmetic functions. The remainder $(\mu_{>H}*1)^{*5}*\Lambda$ vanishes for $n\le H^5$ including the endpoint. The absolute binomial coefficients in the retained terms sum to $31$.
+
+The truncated Möbius variables use disjoint dyadic intervals. For the other variables choose a smooth step $\Psi$ equal to one up to $2/3$ and zero from $8/9$ onwards. The difference $W(x)=\Psi(x/2)-\Psi(x)$ has support in $[2/3,16/9]$. The sum of $W(n/2^i)$ telescopes to one, starting at $i=0$ and ending with the first scale above $H^5$. For logarithmic terms use the two fixed weights $W(x)\log x$ and $W(x)$ with scalar multipliers $1$ and $\log(2^i)$. In particular the fourth moment never requires a varying support or a sharp cutoff of a smooth factor. See [WindowDecomposition.lean](../PrimeVariance/WindowDecomposition.lean) and [WindowExpansion.lean](../PrimeVariance/WindowExpansion.lean).
