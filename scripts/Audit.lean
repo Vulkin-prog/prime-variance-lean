@@ -486,3 +486,12 @@ import PrimeResults
 #print axioms PrimeVariance.Height.Prefix.fejer
 #print axioms PrimeVariance.Height.windowed_error
 #print axioms PrimeVariance.Height.octave_estimate
+#print axioms PrimeVariance.Height.cost_scale
+#print axioms PrimeVariance.Height.HybridData.octave_sum
+#print axioms PrimeVariance.Height.HybridData.row_error
+#print axioms PrimeVariance.Height.HybridData.prefix_prime
+#print axioms PrimeVariance.Height.abel_family
+#print axioms PrimeVariance.Height.HybridData.weighted
+#print axioms PrimeVariance.Height.window_eventually
+#print axioms PrimeVariance.Height.uniform_band
+#print axioms PrimeVariance.Height.lemma_10_1

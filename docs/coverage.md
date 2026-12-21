@@ -6,16 +6,16 @@ Numbering follows the [published v1](https://doi.org/10.5281/zenodo.25442185). A
 | --- | --- | --- |
 | Theorem 1.1 | Lower bound at one modulus | Both centres proved directly |
 | Theorem 1.2 | Primitive characters of either parity | Lower bound proved directly |
-| Theorem 1.3 | Exceptional moduli | Both conclusions proved via New.grh with fewer exceptions |
-| Corollary 1.4 | Positive bound below the two-thirds threshold | Stronger count proved via New.grh |
+| Theorem 1.3 | Exceptional moduli | Both conclusions proved directly, with an improved count |
+| Corollary 1.4 | Positive bound below the two-thirds threshold | Proved directly, with a stronger count also via New.grh |
 | Theorem 1.5 | Short interval variance | Both conclusions and an extension proved via New.grh |
 | Proposition 2.1 | Mixed moment | Proved directly and with a stronger exponent via New.grh |
 | Proposition 2.2 | Test function cost | Proved with power saving and arbitrary squarefree subsets |
 | Lemma 4.1 | Large sieve | Proved for the operator and its adjoint |
 | Lemma 5.1 | Paired moment | Proved for Schwartz weights and all positive lengths |
 | Lemma 6.1 | Character sums over reduced fractions | Proved, with an explicit finite strengthening |
-| Proposition 8.1 | Exceptional set estimate | Both counts proved via New.grh, with a smaller bound |
-| Lemma 10.1 | Hybrid short moment | Stronger inequality proved via New.grh |
+| Proposition 8.1 | Exceptional set estimate | Both counts proved directly, with a smaller bound |
+| Lemma 10.1 | Hybrid short moment | Proved directly, with a stronger inequality also via New.grh |
 | Theorem 12.1 | Fractional moments | Proved directly for every fixed k ≥ 2 |
 | Corollary 12.2 | First moments | Both conclusions proved via Theorem 12.1 |
 | Proposition 12.3 | Gaussian moments | Proved uniformly in the full range for both primitive parities |
@@ -154,3 +154,9 @@ The primary proof of Theorems 1.1 and 1.2 now follows §§3–5. It is independe
 * [BandRange.lean](../PrimeVariance/BandRange.lean) switches at the square root scale. [AbsoluteRows.lean](../PrimeVariance/AbsoluteRows.lean) and [LargeUnion.lean](../PrimeVariance/LargeUnion.lean) bound the complete rows and the exceptional set.
 * [OptimalSize.lean](../PrimeVariance/OptimalSize.lean) gives both counts for the same set. [DirectExceptional.lean](../PrimeVariance/DirectExceptional.lean) proves Sift.proposition_8_1. The savings are explicit in the mixed estimate and no zero estimate enters this proof.
 * [DirectPrimitive.lean](../PrimeVariance/DirectPrimitive.lean) and [DirectVariance.lean](../PrimeVariance/DirectVariance.lean) prove Sift.theorem_1_3 and Sift.corollary_1_4 with the direct count. The proof uses the ordinary prime number theorem without a rate.
+
+## A direct proof of Lemma 10.1
+
+* [HybridSieve.lean](../PrimeVariance/HybridSieve.lean) and [SmoothHybrid.lean](../PrimeVariance/SmoothHybrid.lean) give the discrete moments. [WindowBox.lean](../PrimeVariance/WindowBox.lean) treats complete products. The argument for smooth factors uses Poisson summation with both signs of the frequency.
+* [WindowHeathBrown.lean](../PrimeVariance/WindowHeathBrown.lean) uses five copies of the truncated Möbius factor. [IntervalModes.lean](../PrimeVariance/IntervalModes.lean) gives an explicit approximation on the logarithmic grid. [WindowPrefix.lean](../PrimeVariance/WindowPrefix.lean) bounds the total error and every prefix.
+* [WindowWeights.lean](../PrimeVariance/WindowWeights.lean) restores bounded variation. [WindowStatement.lean](../PrimeVariance/WindowStatement.lean) treats the more general family with $a\mid e$ and $D=S^2e$. [DirectHybrid.lean](../PrimeVariance/DirectHybrid.lean) proves Height.lemma_10_1 for every subfamily of the primitive nonprincipal characters. The factor $\sqrt{Z/X}$ is the paper's $T^{-1/2}$.

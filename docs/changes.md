@@ -706,3 +706,13 @@ $$
 over these points. Finite orthogonality makes the full grid sum exactly one. For integers in the range $X/2^{31}\le n\le 2^{31}X$, every grid point counted on the wrong side is at distance at least $1/(2^{40}X)$. Hence the uniform error is at most $2^{82}X^2/L$.
 
 The finite Fourier coefficients have modulus at most $\min(2Z/X,4/(1+|m|))$ for $L\ge X$. The first estimate counts grid points. The second uses a geometric progression. The multiplication of the factors can therefore use precisely the integer heights already covered by the discrete sieve. The kernel approximates the indicator. Its Fourier expansion is exact.
+
+### The direct short first moment
+
+For $D=S^2a$, every fixed $\delta>0$ and all sufficiently large $X$, the proof gives
+$$
+\sum_{\chi\in\mathcal F}|D_\chi|
+\le 4(\|f(0)\|+\operatorname{Var}_{[0,1]} f)X^\delta
+\left(D\sqrt X+\sqrt D\,X^{4/5}\sqrt{Z/X}+Z\right).
+$$
+The endpoints $S,2S$ are both allowed. For the finite grid take $L=\lceil(2X)^{10}\rceil$. Each dyadic group of frequencies inside $[-J,J]$ costs at most $8\min(Z/X,1/J)$ times the sum over that whole window. The middle term follows from $J\min(Z/X,1/J)^2\le Z/X$. The total error of the cutoff over a retained box is absorbed by the first term. There are at most logarithmically many frequency groups. Only then do we restore the weight using a single majorant for the variation across the family. See [Height.lemma_10_1](../PrimeVariance/DirectHybrid.lean) and [Height.uniform_band](../PrimeVariance/WindowStatement.lean). Neither proof imports the nonvanishing library.
