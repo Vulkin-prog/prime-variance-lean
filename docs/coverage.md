@@ -4,8 +4,8 @@ Numbering follows the [published v1](https://doi.org/10.5281/zenodo.25442185). A
 
 | Result | Claim | Status |
 | --- | --- | --- |
-| Theorem 1.1 | Lower bound at one modulus | Exact change of centre proved. Main lower bound open |
-| Theorem 1.2 | Primitive characters of either parity | Open |
+| Theorem 1.1 | Lower bound at one modulus | Exact change of centre and Parseval proved. Main lower bound open |
+| Theorem 1.2 | Primitive characters of either parity | Orthogonality proved. Lower bound open |
 | Theorem 1.3 | Exceptional moduli | Open |
 | Corollary 1.4 | Positive bound below the two-thirds threshold | Open |
 | Theorem 1.5 | Short interval variance | Open |
@@ -13,7 +13,7 @@ Numbering follows the [published v1](https://doi.org/10.5281/zenodo.25442185). A
 | Proposition 2.2 | Test function cost | Open |
 | Lemma 4.1 | Large sieve | Open |
 | Lemma 5.1 | Paired moment | Open |
-| Lemma 6.1 | Character sums over reduced fractions | Open |
+| Lemma 6.1 | Character sums over reduced fractions | Primitive kernel proved. Estimate open |
 | Proposition 8.1 | Exceptional set estimate | Open |
 | Lemma 10.1 | Hybrid short moment | Open |
 | Theorem 12.1 | Fractional moments | Open |
@@ -25,3 +25,5 @@ Numbering follows the [published v1](https://doi.org/10.5281/zenodo.25442185). A
 All declarations below are in the namespace PrimeVariance. The positive integer modulus is the first argument of V. The sum runs over the units of ZMod q. The sharp cutoff includes all positive integers at most the floor of a real X. The interval convention is $(X,X+Z]$.
 
 * [Variance.lean](../PrimeVariance/Variance.lean) proves sum_classMass, variance_eq, varianceAt_eq, shift_to_X and V_le_shift. The last two give the exact relation and the one-way implication used in Theorem 1.1.
+* [Character.lean](../PrimeVariance/Character.lean) gives gram_energy for any finite family. Applying it to all characters and subtracting twist_one gives parseval and (1.4) in V_eq.
+* [Primitive.lean](../PrimeVariance/Primitive.lean) proves sum_lifts, moebius_select, gram_primitive, and the two parity cases of (3.1) in gram_family.

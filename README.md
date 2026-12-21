@@ -15,6 +15,8 @@ Lean **4.37.1** and Mathlib **v4.37.1** are pinned. With elan installed, run
 
 [Variance.lean](PrimeVariance/Variance.lean) defines the sum of squares around the empirical mean. For any real weights on a finite set of integers, it proves the exact cost of moving the centre. In the case of the paper, the additional term for centring at $X/\varphi(q)$ is $(X-\psi_q(X))^2/\varphi(q)$.
 
+[Character.lean](PrimeVariance/Character.lean) proves Parseval with the principal character removed, and [Primitive.lean](PrimeVariance/Primitive.lean) proves the exact conductor and parity projection in (3.1).
+
 [Coverage](docs/coverage.md) tracks which results are proved and which analytical inputs are still needed. [Research notes](docs/changes.md) record changes to arguments, corrections and obstacles relative to the published version.
 
 The Lean development and documentation are licensed under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) for attribution. The [published paper](https://doi.org/10.5281/zenodo.25442185) has its own CC BY 4.0 licence.
