@@ -552,3 +552,7 @@ $$(112 L^2+16 q)K(2LC^2)^2\le 512 K q^3 m^2.$$
 This uses $LC\le q$ and $q\le m^2$. The two signs are summed separately. The fourth power of the Gauss normalization contributes $q^{-2}$.
 
 Partial summation handles weights with bounded magnitude and total variation. In particular this covers $1$ and $\log$. For a family of conductors $sa>1$ with $S\le s\le 2S$, $S\le V$ and $a\mid e$, `Sift.frame_band` puts the estimate in the form $K^{16}V^2 e\,m^2$. It retains a single power of the fixed factor $e$ and permits further restriction of the smooth variable to any subinterval.
+
+### Prefix restrictions with a smooth variable
+
+The bisection argument for §6 now works for any condition on the column set preserved by splitting it at an integer. In particular a smooth factor may be tested only on intervals. At each level the cost of summing the remaining rectangles is bounded by the initial square root of the product of the cardinalities. This gives `Sift.Frame.long_box` for a smooth factor at scale $M\ge V$ and any complementary polynomial at scale $N$ with $NM\le T$. The latter has length $O(V^2)$ as $T\le V^3$. Its second moment enters twice. The fourth moment of the smooth factor enters once.

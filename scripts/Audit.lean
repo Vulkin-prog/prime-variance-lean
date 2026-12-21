@@ -359,3 +359,8 @@ import PrimeResults
 #print axioms PrimeVariance.Sift.smooth_fourth
 #print axioms PrimeVariance.Sift.frame_band
 #print axioms PrimeVariance.Sift.Frame.depth_maximum
+#print axioms PrimeVariance.Vaughan.cut_columns
+#print axioms PrimeVariance.Sift.interval_cut
+#print axioms PrimeVariance.Sift.Frame.complement
+#print axioms PrimeVariance.Sift.Frame.one_interval
+#print axioms PrimeVariance.Sift.Frame.long_box

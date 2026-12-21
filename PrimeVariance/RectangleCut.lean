@@ -104,10 +104,14 @@ theorem root_partition (s t : Finset ℕ) (p q : ℕ → Prop) [DecidablePred p]
   rw [← Nat.cast_add,← Nat.cast_add,card_filter_add_card_filter_not,card_filter_add_card_filter_not]
 
 
-/-- A rectangle estimate on all subsets survives any row-wise prefix
-restriction. At each bisection the two residual problems have disjoint
-row sets and disjoint column sets. -/
-theorem rectangle.cut (h : rectangle F w s t J C) (hw : ∀ i ∈ F, 0 ≤ w i) (hc : 0 ≤ C)
+/-- The column estimate need only hold on sets satisfying a condition
+that survives splitting a column interval into two consecutive pieces. -/
+theorem cut_columns {P : Finset ℕ → Prop}
+    (hleft : ∀ t, P t → ∀ b : ℕ, P (t.filter (· < b)))
+    (hright : ∀ t, P t → ∀ b : ℕ, P (t.filter fun n => ¬n < b))
+    (h : ∀ u ⊆ s, ∀ v ⊆ t, P v →
+      total F w (boxSum u v J) ≤ C * √(u.card) * √(v.card))
+    (hw : ∀ i ∈ F, 0 ≤ w i) (hc : 0 ≤ C) (hp : P t)
     (d : ℕ → ℕ) (k o : ℕ) (ht : ∀ n ∈ t, o ≤ n ∧ n < o + 2^k) :
     total F w (prefixSum s t d J) ≤
       (k+1:ℝ) * (C * √(s.card) * √(t.card)) := by
@@ -121,7 +125,9 @@ theorem rectangle.cut (h : rectangle F w s t J C) (hw : ∀ i ∈ F, 0 ≤ w i) 
       rw [sum_filter,ite_sum_zero]
       exact sum_congr rfl fun n hn => by simp only [show n = o by have := ht n hn; simp at this; omega]
     rw [he,Nat.cast_zero,zero_add,one_mul]
-    exact h.bound hc (filter_subset _ _) (Subset.refl _)
+    refine (h _ (filter_subset _ _) t (Subset.refl _) hp).trans ?_
+    gcongr
+    exact filter_subset _ _
   | succ k ih =>
     let b := o+2^k
     let s₁ := s.filter (fun m => d m < b)
@@ -144,13 +150,29 @@ theorem rectangle.cut (h : rectangle F w s t J C) (hw : ∀ i ∈ F, 0 ≤ w i) 
     rw [show prefixSum s t d J =
       (fun i => boxSum s₂ t₁ J i + (prefixSum s₁ t₁ d J i + prefixSum s₂ t₂ d J i)) from
         funext fun i => step_prefix s t d J i b]
-    refine (total_add hw _ _).trans ((add_le_add (h.bound hc hs₂ ht₁)
-      ((total_add hw _ _).trans (add_le_add (ih (h.subset hs₁ ht₁) o h₁)
-        (ih (h.subset hs₂ ht₂) b h₂)))).trans ?_)
+    have hp₁ : P t₁ := hleft _ hp _
+    have hp₂ : P t₂ := hright _ hp _
+    have hmain : total F w (boxSum s₂ t₁ J) ≤ C * √(s.card) * √(t.card) := by
+      refine (h s₂ hs₂ t₁ ht₁ hp₁).trans ?_
+      gcongr
+    refine (total_add hw _ _).trans ((add_le_add hmain
+      ((total_add hw _ _).trans (add_le_add
+        (ih (fun u hu v hv => h u (Subset.trans hu hs₁) v (Subset.trans hv ht₁)) hp₁ o h₁)
+        (ih (fun u hu v hv => h u (Subset.trans hu hs₂) v (Subset.trans hv ht₂)) hp₂ b h₂)))).trans ?_)
     have hp : √(s₁.card)*√(t₁.card) + √(s₂.card)*√(t₂.card) ≤ √(s.card)*√(t.card) :=
       root_partition s t (fun m => d m < b) (fun n => n < b)
     push_cast
     linarith only [mul_le_mul_of_nonneg_left hp (show 0 ≤ (k+1:ℝ)*C by positivity)]
+
+/-- A rectangle estimate on all subsets survives any row-wise prefix
+restriction. At each bisection the two residual problems have disjoint
+row sets and disjoint column sets. -/
+theorem rectangle.cut (h : rectangle F w s t J C) (hw : ∀ i ∈ F, 0 ≤ w i) (hc : 0 ≤ C)
+    (d : ℕ → ℕ) (k o : ℕ) (ht : ∀ n ∈ t, o ≤ n ∧ n < o + 2^k) :
+    total F w (prefixSum s t d J) ≤
+      (k+1:ℝ) * (C * √(s.card) * √(t.card)) := by
+  exact cut_columns (P := fun _ => True) (fun _ _ _ => trivial) (fun _ _ _ => trivial)
+    (fun u hu v hv _ => h u hu v hv) hw hc trivial d k o ht
 
 end Vaughan
 
