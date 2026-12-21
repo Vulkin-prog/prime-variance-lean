@@ -419,3 +419,9 @@ Let $R$ be the product of the selected primes coprime to $q$. The model denomina
 ### Grouping products
 
 Group products by their rational values and keep any one representative in each nonempty fibre. The strengthened finite Lemma 6.1 only requires distinct values for different representatives, so there is no need to reduce the products to lowest terms. In particular the coefficient in the second moment is the squared norm of the **sum** on the fibre. This keeps all signs when unrelated tuples give the same rational product.
+
+### Scope of the even moment
+
+The proof takes $J=e^H X^{\lambda/(3k)}$ and uses the finite Lemma 6.1 with loss $q^{\lambda/3}$. Its contribution is at most $X^{-\lambda/3}$ times the truncated model moment. Rapid decay removes the frequency cutoff on the model and character sides. The selection of the prime set and of the order of the roots of unity is internal to the proof.
+
+The admissibility definition omits $H\le\log X$. For $H\ge 0$, $P=Ye^H$ and $Y=X/q\ge1$ we have $e^H\le P\le P^2/Y\le(P^2/Y)^k$. The size constraint bounds the last expression by $X$. The smooth weights are allowed to have support in the closures of the stated intervals as long as they vanish outside the corresponding half-open intervals. This includes the published test functions. See Gaussian.MomentRange.width_upper and Gaussian.proposition_12_3.

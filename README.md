@@ -17,7 +17,7 @@ For a faster build of the arithmetic arguments alone, run **lake build PrimeVari
 
 ## Results
 
-**[The Gaussian limit for the finite Euler product](PrimeVariance/EulerLimit.lean) is proved.** This is the transform side of Proposition 12.3. The transfer to primitive characters is in progress.
+**[Proposition 12.3](PrimeVariance/MomentLimit.lean) is proved.** For every fixed $k\ge 1$ the $2k$-th moment of the smooth test, divided by $(XH)^k$, tends uniformly to $k!\,\|w\|_2^{2k}\|\Phi\|_2^{2k}$ in the stated range and for both parities. The proof uses the classical zero-free line and requires no half-plane nonvanishing theorem.
 
 **[Theorem 1.3](PrimeVariance/Exceptional.lean) and [Corollary 1.4](PrimeVariance/NearThreshold.lean) are proved.** For $0<\eta\le1/18$ the bound $V(X,q)\ge(\eta/2)X\log X$ holds for $X^{2/3-\eta}\le q\le X$ with at most $X^{7\eta}$ exceptions for all sufficiently large $X$.
 

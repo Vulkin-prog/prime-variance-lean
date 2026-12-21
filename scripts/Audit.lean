@@ -232,3 +232,12 @@ import PrimeResults
 #print axioms PrimeVariance.Gaussian.table_support
 #print axioms PrimeVariance.Gaussian.table_moment
 #print axioms PrimeVariance.Gaussian.short_moment
+#print axioms PrimeVariance.Gaussian.WindowRange.phase_tail
+#print axioms PrimeVariance.Gaussian.WindowRange.power_bound
+#print axioms PrimeVariance.Gaussian.transfer
+#print axioms PrimeVariance.Gaussian.MomentRange.width_upper
+#print axioms PrimeVariance.Gaussian.MomentRange.relative
+#print axioms PrimeVariance.Gaussian.scale_limits
+#print axioms PrimeVariance.Gaussian.whole_limit
+#print axioms PrimeVariance.Gaussian.smooth_limit
+#print axioms PrimeVariance.Gaussian.proposition_12_3
