@@ -409,3 +409,10 @@ import PrimeResults
 #print axioms PrimeVariance.Sift.Moving.fixed_column
 #print axioms PrimeVariance.Sift.Moving.varying_column
 #print axioms PrimeVariance.Sift.Moving.smooth_packet
+#print axioms PrimeVariance.Sift.Setup.one_factor
+#print axioms PrimeVariance.Sift.Setup.band_side
+#print axioms PrimeVariance.Sift.Setup.common_window
+#print axioms PrimeVariance.Sift.Setup.large_band
+#print axioms PrimeVariance.Sift.Setup.single_band
+#print axioms PrimeVariance.Sift.Setup.all_bands
+#print axioms PrimeVariance.Sift.Setup.absolute_rows

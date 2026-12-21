@@ -605,3 +605,13 @@ The estimate for one conductor band now requires the endpoint inequality at $S$ 
 ### Large and small prime sums in the adjoint estimate
 
 The prime sums can be split anew at each upper limit $j$. For any finite set of rows $U$, apply the triangle inequality to the large values and Cauchy with the adjoint sieve to the small values. This only uses a first absolute moment over the rows. It avoids a loss when the upper limit or a column weight varies. The large part is charged proportionally to $|U|/K^{40}$ and the small part to $K^{420}\sqrt{W|U|}$, with common factors recorded in `Sift.Moving.smooth_packet`. Here $K$ absorbs fixed constants and logarithmic and divisor losses. The two available values of $W$ come from `quality_sieve` and `quality_moment`. The pointwise estimate for a short sum retains the prescribed gcd, by Möbius inversion before applying the character estimate.
+
+### Transition at the square root of the modulus
+
+For a fixed $d$ take any set $U$ of rows $r$ with $Q\le dr\le\min(2Q,X)$. The exact shift window in each row can be replaced by a common window of length parameter $4Xd/Q$. For conductor bands with $K^{480} S^2 \le Q$ the individual estimate applies with the internal parameter $K^{40}$. Above the transition one uses the adjoint estimate and the prime sum decomposition. The principal part remains bounded individually. The same choice of the arithmetic weights, both orientations of the shift and all complementary divisors are included in `Sift.Setup.absolute_rows`. Its bound for the sum of absolute values over $U$ is
+
+$$
+2X K^{28}\left(d|U|/K^{40}+K^{420}\sqrt{d W |U|}\right).
+$$
+
+The exponents on $K$ here are bookkeeping costs. The argument allows an arbitrarily small fixed power of $X$ for $K$.
