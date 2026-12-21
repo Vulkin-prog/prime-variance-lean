@@ -41,3 +41,5 @@ public import PrimeVariance.Vaughan
 public import PrimeVariance.PairedTests
 public import PrimeVariance.PrimitivePrefix
 public import PrimeVariance.SmoothPrefix
+public import PrimeVariance.UniformShifts
+public import PrimeVariance.ConductorFamily

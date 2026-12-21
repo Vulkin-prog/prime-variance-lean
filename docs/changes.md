@@ -493,3 +493,17 @@ The inequality for Type I in the second range uses $(YS)^3R^{18}\le T^2$, obtain
 ### Uniformity in the smooth weight
 
 The proof of Lemma 5.1 now exposes its constant. Suppose the positive and reflected differences of both $\overline W$ and $\widehat W$ satisfy the step bound with constant $A$, and $\tau(n)\le B n^\delta$ with $B\ge1$. Then the constant multiplying the mass, $H$, the subpower and the sieve factor in the paired estimate can be taken to be $224BA^2$. The same step bound for $\overline W$ gives $|K|\le 2A\sqrt q(1+\log q)$ by partial summation for primitive characters of conductor greater than one. The proof of the primitive prefix estimate uses the finite Fourier transform on $\mathbb Z/q\mathbb Z$.
+
+For shifts $u,v$ in $[-2,2]$, the translated cutoff and the difference of two translates have constants bounded by $A$ and $A|u-v|$, respectively. On the Fourier side, differentiating the modulation and using the first two seminorms with fifth power decay suffices. On the direct side, the two derivatives of the cutoff suffice by compact support. This gives a uniform bound even when the translation varies with the prime endpoint.
+
+### Prime sums in a single band
+
+Theorem `Vaughan.Band.pairing_le` applies these estimates and both large sieves to the actual primitive characters of conductor $sa>1$, with $S\le s\le 2S$ and $a\mid e\mid d$. For $H\le Yd$, $j\le T$ and either $R^2\le S$ or $R^8\le d$, the resulting bound under the above scale and size conditions is
+
+$$
+\sum_s\ \sum_{\chi\bmod sa}^{*}
+\left|\sum_{n\le j}\Lambda(n)\chi(n)\right|\,
+|K_W(H,\chi)|\le K^{16}\frac{TSde}{R}.
+$$
+
+The quantity $K$ absorbs the logarithm, the weight constants and a small divisor loss. The normalized estimate `Vaughan.Band.pairing_scaled` retains the linear factor for a difference of two translates. Both theorems use only elementary and large sieve estimates for the prime sums.

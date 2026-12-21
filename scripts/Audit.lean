@@ -311,3 +311,10 @@ import PrimeResults
 #print axioms PrimeVariance.Vaughan.norm_sum_le_of_isPrimitive
 #print axioms PrimeVariance.Paired.estimate_of_steps
 #print axioms PrimeVariance.Vaughan.smooth_prefix
+#print axioms PrimeVariance.Vaughan.Decay.shift_diff
+#print axioms PrimeVariance.Vaughan.shifts
+#print axioms PrimeVariance.Vaughan.Profile.rescale
+#print axioms PrimeVariance.Vaughan.Allowance.paired
+#print axioms PrimeVariance.Vaughan.Band.tests
+#print axioms PrimeVariance.Vaughan.Band.pairing_le
+#print axioms PrimeVariance.Vaughan.Band.pairing_scaled
