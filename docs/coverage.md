@@ -4,8 +4,8 @@ Numbering follows the [published v1](https://doi.org/10.5281/zenodo.25442185). A
 
 | Result | Claim | Status |
 | --- | --- | --- |
-| Theorem 1.1 | Lower bound at one modulus | Both centres proved via New.grh |
-| Theorem 1.2 | Primitive characters of either parity | Lower bound proved via New.grh |
+| Theorem 1.1 | Lower bound at one modulus | Both centres proved directly |
+| Theorem 1.2 | Primitive characters of either parity | Lower bound proved directly |
 | Theorem 1.3 | Exceptional moduli | Both conclusions proved via New.grh with fewer exceptions |
 | Corollary 1.4 | Positive bound below the two-thirds threshold | Stronger count proved via New.grh |
 | Theorem 1.5 | Short interval variance | Both conclusions and an extension proved via New.grh |
@@ -144,3 +144,4 @@ The existing proof uses the verified half-plane nonvanishing theorem. Work on th
 * [PrimitivePrefix.lean](../PrimeVariance/PrimitivePrefix.lean) and [SmoothPrefix.lean](../PrimeVariance/SmoothPrefix.lean) supply the two Pólya–Vinogradov estimates. [UniformShifts.lean](../PrimeVariance/UniformShifts.lean), [Allowance.lean](../PrimeVariance/Allowance.lean) and [ConductorFamily.lean](../PrimeVariance/ConductorFamily.lean) verify all the hypotheses in Vaughan.Tests.
 * [ProfileEdges.lean](../PrimeVariance/ProfileEdges.lean), [DividedShifts.lean](../PrimeVariance/DividedShifts.lean) and [FibreSum.lean](../PrimeVariance/FibreSum.lean) handle partial summation and gcd classes. [LocalBand.lean](../PrimeVariance/LocalBand.lean) and [ConductorTotal.lean](../PrimeVariance/ConductorTotal.lean) sum all conductor ranges.
 * [DirectStage.lean](../PrimeVariance/DirectStage.lean) and [DirectMixed.lean](../PrimeVariance/DirectMixed.lean) prove Vaughan.proposition_2_1 directly for every $\kappa<\lambda/16$. The standalone statement is Vaughan.DirectMixed. The larger saving in PrimeResults.proposition_2_1 uses the separate proof of Dirichlet nonvanishing.
+* [OrdinaryPNT.lean](../PrimeVariance/OrdinaryPNT.lean) keeps the common sum over primes in the diagonal contribution, then evaluates that sum with Mathlib’s Chebyshev.tendsto_psi_div_atTop. [DirectLower.lean](../PrimeVariance/DirectLower.lean) proves Vaughan.theorem_1_2 and Vaughan.theorem_1_1, including both centres at every modulus.

@@ -332,3 +332,10 @@ import PrimeResults
 #print axioms PrimeVariance.Vaughan.finite_cost
 #print axioms PrimeVariance.Vaughan.direct_pairing
 #print axioms PrimeVariance.Vaughan.proposition_2_1
+#print axioms PrimeVariance.Vaughan.prime_mass
+#print axioms PrimeVariance.Vaughan.raw_limit
+#print axioms PrimeVariance.Vaughan.raw_on
+#print axioms PrimeVariance.Vaughan.initial_lower
+#print axioms PrimeVariance.Vaughan.lifted
+#print axioms PrimeVariance.Vaughan.theorem_1_2
+#print axioms PrimeVariance.Vaughan.theorem_1_1

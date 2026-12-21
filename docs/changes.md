@@ -515,3 +515,9 @@ For $T=2X$ and $Y=X/q$ we use $P_0\ge YR^{16}$. When $d\le R^8$ and $S\le R^2$ t
 ### Direct exponent in Proposition 2.1
 
 Take $R=X^{\lambda/16}$. The original band hypotheses imply $YR^8\le(2X)^{1/3}$ and $YP^2R^{12}\le 2X$. The normalized error in the direct argument is bounded by $XK^{32}/R$ once $K$ exceeds the harmless losses. For any $\kappa<\lambda/16$ take $K=X^{(\lambda/16-\kappa)/32}$. This makes the error at most $X^{1-\kappa}$ for all sufficiently large $X$, uniformly in both signs, the modulus, the two endpoints and the coefficients. No hypothesis on zeros is used. The auxiliary estimate also works with the initial summation truncated at $DX$ for $1\le D\le 2$.
+
+### Which prime number theorem suffices?
+
+For the main lower bounds the diagonal can be kept in the form
+$$M(I)\sum_{n\le DX}\Lambda(n) f(n/X)\overline{\Phi(n/X)},$$
+where $M(I)$ is the mass of the squarefree set $I$ and $1\le D\le2$. The error in the pairing averaged over a primitive parity family is at most $2X$, uniformly on all subsets of the band. Only after this step do we replace the sum over primes by the integral. The ordinary prime number theorem, in its qualitative form $\psi(x)/x\to 1$, suffices. For any $\eta>0$ the replacement costs at most $\eta X M(I)$ for large $X$. This is absorbed by adding $2\eta$ to the squared approximation error at the projection step. This argument gives both Theorems 1.1 and 1.2 without any estimate for zeros of Dirichlet $L$-functions off the one-line.
