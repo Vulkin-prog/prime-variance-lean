@@ -674,3 +674,15 @@ For a fixed smooth function supported in $(1/2,2)$, the sum of fourth powers ove
 For $N^2\le Jq$ we square and use the hybrid sieve. Otherwise Poisson summation gives the two signed sums with frequencies $\pm jN/q$. On $M\le j\le 2M$ put $Y=NM/q$. The phase identity above leaves a conjugate multiplicative twist at the original height, with a weight whose supremum and variation are both $O_F(Y^{-1/2})$. The common bound for each successive difference matters here because the weights depend on the height. In [LayerFourth.lean](../PrimeVariance/LayerFourth.lean) it lets us apply the fourth moment of every partial sum with the same coefficients for all rows.
 
 For $Y<4J$ we have $M^2\le 16Jq$. Above that transition, using $O_F(Y^{-1})$ in place of $O_F(Y^{-1/2})$ pays for longer dual blocks. Both bounds include the Poisson multiplier. For $j>4Jq^2$ the stronger pointwise decay gives an absolute tail of at most $256K/N^2$ on each ray before the multiplier, by telescoping. This proof avoids the use of Mellin inversion, the functional equation of a Dirichlet $L$-function and Stirling's formula in this step.
+
+### Grouping at the fifth root
+
+Write $H^5=2X$. [WindowCases.lean](../PrimeVariance/WindowCases.lean) only asks that every scale be at least one, the product of the scales be at most $H^5$, and every variable of scale strictly above $H$ admit a smooth estimate when needed. This permits five copies of the truncated Möbius factor in place of ten. No endpoint changes are needed for products of very short variables.
+
+If there are at most two scales above $H$, take one at each end and put the small factors in between. A single scale at least $H^2$ leaves a complement of scale at most $H^3$. Otherwise move small factors to the left until the left product reaches $H^2$ or all have been used. Both resulting products are at most $H^3$. If there are three or more large factors, test any three pairs among the first three. A pair of product at most $H^3$ gives a balanced partition. If all three pair products exceed $H^3$, multiplying the three inequalities shows that the square of the remaining product is at most $H$.
+
+The family estimate [Height.band_family](../PrimeVariance/HybridFamily.lean) sums the smooth estimate over the conductors. After Cauchy or Hölder, [Height.AtHeight.box](../PrimeVariance/WindowBox.lean) gives, with $U=JD$,
+$$
+K^{144}\left(U\sqrt{H^5}+2\sqrt U\,H^4+H^5\right)
+$$
+for the sum of absolute values over the whole frequency window and the character family. This estimate concerns complete products before restricting the product to the short interval.

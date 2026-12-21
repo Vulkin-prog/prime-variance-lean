@@ -460,3 +460,12 @@ import PrimeResults
 #print axioms PrimeVariance.Height.Narrow.dual_tail
 #print axioms PrimeVariance.Height.Narrow.dual_mean
 #print axioms PrimeVariance.Height.Narrow.hybrid_fourth
+#print axioms PrimeVariance.Height.band_family
+#print axioms PrimeVariance.Height.complete_mul
+#print axioms PrimeVariance.Height.grouping
+#print axioms PrimeVariance.Height.ProductBox.multiply
+#print axioms PrimeVariance.Height.AtHeight.second
+#print axioms PrimeVariance.Height.AtHeight.fourth
+#print axioms PrimeVariance.Height.AtHeight.smooth
+#print axioms PrimeVariance.Height.four_norms
+#print axioms PrimeVariance.Height.AtHeight.box
