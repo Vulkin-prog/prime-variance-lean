@@ -38,3 +38,8 @@ The manifests grh.json and modules.json in the same directory describe
 the previous adaptations and are preserved from the Elliott project.
 This project uses the half-plane nonvanishing theorem to prove a bound
 for prime sums with the contribution at the pole removed.
+
+The proof of regularL_lower in PrimeVariance/ZetaBound.lean adapts the
+lower bound used in New.norm_logDeriv_regularL_le in the above project,
+AffineGRH/Lib/Analytic/PrimeNumberTheorem/ZeroFreeRegion.lean.
+It uses only the classical zero-free region near the one-line.

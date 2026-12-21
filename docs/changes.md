@@ -360,3 +360,13 @@ $$
  H \int_{\mathbb R}|w(t)|^2 \int_{e^{-Ht}}^\infty |W(v)|^2\,dv\,dt .
 $$
 The substitution $d=\log Y+Ht$ leaves no dependence on $Y$, since $w$ vanishes for $t\le0$. Dominated convergence and the parity projection in Plancherel give the limit after division by $H$. This computation dispenses with the residue calculation and the subsequence for $\log Y/H$. The sum over bijections gives the factorial. The comparison with the full Euler product is a separate step.
+
+### A transposition argument for the matching bound
+
+Let $D_{ij}=H^{-1}+|x_i-y_j|$. Choose a bijection $\pi$ maximizing $\sum_i D_{i,\pi(i)}^{-1}$. Interchanging two partners gives
+$$
+ \min(D_{i,\pi(i)},D_{j,\pi(j)})\le 2\min(D_{i,\pi(j)},D_{j,\pi(i)}).
+$$
+Two triangle inequalities then bound the product of the within-side distances for $i,j$ and for $\pi(i),\pi(j)$ by $9D_{i,\pi(j)}D_{j,\pi(i)}$. Multiplication over ordered pairs gives the required bound, including ties. This argument trades a larger constant for a single finite optimization in place of greedy recursion.
+
+For the zeta quotient we use the entire factor $z\zeta(1+z)$. The classical zero-free estimate in the vendored analytic library gives a common polynomial bound of degree 22 for this function and its reciprocal on $\Re z\ge0$. This part of the proof does not use the half-plane nonvanishing theorem.

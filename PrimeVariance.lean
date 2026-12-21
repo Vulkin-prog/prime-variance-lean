@@ -22,3 +22,4 @@ public import PrimeVariance.Remainder
 public import PrimeVariance.ExceptionalMixed
 public import PrimeVariance.NearThreshold
 public import PrimeVariance.PoleProduct
+public import PrimeVariance.ZetaShape

@@ -161,3 +161,11 @@ import PrimeResults
 #print axioms PrimeVariance.Gaussian.pairBlock_integral
 #print axioms PrimeVariance.Gaussian.allPoles_integral
 #print axioms PrimeVariance.Gaussian.poles_limit
+#print axioms PrimeVariance.Gaussian.assignment
+#print axioms PrimeVariance.Gaussian.matching
+#print axioms PrimeVariance.Gaussian.matching_bound
+#print axioms PrimeVariance.Gaussian.regular_poly
+#print axioms PrimeVariance.Gaussian.zValue_bounds
+#print axioms PrimeVariance.Gaussian.poles_bound
+#print axioms PrimeVariance.Gaussian.shape_bound
+#print axioms PrimeVariance.Gaussian.global_bound

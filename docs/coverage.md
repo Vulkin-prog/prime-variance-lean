@@ -121,3 +121,4 @@ All declarations below are in the namespace PrimeVariance. The positive integer 
 
 * [LogSpace.lean](../PrimeVariance/LogSpace.lean) and [Mellin.lean](../PrimeVariance/Mellin.lean) prove uniform decay and the two-variable inversion formula for the smooth weights.
 * [Pole.lean](../PrimeVariance/Pole.lean) and [PoleLimit.lean](../PrimeVariance/PoleLimit.lean) evaluate one pair by real Laplace integrals. [PoleProduct.lean](../PrimeVariance/PoleProduct.lean) evaluates the sum over all bijections. The theorem Gaussian.poles_limit concerns the paired poles. The full multiplicative diagonal requires an additional comparison.
+* [Matching.lean](../PrimeVariance/Matching.lean) gives the finite matching inequality. [ZetaBound.lean](../PrimeVariance/ZetaBound.lean), [Frequency.lean](../PrimeVariance/Frequency.lean) and [ZetaShape.lean](../PrimeVariance/ZetaShape.lean) prove the polynomially weighted majorant Gaussian.global_bound for the quotient and the sum of poles.
