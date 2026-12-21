@@ -1,0 +1,20 @@
+# Prime variance at individual moduli
+
+A Lean formalization of [Lower bounds for the variance of primes at individual moduli](https://doi.org/10.5281/zenodo.25442185) by Brice Pouly, [Hexagon 2612.04736v1](https://hexagonmath.org/2612.04736v1).
+
+**Work in progress.** The target is a single Palomar record covering this paper. No submission has been made. The main asymptotic lower bound remains open in this repository.
+
+## Build
+
+Lean **4.37.1** and Mathlib **v4.37.1** are pinned. With elan installed, run
+
+    lake exe cache get
+    lake build
+
+## Results
+
+[Variance.lean](PrimeVariance/Variance.lean) defines the sum of squares around the empirical mean. For any real weights on a finite set of integers, it proves the exact cost of moving the centre. In the case of the paper, the additional term for centring at $X/\varphi(q)$ is $(X-\psi_q(X))^2/\varphi(q)$.
+
+[Coverage](docs/coverage.md) tracks which results are proved and which analytical inputs are still needed. [Research notes](docs/changes.md) record changes to arguments, corrections and obstacles relative to the published version.
+
+The Lean development and documentation are licensed under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) for attribution. The [published paper](https://doi.org/10.5281/zenodo.25442185) has its own CC BY 4.0 licence.
