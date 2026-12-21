@@ -2,7 +2,7 @@
 
 A Lean formalization of [Lower bounds for the variance of primes at individual moduli](https://doi.org/10.5281/zenodo.25442185) by Brice Pouly, [Hexagon 2612.04736v1](https://hexagonmath.org/2612.04736v1).
 
-**All 15 numbered statements of v1 are proved in Lean.** The proof of some of these statements uses a formally proved theorem on Dirichlet nonvanishing. The article gives an argument without GRH. See [coverage and proof dependencies](docs/coverage.md). Review and preparation for a single Palomar record are in progress. No submission has been made.
+**All 15 numbered statements of v1 are proved in Lean.** Ten of these results, including Theorems 1.1, 1.2 and all of §12, have proofs independent of GRH. Five statements on exceptional sets and short intervals use a formally verified proof of Dirichlet nonvanishing. See [coverage and proof dependencies](docs/coverage.md). Review and preparation for a single Palomar record are in progress. No submission has been made.
 
 ## Build
 
@@ -49,6 +49,6 @@ For a faster build of the arithmetic arguments alone, run **lake build PrimeVari
 
 [The mass of the closed band](PrimeVariance/BandError.lean) differs from its logarithmic width by a bounded amount. The proof uses a finite convolution identity.
 
-[Coverage](docs/coverage.md) tracks which results are proved and which analytical inputs are still needed. [Research notes](docs/changes.md) record changes to arguments, corrections and obstacles relative to the published version.
+[Coverage](docs/coverage.md) tracks which results are proved and which analytic inputs each proof uses. [Research notes](docs/changes.md) record changes to arguments, corrections and obstacles relative to the published version.
 
 The Lean development and documentation are licensed under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) for attribution. The [published paper](https://doi.org/10.5281/zenodo.25442185) has its own CC BY 4.0 licence.

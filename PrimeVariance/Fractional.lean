@@ -30,7 +30,7 @@ def Lower (k : ℕ) (f : ℝ → ℂ) : Prop :=
     √(X * Real.log X) * (√(height k q X) / factorialRoot k * √(energyOn 2 f) - ε) ≤
       primeNorm k q σ X f
 
-theorem lower_squared (h : UniformTwists) (hk : 2 ≤ k)
+theorem lower_squared (hk : 2 ≤ k)
     (hf : BoundedVariationOn f (Set.Icc 0 2)) (hd : 0 < δ) (he : 0 < ε) :
     ∀ᶠ X : ℝ in atTop, ∀ {q : ℕ}, (q:ℝ) ≤ X → q % 4 ≠ 2 → δ ≤ height k q X →
       ∀ σ : Sign, X*Real.log X*(height k q X*energyOn 2 f-ε) ≤
@@ -42,7 +42,7 @@ theorem lower_squared (h : UniformTwists) (hk : 2 ≤ k)
   have hz' : ζ ≤ δ/2 := min_le_left _ _
   have hz'' : ζ ≤ ε/(2*(1+F)) := min_le_right _ _
   rw [le_div_iff₀ (by positivity)] at hz''
-  obtain ⟨η,U,hη,hη',hs⟩ := fractional_test h (show 0 < k by omega) hf
+  obtain ⟨η,U,hη,hη',hs⟩ := fractional_test (show 0 < k by omega) hf
     (show 0 < ε/12 by positivity)
   let ρ := min ζ (η*δ/4)
   let α := min ζ (1/2)
@@ -73,10 +73,10 @@ theorem root_lower (hx : 0 ≤ x) (hh : 0 ≤ y) (ha : 0 ≤ a)
   rw [mul_sub,← mul_div_right_comm,← mul_div_assoc,sub_le_iff_le_add,div_le_iff₀ hb']
   linarith [le_mul_of_one_le_left (show 0 ≤ √x*ε by positivity) hb]
 
-theorem lower (h : UniformTwists) (hk : 2 ≤ k)
+theorem lower (hk : 2 ≤ k)
     (hf : BoundedVariationOn f (Set.Icc 0 2)) : Lower k f := by
   intro δ ε hd he
-  filter_upwards [lower_squared h hk hf hd (show 0 < ε^2 by positivity),
+  filter_upwards [lower_squared hk hf hd (show 0 < ε^2 by positivity),
     eventually_gt_atTop 1] with X ht hx q hu h4 hh σ
   exact root_lower (mul_nonneg (zero_lt_one.trans hx).le (Real.log_pos hx).le)
     (hd.le.trans hh) (energyOn_nonneg _ _) (factorialRoot_one k)

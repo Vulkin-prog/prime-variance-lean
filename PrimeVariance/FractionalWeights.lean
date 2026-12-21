@@ -1,6 +1,7 @@
 module
 
 public import PrimeVariance.Plateau
+public import PrimeVariance.OrdinaryPNT
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -99,34 +100,37 @@ theorem Plateau.lower (hw : Plateau w η) (hh : 0 < H) (hy : 0 < Y)
     Real.log_mul hy.ne' (Real.exp_pos _).ne',Real.log_exp]
   linarith
 
-theorem plateau_pairing (h : UniformTwists)
+theorem plateau_pairing (ha : 0 < a)
     (hf : BoundedVariationOn f (Set.Icc 0 2)) (hΦ : Cutoff Φ 2) (hw : Plateau w η)
     (hρ : 0 < ρ) :
     ∀ᶠ X : ℝ in atTop, ∀ {q : ℕ} {H : ℝ}, 0 < H → q % 4 ≠ 2 →
       X^ρ ≤ Real.exp (η/2 * H) →
       Gap q X X (X^ρ) (X/q * X^ρ) (Gaussian.edgeLength X q H) →
       ∀ σ : Sign,
-      mass (band (X/q) (Gaussian.edgeLength X q H)) H (X/q) w * (X * (pairingIntegral f Φ 2).re)
+      mass (band (X/q) (Gaussian.edgeLength X q H)) H (X/q) w * (X * ((pairingIntegral f Φ 2).re - a))
         - 2*X ≤ (average q σ (fun χ => primeSum f 0 X 2 χ *
           conj (Gaussian.smoothTest X H (Gaussian.edgeLength X q H) w Φ χ))).re := by
-  filter_upwards [h.main_on (by norm_num : (1:ℝ) ≤ 2) hf hΦ hρ,
-    eventually_ge_atTop (1:ℝ)] with X he hx q H hh h4 ht g σ
-  have hg : Grid 0 X 2 (2*X) := ⟨le_rfl,hx,by norm_num,le_rfl,by simp,by linarith⟩
+  filter_upwards [Vaughan.raw_on (by norm_num) le_rfl hf hΦ hρ,
+    Vaughan.raw_limit (by norm_num) le_rfl hf Φ ha] with X he hl q H hh h4 ht g σ
   have hy := zero_lt_one.trans_le g.Yge
   have hp := mul_le_mul_of_nonneg_left ht hy.le
   let s := band (X/q) (Gaussian.edgeLength X q H)
   have he' := weighted_lower g.Xpos (primeSum f 0 X 2) (s := s) (σ := σ) (Φ := Φ)
-    (z := X * pairingIntegral f Φ 2) (C := 2*X)
+    (z := Vaughan.raw f Φ X 2) (C := 2*X)
     (Gaussian.weight H (X/q) w) (fun d => (Gaussian.bandWeight H (X/q) w d).re)
-    (fun t hts hu => he hg g le_rfl h4 σ t (by
+    (fun t hts hu => he g le_rfl h4 σ t (by
       intro d hd
       have ha := ((mem_band (zero_le_one.trans g.Pge) d).mp (hts hd))
       exact (mem_band (zero_le_one.trans g.Pge) d).mpr
         ⟨⟨hw.lower hh hy hp (hu d hd) (Nat.pos_of_ne_zero ha.2.ne_zero),ha.1.2⟩,ha.2⟩))
     (fun d _ => congrArg (sharp d * ·) (hw.real _))
     (fun d _ => ⟨hw.nonneg _,hw.le_one _⟩)
-  rw [Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero] at he'
-  exact he'
+  have hb := (abs_le.mp ((Complex.abs_re_le_norm _).trans hl)).1
+  rw [Complex.sub_re,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero] at hb
+  have hn : 0 ≤ mass s H (X/q) w := sum_nonneg fun _ _ =>
+    mul_nonneg (by positivity) (hw.nonneg _)
+  exact (sub_le_sub (mul_le_mul_of_nonneg_left
+    (by linarith only [hb] : X*((pairingIntegral f Φ 2).re - a) ≤ (Vaughan.raw f Φ X 2).re) hn) le_rfl).trans he'
 
 
 theorem plateau_for (x : ℝ) (ha : 0 < a) :
@@ -148,7 +152,7 @@ theorem plateau_for (x : ℝ) (ha : 0 < a) :
   linarith [(abs_le.mp hm').1,mul_le_mul_of_nonneg_right he' hh.le,mul_pos he hh]
 
 
-theorem fractional_test (h : UniformTwists) (hk : 0 < k)
+theorem fractional_test (hk : 0 < k)
     (hf : BoundedVariationOn f (Set.Icc 0 2)) (ha : 0 < a) :
     ∃ (η U : ℝ), 0 < η ∧ η ≤ 1/3 ∧ ∀ {ρ C α : ℝ}, 0 < ρ → 0 < α →
     ∀ᶠ X : ℝ in atTop, ∀ {q : ℕ} {H : ℝ}, 0 < H → U ≤ H →
@@ -156,10 +160,11 @@ theorem fractional_test (h : UniformTwists) (hk : 0 < k)
       Gap q X X (X^ρ) (X/q * X^ρ) (Gaussian.edgeLength X q H) →
       ∀ σ : Sign, X*H*(energyOn 2 f - 6*a) ≤ (factorialRoot k * primeNorm k q σ X f)^2 := by
   obtain ⟨Φ,hΦ,_,he⟩ := approximate_cutoff (by norm_num : (0:ℝ) < 2) hf ha
-  obtain ⟨η,w,U,hw,hm⟩ := plateau_for (pairingIntegral f Φ 2).re ha
+  obtain ⟨η,w,U,hw,hm⟩ := plateau_for ((pairingIntegral f Φ 2).re - a/2)
+    (show 0 < 3*a/4 by positivity)
   refine ⟨η,U,hw.pos,hw.small,?_⟩
   intro ρ C α hρ hα
-  filter_upwards [plateau_pairing h hf hΦ hw hρ, large_range hρ,
+  filter_upwards [plateau_pairing (half_pos ha) hf hΦ hw hρ, large_range hρ,
     smooth_upper hk C hα ha hw.cutoff hw.energy hΦ] with X hb hl hc q H hh hu hq ht hg σ
   have hx := hg.Xpos
   have hz := hg.q_large

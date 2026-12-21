@@ -16,7 +16,7 @@ Numbering follows the [published v1](https://doi.org/10.5281/zenodo.25442185). A
 | Lemma 6.1 | Character sums over reduced fractions | Proved, with an explicit finite strengthening |
 | Proposition 8.1 | Exceptional set estimate | Both counts proved via New.grh, with a smaller bound |
 | Lemma 10.1 | Hybrid short moment | Stronger inequality proved via New.grh |
-| Theorem 12.1 | Fractional moments | Proved via New.grh for every fixed k ≥ 2 |
+| Theorem 12.1 | Fractional moments | Proved directly for every fixed k ≥ 2 |
 | Corollary 12.2 | First moments | Both conclusions proved via Theorem 12.1 |
 | Proposition 12.3 | Gaussian moments | Proved uniformly in the full range for both primitive parities |
 
@@ -136,7 +136,7 @@ All declarations below are in the namespace PrimeVariance. The positive integer 
 
 ## Second proof of the main lower bound
 
-The existing proof uses the verified half-plane nonvanishing theorem. Work on the distinct argument of §§3–5 is tracked here.
+The primary proof of Theorems 1.1 and 1.2 now follows §§3–5. It is independent of the verified half-plane nonvanishing theorem. The same method applies in §12.
 
 * [RectangleCut.lean](../PrimeVariance/RectangleCut.lean) and [Bisection.lean](../PrimeVariance/Bisection.lean) give exact variable-prefix and dyadic decompositions.
 * [Bilinear.lean](../PrimeVariance/Bilinear.lean), [VaughanIdentity.lean](../PrimeVariance/VaughanIdentity.lean), [ConvolutionCut.lean](../PrimeVariance/ConvolutionCut.lean), [LinearCut.lean](../PrimeVariance/LinearCut.lean) and [Vaughan.lean](../PrimeVariance/Vaughan.lean) reduce the weighted family estimate to two finite hypotheses on character prefixes and rectangles.
@@ -145,3 +145,5 @@ The existing proof uses the verified half-plane nonvanishing theorem. Work on th
 * [ProfileEdges.lean](../PrimeVariance/ProfileEdges.lean), [DividedShifts.lean](../PrimeVariance/DividedShifts.lean) and [FibreSum.lean](../PrimeVariance/FibreSum.lean) handle partial summation and gcd classes. [LocalBand.lean](../PrimeVariance/LocalBand.lean) and [ConductorTotal.lean](../PrimeVariance/ConductorTotal.lean) sum all conductor ranges.
 * [DirectStage.lean](../PrimeVariance/DirectStage.lean) and [DirectMixed.lean](../PrimeVariance/DirectMixed.lean) prove Vaughan.proposition_2_1 directly for every $\kappa<\lambda/16$. The standalone statement is Vaughan.DirectMixed. The larger saving in PrimeResults.proposition_2_1 uses the separate proof of Dirichlet nonvanishing.
 * [OrdinaryPNT.lean](../PrimeVariance/OrdinaryPNT.lean) keeps the common sum over primes in the diagonal contribution, then evaluates that sum with Mathlib’s Chebyshev.tendsto_psi_div_atTop. [DirectLower.lean](../PrimeVariance/DirectLower.lean) proves Vaughan.theorem_1_2 and Vaughan.theorem_1_1, including both centres at every modulus.
+
+* For §12, Fractional.plateau_pairing in [FractionalWeights.lean](../PrimeVariance/FractionalWeights.lean) uses Vaughan.raw_on followed by Vaughan.raw_limit. Thus Fractional.lower and Fractional.firstMoment are independent of any hypothesis on zeros in the critical strip.

@@ -26,11 +26,11 @@ variable {f : ℝ → ℂ} {Φ : 𝓢(ℝ, ℂ)} {L ε δ : ℝ}
 
 /-- The two centres in Theorem 1.1 at every individual modulus in the range. -/
 theorem theorem_1_1 : IndividualLower :=
-  uniform_prime_twists.individual
+  Vaughan.theorem_1_1
 
 /-- Theorem 1.2 for each primitive parity family. -/
 theorem theorem_1_2 (hf : BoundedVariationOn f (Set.Icc 0 2)) : ConductorLower f :=
-  uniform_prime_twists.conductor hf
+  Vaughan.theorem_1_2 hf
 
 /-- The two short interval assertions in Theorem 1.5. -/
 theorem theorem_1_5 (hf : BoundedVariationOn f (Set.Icc 0 1)) : ShortLower f :=
@@ -80,7 +80,7 @@ theorem near_explicit {η : ℝ} (hh : 0 < η) (hu : η ≤ 1/18) :
 /-- Theorem 12.1 for each fixed exponent and both parities. -/
 theorem theorem_12_1 {k : ℕ} (hk : 2 ≤ k) (hf : BoundedVariationOn f (Set.Icc 0 2)) :
     Fractional.Lower k f :=
-  Fractional.lower uniform_prime_twists hk hf
+  Fractional.lower hk hf
 
 /-- Corollary 12.2, including the number of large values. -/
 theorem corollary_12_2 (hf : BoundedVariationOn f (Set.Icc 0 2))
