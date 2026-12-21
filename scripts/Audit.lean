@@ -328,3 +328,7 @@ import PrimeResults
 #print axioms PrimeVariance.Vaughan.Setting.dyadic_bound
 #print axioms PrimeVariance.Vaughan.Setting.combined
 #print axioms PrimeVariance.Vaughan.Setting.expansion
+#print axioms PrimeVariance.Vaughan.Stage.finite
+#print axioms PrimeVariance.Vaughan.finite_cost
+#print axioms PrimeVariance.Vaughan.direct_pairing
+#print axioms PrimeVariance.Vaughan.proposition_2_1

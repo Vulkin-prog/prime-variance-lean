@@ -9,7 +9,7 @@ Numbering follows the [published v1](https://doi.org/10.5281/zenodo.25442185). A
 | Theorem 1.3 | Exceptional moduli | Both conclusions proved via New.grh with fewer exceptions |
 | Corollary 1.4 | Positive bound below the two-thirds threshold | Stronger count proved via New.grh |
 | Theorem 1.5 | Short interval variance | Both conclusions and an extension proved via New.grh |
-| Proposition 2.1 | Mixed moment | Full asymptotic estimate proved via New.grh |
+| Proposition 2.1 | Mixed moment | Proved directly and with a stronger exponent via New.grh |
 | Proposition 2.2 | Test function cost | Proved with power saving and arbitrary squarefree subsets |
 | Lemma 4.1 | Large sieve | Proved for the operator and its adjoint |
 | Lemma 5.1 | Paired moment | Proved for Schwartz weights and all positive lengths |
@@ -141,3 +141,6 @@ The existing proof uses the verified half-plane nonvanishing theorem. Work on th
 * [RectangleCut.lean](../PrimeVariance/RectangleCut.lean) and [Bisection.lean](../PrimeVariance/Bisection.lean) give exact variable-prefix and dyadic decompositions.
 * [Bilinear.lean](../PrimeVariance/Bilinear.lean), [VaughanIdentity.lean](../PrimeVariance/VaughanIdentity.lean), [ConvolutionCut.lean](../PrimeVariance/ConvolutionCut.lean), [LinearCut.lean](../PrimeVariance/LinearCut.lean) and [Vaughan.lean](../PrimeVariance/Vaughan.lean) reduce the weighted family estimate to two finite hypotheses on character prefixes and rectangles.
 * [RectangleCosts.lean](../PrimeVariance/RectangleCosts.lean), [VaughanScales.lean](../PrimeVariance/VaughanScales.lean), [LongScales.lean](../PrimeVariance/LongScales.lean), [RectanglePrices.lean](../PrimeVariance/RectanglePrices.lean) and [PairedTests.lean](../PrimeVariance/PairedTests.lean) supply the two scale calculations. The required family and weight estimates are specified by Vaughan.Tests.
+* [PrimitivePrefix.lean](../PrimeVariance/PrimitivePrefix.lean) and [SmoothPrefix.lean](../PrimeVariance/SmoothPrefix.lean) supply the two Pólya–Vinogradov estimates. [UniformShifts.lean](../PrimeVariance/UniformShifts.lean), [Allowance.lean](../PrimeVariance/Allowance.lean) and [ConductorFamily.lean](../PrimeVariance/ConductorFamily.lean) verify all the hypotheses in Vaughan.Tests.
+* [ProfileEdges.lean](../PrimeVariance/ProfileEdges.lean), [DividedShifts.lean](../PrimeVariance/DividedShifts.lean) and [FibreSum.lean](../PrimeVariance/FibreSum.lean) handle partial summation and gcd classes. [LocalBand.lean](../PrimeVariance/LocalBand.lean) and [ConductorTotal.lean](../PrimeVariance/ConductorTotal.lean) sum all conductor ranges.
+* [DirectStage.lean](../PrimeVariance/DirectStage.lean) and [DirectMixed.lean](../PrimeVariance/DirectMixed.lean) prove Vaughan.proposition_2_1 directly for every $\kappa<\lambda/16$. The standalone statement is Vaughan.DirectMixed. The larger saving in PrimeResults.proposition_2_1 uses the separate proof of Dirichlet nonvanishing.

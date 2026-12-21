@@ -29,6 +29,8 @@ For a faster build of the arithmetic arguments alone, run **lake build PrimeVari
 
 [PrimeResults.lean](PrimeResults.lean) discharges the analytic hypothesis using **New.grh**. The resulting theorems have no assumption of Dirichlet GRH or any other unproved prime estimate. The proof of the mixed moment differs from the original argument in the article. The estimates and the deduction from nonvanishing are available separately in the smaller libraries.
 
+**[Proposition 2.1](PrimeVariance/DirectMixed.lean) also has a direct proof.** Vaughan’s identity, Pólya–Vinogradov, and the two large sieves yield every saving $\kappa<\lambda/16$ in the exponent. The direct proof uses no zero estimates for Dirichlet series.
+
 **[Theorem 1.1](PrimeVariance/Individual.lean), [Theorem 1.2](PrimeVariance/Conductor.lean), Proposition 2.1 and Lemma 10.1 are proved.** [The mixed estimate](PrimeVariance/MixedMoment.lean) gives a saving of any power below the slack in the band. [PrimeBridge.lean](PrimeBridge.lean) gives a separate route from Dirichlet nonvanishing to uniform prime estimates. [Hybrid.lean](PrimeVariance/Hybrid.lean) uses them to obtain the first term alone in Lemma 10.1.
 
 **[Theorem 1.5](PrimeVariance/Short.lean) is proved for both the class variance and each available primitive parity.** The new argument also proves the lower bound with coefficient $\frac32\log(q/(XZ)^{1/3})$ for $(XZ)^{1/3} X^\delta\le q\le Z\le X$. It is uniform in the origin of the interval inside $[0,2X]$. The [translated test cost](PrimeVariance/ShiftCost.lean) itself needs no hypothesis on primes.
