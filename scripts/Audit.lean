@@ -56,3 +56,8 @@ import PrimeVariance
 #print axioms PrimeVariance.Mixed.Block.combined
 #print axioms PrimeVariance.Mixed.conductor_total
 #print axioms PrimeVariance.Mixed.finite_mixed
+#print axioms PrimeVariance.Mixed.layers_of_diff
+#print axioms PrimeVariance.Mixed.sum_variation
+#print axioms PrimeVariance.Mixed.Grid.layers
+#print axioms PrimeVariance.Mixed.Grid.covers
+#print axioms PrimeVariance.Mixed.Grid.scheme

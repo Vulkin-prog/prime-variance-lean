@@ -211,3 +211,9 @@ $$
 Indeed, write the joint weight as a sum of prefixes in the prime variable, with coefficients that still depend on the shift. After separation, apply the prime bound and **Mixed.Window.mean_abs** to each prefix. Summing over the factorisations uses only the harmonic bound and $\sqrt{sa}\le e\sqrt P$. The second term of the sieve is absorbed by the first at the final scale since $\sqrt P\, M\le P\sqrt M$ and $q/r\ge 1$.
 
 This route trades the bilinear argument of §§4–7 for a strong uniform estimate on individual prime twists. The finite inequality is proved independently of how one obtains that estimate. Any use of a zero-free half-plane in a subsequent proof must be distinguished from the method of the paper.
+
+### Avoiding frequency separation for the alternative argument
+
+Let $x\ge 0$, $Z\ge 1$ and $0\le J\le 2$. On $(x,x+JZ]$ use the samples $f((n-x)/Z)$ for $f$ of bounded variation on $[0,J]$ and a smooth test $\Phi((m-x)/Z)$ supported there. With the prime bound available on each prefix, only variation in $n$ is needed. The last sample is kept separately. Interior differences have total cost bounded by the variation of $f$ times the supremum of $\Phi$, plus at most $3\sup |f|\sup |\Phi'|$. In particular no reinterpretation of point values at jumps is needed.
+
+For $r\mid q$, $q\le Z$, the shifts $k\ne 0$ in $m=\pm n+kr$ lie in two windows of length at most $6Z/r$, starting at the floors of $-2Z/r$ and $2x/r$. The real number $M$ in the preceding bound can therefore be taken to be $6Z/q$. The height $X$ need only dominate $2,Z,x+JZ$.
