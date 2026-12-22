@@ -43,6 +43,8 @@ The list may depend on $X,q$ and the parity. Once the list has been fixed, the c
 
 The [Lean statement](../ProofNotes/LateMixtures.lean) bounds explicit lower and upper envelopes for each character. Use **whole_ball** with **sixth**, **eighth** and **sixty_fourth** from [FirstConstants](../ProofNotes/FirstConstants.lean). More generally $1/6$ can be any $a<1/\sqrt{32}$ and $1/8$ any $0\le t<2^{-5/4}$, with $1/64$ replaced by any $c<(2^{-5/3}-t^{4/3})^3$. The one in the upper bound may be replaced by any positive error tolerance. The size multiplier $\delta$ and the threshold on $X$ may then depend on these choices. See [powers_below_two](../ProofNotes/LateResults.lean) for the list alone.
 
+The [explicit constants](endpoint-constants.md) give the first moment between $\sqrt\rho/12$ and $3/\sqrt\rho$ times $MN$, with a common set of at least $\rho^2 M/1024$ characters at threshold $N/8$.
+
 ## Cost of changing one weight
 
 Let $I=(x,Y]$ where $x\ge0$, $Z=Y-x$, $Y\le2Z^2$ and $\ell=\log Z$. For two weights $g,h$ as above with $Y$ in place of $2X$, and arbitrary $|z_n|\le B$, the [mean square estimate](../ProofNotes/LateEnergy.lean) is

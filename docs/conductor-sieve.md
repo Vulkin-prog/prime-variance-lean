@@ -49,6 +49,8 @@ $$
 
 Moreover $\sum_{\chi\in F}\sum_{g\in G}|A_\chi(f)-A_{\chi,g}(f)|^2=o(MN^2)$. The list is selected before summing over the characters. [individual_simultaneous](../ProofNotes/ConductorWeights.lean) bounds the two moments using [explicit envelopes](../ProofNotes/ConductorMany.lean), so each character may use a different member of the chosen list.
 
+The [explicit version](endpoint-constants.md) permits every $C>4/\rho$ when $0<\rho\le1$. It uses the error $e^4 R^2 E$ and treats the small primes and the parity exactly before applying the sieve.
+
 ## Why the number of prime factors drops out
 
 For $s$ a subset of the prime divisors of $q$ put $d_s=\prod_{p\in s}p$. The condition $J_s(\chi)=1$ that $d_s\mid q/\operatorname{cond}\chi$ selects exactly the [lifts](../ProofNotes/ConductorLevel.lean) from $q/d_s$. Under the uniform law on all characters modulo $q$, its probability is
