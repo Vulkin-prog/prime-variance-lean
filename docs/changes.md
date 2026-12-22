@@ -808,3 +808,9 @@ applies to the normalised prime sum and the negative of the sum over zeros. Choo
 ### One exceptional set and simultaneous large values
 
 [The same estimates](prime-counts.md#a-single-exceptional-set) extend to the direct exceptional set of 1.3, the prescribed tradeoff in §9 and the fractional moments of 12.1. The proof of 12.2 gives an additional conclusion. In each block, a positive proportion of the primitive characters of either prescribed parity give large complex sums **simultaneously** for $\Lambda$, $\log p$ and prime counts scaled by $\log X$. On this subfamily the sums even agree to within $O_\delta(\sqrt X)$, whereas their magnitudes are at least $c_\delta\sqrt{X\log X}$. The extra input is the estimate $\sum_{p\le X}\log^2(X/p)\le32X$, followed by the large sieve already used in the paper.
+
+### Local removal of prime powers
+
+[The interval argument](interval-counts.md) isolates an elementary bound for the weight of the proper powers in $(x,x+Z]$. For $Z\ge1$ and $0\le x\le2Z^2-Z$ their total von Mangoldt weight is $O(\sqrt Z)$, uniformly in the origin. The proof subtracts the two Costa–Pereira inequalities at different endpoints, then estimates the two resulting short prime sums with binomial coefficients. This avoids applying an estimate of size $O(\sqrt{x+Z})$ to the shortest intervals of §11.
+
+The [composition with nonvanishing](../ProofNotes/LocalMain.lean) extends the moving-interval lower bound and the stronger exceptional-set count to ordinary prime counts. The interval weight uses $\log(x+Z)$ even at small origins. The logarithmic loss at the left endpoint is offset by the vanishing of the test there. All three weights have one exceptional set of size at most $X^\nu(1+P^2/Q)$ in Theorem 1.3. The paper’s 21 comparison targets are unaffected.

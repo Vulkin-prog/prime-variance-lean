@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Compile the proof notes without changing the comparison interface."""
+import argparse
 import os
 import re
 import subprocess
@@ -26,11 +27,26 @@ MODULES = {
     "CountExceptions": "PrimeVariance.Unweighted",
     "CountFractional": "PrimeVariance.Unweighted",
     "CountBlock": "PrimeVariance.Unweighted",
+    "LocalPowers": "PrimeVariance.Unweighted",
+    "LocalCounts": "PrimeVariance.Unweighted",
+    "LocalSignal": "PrimeVariance.Unweighted",
+    "LocalPair": "PrimeVariance.Unweighted",
+    "LocalLower": "PrimeVariance.Unweighted",
+    "LocalVariance": "PrimeVariance.Unweighted",
+    "CountTwists": "PrimeVariance.Unweighted",
+    "LocalMain": "PrimeVariance.Unweighted",
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
-def audit(build):
+def audit(build, without_composition):
+    modules = dict(MODULES)
+    if {p.stem for p in Path("ProofNotes").glob("*.lean")} != set(modules):
+        raise SystemExit("Check the list of modules in the proof notes.")
+    if without_composition:
+        del modules["LocalMain"]
+        print("Skipping the final composition with PrimeResults.")
+    expected = 251 if without_composition else 256
     folder = Path("ProofNotes")
     (build / folder).mkdir()
     env = os.environ.copy()
@@ -38,17 +54,17 @@ def audit(build):
     env["LEAN_PATH"] = os.pathsep.join([str(build), *roots])
     lean = ["lean", "-DautoImplicit=false"]
     names = []
-    for module, namespace in MODULES.items():
+    for module, namespace in modules.items():
         src = folder / (module + ".lean")
         dst = build / folder / (module + ".olean")
         subprocess.run(lean + ["-o", dst, src], check=True, env=env)
         declarations = re.findall(r"^theorem\s+(\S+)", src.read_text(), re.M)
         names.extend(namespace + "." + n for n in declarations)
-    if len(names) != 206 or len(set(names)) != len(names):
+    if len(names) != expected or len(set(names)) != len(names):
         raise SystemExit("Check the list of theorems in the proof notes.")
     script = build / "Audit.lean"
     script.write_text(
-        "".join(f"import ProofNotes.{m}\n" for m in MODULES)
+        "".join(f"import ProofNotes.{m}\n" for m in modules)
         + "".join(f"#print axioms {n}\n" for n in names)
     )
     output = subprocess.check_output(lean + [script.name], cwd=build, env=env, text=True)
@@ -68,6 +84,10 @@ def audit(build):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--without-composition", action="store_true",
+                        help="omit only the five theorems importing PrimeResults")
+    args = parser.parse_args()
     os.chdir(Path(__file__).resolve().parents[1])
     with tempfile.TemporaryDirectory() as tmp:
-        audit(Path(tmp))
+        audit(Path(tmp), args.without_composition)

@@ -37,10 +37,16 @@ The Lean declarations are **PrimeVariance.Law.FactorialLimit.tendsto**, **PrimeV
 
 ## Reproduction on this branch
 
-From the repository root with Lean 4.37.1 run
+For the complete check, including the composition with half-plane nonvanishing, use Lean 4.37.1 in the repository root.
 
     lake exe cache get
-    lake build PrimeVariance.ShiftCost PrimeVariance.MomentLimit PrimeVariance.ConductorDensity PrimeVariance.Cost PrimeVariance.PrimeDivisors PrimeVariance.BandError PrimeVariance.DirectLower PrimeVariance.Tradeoff PrimeVariance.Fractional PrimeVariance.FirstMoment
+    lake build PrimeResults
     lake env python3 scripts/check_proof_notes.py
 
-The script compiles all the files in [ProofNotes](../ProofNotes) in a temporary directory, then checks the axioms of all 206 theorems. They cover the distributional limit, [counting by parity](parity-count.md), the [translated test](translated-sampling.md), the [main term on sharp bands](sharp-moment.md) and [ordinary prime counts](prime-counts.md). The only permitted axioms are propext, Classical.choice and Quot.sound. OpenAI Codex (GPT-6) developed and checked these proofs.
+For the 251 proofs and implications that can be compiled without `PrimeResults` use the shorter build below. The switch omits just the five final applications in [LocalMain.lean](../ProofNotes/LocalMain.lean).
+
+    lake exe cache get
+    lake build PrimeVariance.ShiftCost PrimeVariance.MomentLimit PrimeVariance.ConductorDensity PrimeVariance.Cost PrimeVariance.PrimeDivisors PrimeVariance.BandError PrimeVariance.DirectLower PrimeVariance.Tradeoff PrimeVariance.Fractional PrimeVariance.FirstMoment PrimeVariance.Short
+    lake env python3 scripts/check_proof_notes.py --without-composition
+
+In the complete check the script compiles all the files in [ProofNotes](../ProofNotes) in a temporary directory, then checks the axioms of all 256 theorems. They cover the distributional limit, [counting by parity](parity-count.md), the [translated test](translated-sampling.md), the [main term on sharp bands](sharp-moment.md), [ordinary prime counts](prime-counts.md) and [moving intervals](interval-counts.md). The only permitted axioms are propext, Classical.choice and Quot.sound. OpenAI Codex (GPT-6) developed and checked these proofs.

@@ -127,6 +127,12 @@ $$
 
 Cauchy–Schwarz and the estimate on the higher powers give $\sum_\chi (M_\chi-m_\chi)\ll Q^2\sqrt X$. Thus Corollary 12.2 supplies the lower bound for the mean of $m_\chi$ and the upper bound for the mean of $M_\chi$. The second moment of $m_\chi$ is bounded by that of $A_\chi$, so a positive proportion has large minimum. Discarding characters with $|U_\chi-T_\chi|>C_\delta\sqrt X$ for a sufficiently large fixed $C_\delta$ proves the assertion. See [CountBlock.lean](../ProofNotes/CountBlock.lean), especially `discrepancy_second`, `first_joint` and `joint_approximation`.
 
+## Smaller exceptional sets from nonvanishing
+
+All the arguments above use the direct method and the ordinary prime number theorem in Mathlib. They are independent of half-plane nonvanishing. The [alternative proof](../ProofNotes/CountTwists.lean) starts from `UniformTwists`. For the common set, it gives the bound $X^\nu(1+P^2/Q)$ in the range of Theorem 1.3. With $s=\eta+c<1/6$ in the prescribed version, the exponent becomes $3\eta+2c+\nu$. In particular, at most $X^\xi$ exceptions suffice with $\eta=c=\min(\xi/6,1/18)$.
+
+[LocalMain.lean](../ProofNotes/LocalMain.lean) supplies this input from the included nonvanishing proof. See also the [interval version](interval-counts.md), which uses the same input.
+
 ## Scope and verification
 
-The argument uses the ordinary prime number theorem in Mathlib and the direct proof of the paper. It has no input from GRH. These are additional consequences of the method. No claim of historical priority is intended. OpenAI Codex (GPT-6) developed and checked these proofs while reviewing the normalization in §1. The [instructions for reproducing the audit](exponential-law.md#reproduction-on-this-branch) use Lean 4.37.1. The 21 targets in the [original comparison](https://github.com/Vulkin-prog/prime-variance-lean/tree/ee507c1dca1c2d8ad825ade691d9069d1abea1ce) remain unchanged.
+These are additional consequences of the method. No claim of historical priority is intended. OpenAI Codex (GPT-6) developed and checked these proofs while reviewing the normalization in §1. The [instructions for reproducing the audit](exponential-law.md#reproduction-on-this-branch) use Lean 4.37.1. The 21 targets in the [original comparison](https://github.com/Vulkin-prog/prime-variance-lean/tree/ee507c1dca1c2d8ad825ade691d9069d1abea1ce) remain unchanged.

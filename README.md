@@ -3,6 +3,7 @@
 **Proof notes.** This branch supplements the [version selected for the single comparison](https://github.com/Vulkin-prog/prime-variance-lean/tree/ee507c1dca1c2d8ad825ade691d9069d1abea1ce). The 21 targets below are unchanged.
 
 * [Counting primes with weight one](docs/prime-counts.md) at individual moduli, outside a common exceptional set in §1 and in the fractional moments of §12. In each block a positive proportion of the characters give large sums in all three normalizations.
+* [Moving intervals](docs/interval-counts.md) for ordinary prime counts, with an elementary bound on the proper prime powers in each interval.
 * [Two-sided estimate for Proposition 2.2](docs/sharp-moment.md) with a formula for the main term on any subset of the band.
 * [Translated test in §11](docs/translated-sampling.md) with one power margin.
 * [Number of primitive characters in Corollary 12.2](docs/parity-count.md) with the leading constant and an explicit error.
