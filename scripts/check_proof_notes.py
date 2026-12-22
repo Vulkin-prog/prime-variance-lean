@@ -153,6 +153,32 @@ MODULES = {
     "SliceInput": "PrimeVariance.DensityProof",
     "SliceLine": "PrimeVariance.DensityProof",
     "SliceMain": "PrimeVariance.DensityProof",
+    "IntervalGroups": "PrimeVariance.IntervalPair",
+    "IntervalRegroup": "PrimeVariance.IntervalPair",
+    "IntervalCosts": "PrimeVariance.IntervalPair",
+    "IntervalBox": "PrimeVariance.IntervalPair",
+    "IntervalScale": "PrimeVariance.IntervalPair",
+    "IntervalOctave": "PrimeVariance.IntervalPair",
+    "IntervalPrefix": "PrimeVariance.IntervalPair",
+    "IntervalSupport": "PrimeVariance.IntervalPair",
+    "IntervalMass": "PrimeVariance.IntervalPair",
+    "IntervalProducts": "PrimeVariance.IntervalPair",
+    "IntervalFourth": "PrimeVariance.IntervalPair",
+    "IntervalPairing": "PrimeVariance.IntervalPair",
+    "IntervalRoom": "PrimeVariance.IntervalPair",
+    "IntervalBand": "PrimeVariance.IntervalPair",
+    "IntervalLarge": "PrimeVariance.IntervalPair",
+    "IntervalTotal": "PrimeVariance.IntervalPair",
+    "IntervalStage": "PrimeVariance.IntervalPair",
+    "IntervalAverage": "PrimeVariance.IntervalPair",
+    "IntervalEntry": "PrimeVariance.IntervalPair",
+    "IntervalSlack": "PrimeVariance.IntervalPair",
+    "IntervalMixed": "PrimeVariance.IntervalPair",
+    "IntervalPrimitive": "PrimeVariance.IntervalPair",
+    "IntervalLift": "PrimeVariance.IntervalPair",
+    "IntervalLower": "PrimeVariance.IntervalPair",
+    "IntervalForms": "PrimeVariance.IntervalPair",
+    "IntervalMain": "PrimeVariance.IntervalPair",
     "LocalMain": "PrimeVariance.Unweighted",
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
@@ -163,12 +189,13 @@ def audit(build, without_composition):
     if {p.stem for p in Path("ProofNotes").glob("*.lean")} != set(modules):
         raise SystemExit("Check the list of modules in the proof notes.")
     if without_composition:
+        del modules["IntervalMain"]
         del modules["SliceMain"]
         del modules["LocalMain"]
         del modules["JointMain"]
         del modules["WindowZeta"]
         print("Skipping the final composition with PrimeResults.")
-    expected = 1005 if without_composition else 1026
+    expected = 1134 if without_composition else 1156
     folder = Path("ProofNotes")
     (build / folder).mkdir()
     env = os.environ.copy()
@@ -208,7 +235,7 @@ def audit(build, without_composition):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--without-composition", action="store_true",
-                        help="omit only the twenty-one theorems importing PrimeResults")
+                        help="omit only the twenty-two theorems importing PrimeResults")
     args = parser.parse_args()
     os.chdir(Path(__file__).resolve().parents[1])
     with tempfile.TemporaryDirectory() as tmp:

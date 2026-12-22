@@ -2,6 +2,7 @@
 
 **Proof notes.** This branch supplements the [version selected for the single comparison](https://github.com/Vulkin-prog/prime-variance-lean/tree/ee507c1dca1c2d8ad825ade691d9069d1abea1ce). The 21 targets below are unchanged.
 
+* [A wider band in §11](docs/interval-pairing.md). At $X^{4/5}\le q\le Z\le X$ the factor $3/2$ follows from the ordinary short prime count alone. There is also a gain below $X^{4/5}$. The mixed estimate needs no prime count.
 * [From (9.1) to Proposition 8.1](docs/density-route.md). A smooth cutoff takes the exact sharp values at all integers. The resulting bounds hold for every prefix at once. The proof isolates the density input and recovers the published exponent $E(v)$.
 * [Explicit first moment and proportion at a single modulus](docs/endpoint-constants.md) for Corollary 12.2. For $0<\rho\le1$, if $X/(\log X)^{1-\rho}\le q\le X$ and $q\not\equiv2\bmod4$, the normalized first moment is at least $\sqrt\rho/12$. A fraction at least $\rho^2/1024$ of either primitive parity reaches $1/8$.
 * [How many prime weights can share the same characters?](docs/weight-lists.md) A list of size $\delta(\log X)^2$ is admissible. For the larger family of complex perturbations with coefficient norm at most one, the exponent two is optimal.
