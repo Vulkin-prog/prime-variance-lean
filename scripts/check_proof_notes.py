@@ -76,6 +76,18 @@ MODULES = {
     "DivisorConstant": "PrimeVariance.Fractional",
     "TotientConstant": "PrimeVariance.Fractional",
     "PrimitiveProduct": "PrimeVariance.Fractional",
+    "InducedSigns": "PrimeVariance.AtOne",
+    "InducedNorm": "PrimeVariance.AtOne",
+    "InducedHeight": "PrimeVariance.AtOne",
+    "InducedWeights": "PrimeVariance.AtOne",
+    "SignGram": "PrimeVariance.AtOne",
+    "SignEstimate": "PrimeVariance.AtOne",
+    "SignAgreement": "PrimeVariance.AtOne",
+    "FourthThirdSign": "PrimeVariance.AtOne",
+    "StableThird": "PrimeVariance.AtOne",
+    "LimitSample": "PrimeVariance.AtOne",
+    "FirstConstants": "PrimeVariance.AtOne",
+    "IndividualFirst": "PrimeVariance.AtOne",
     "LocalMain": "PrimeVariance.Unweighted",
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
@@ -90,7 +102,7 @@ def audit(build, without_composition):
         del modules["JointMain"]
         del modules["WindowZeta"]
         print("Skipping the final composition with PrimeResults.")
-    expected = 569 if without_composition else 588
+    expected = 648 if without_composition else 667
     folder = Path("ProofNotes")
     (build / folder).mkdir()
     env = os.environ.copy()
@@ -115,7 +127,7 @@ def audit(build, without_composition):
     print(output, end="")
     verified = set()
     for line in output.splitlines():
-        match = re.fullmatch(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", line)
+        match = re.fullmatch(r"'(\S+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", line)
         if not match:
             continue
         name, axioms = match.groups()

@@ -846,3 +846,7 @@ The [direct variant for arbitrary sets](sparse-sets.md#the-direct-sieve-on-the-s
 ## §3 · Exact parity support and sharp normalization
 
 The [finite classification](parity-count.md#exact-support-and-optimal-constants-in-3) tightens the error in (3.2) to $1/2$. Outside $q\equiv2\bmod4$ both signs occur except at $1,3,4,12$. For every nonempty parity family of size $m$ the bounds $4q\le5m\tau(q)^2$ and $15\varphi(q)^2\le64qm\le64\varphi(q)^2$ are sharp. Equality examples are checked in Lean. In particular the factor $4$ in the eventual upper bound on $q/(m\tau(q)^2)$ can be replaced by $5/4$ whenever the quotient is defined.
+
+## §§7 and 12 · First moments at one modulus
+
+The [single-modulus estimates](first-individual.md) combine the lower fractional moments with the upper bounds near the endpoint. They apply the minimum before averaging, so the characters in the large-values conclusion are common to $\psi$, $\theta$ and $(\log X)\pi$. The family in Theorem 12.1 can also be replaced by all nonprincipal characters of one parity with mass $\varphi(q)/2$, including at even moduli with no primitive characters. The first-moment argument for a fixed modulus has a narrower range than the block argument of Corollary 12.2. The single comparison on the main branch is unchanged.

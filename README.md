@@ -2,6 +2,7 @@
 
 **Proof notes.** This branch supplements the [version selected for the single comparison](https://github.com/Vulkin-prog/prime-variance-lean/tree/ee507c1dca1c2d8ad825ade691d9069d1abea1ce). The 21 targets below are unchanged.
 
+* [First moments at a single modulus](docs/first-individual.md) for all three prime sums on the same characters. The lower bound (12.1) extends to the nonprincipal characters of either parity, including at $q\equiv 2\bmod 4$.
 * [Asymptotic formulas near the length of the interval](docs/endpoints.md) for all moduli in a logarithmic range, with separate bounds at each primitive parity.
 * [Sparse sets and weights on the moduli](docs/sparse-sets.md) with a power saving for the final comparison of §9 and lower bounds on arbitrary subsets. The direct sieve and the argument through nonvanishing give the same leading coefficient for sets of at least $\sqrt X$ moduli above $\sqrt X$.
 * [The pair formula in §1](docs/pairs.md) and a matching asymptotic near the upper endpoint for all three variances, with a proof of the required bound on prime pairs.
