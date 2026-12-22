@@ -43,10 +43,10 @@ For the complete check, including the composition with half-plane nonvanishing, 
     lake build PrimeResults
     lake env python3 scripts/check_proof_notes.py
 
-For the 251 proofs and implications that can be compiled without `PrimeResults` use the shorter build below. The switch omits just the five final applications in [LocalMain.lean](../ProofNotes/LocalMain.lean).
+For the 368 proofs and implications that can be compiled without `PrimeResults` use the shorter build below. The switch omits just the five final applications in [LocalMain.lean](../ProofNotes/LocalMain.lean).
 
     lake exe cache get
-    lake build PrimeVariance.ShiftCost PrimeVariance.MomentLimit PrimeVariance.ConductorDensity PrimeVariance.Cost PrimeVariance.PrimeDivisors PrimeVariance.BandError PrimeVariance.DirectLower PrimeVariance.Tradeoff PrimeVariance.Fractional PrimeVariance.FirstMoment PrimeVariance.Short
+    lake build PrimeVariance.ShiftCost PrimeVariance.MomentLimit PrimeVariance.ConductorDensity PrimeVariance.Cost PrimeVariance.PrimeDivisors PrimeVariance.BandError PrimeVariance.DirectLower PrimeVariance.Tradeoff PrimeVariance.Fractional PrimeVariance.FirstMoment PrimeVariance.Short PrimeVariance.Variance PrimeVariance.WeightBound PrimeVariance.Count
     lake env python3 scripts/check_proof_notes.py --without-composition
 
-In the complete check the script compiles all the files in [ProofNotes](../ProofNotes) in a temporary directory, then checks the axioms of all 256 theorems. They cover the distributional limit, [counting by parity](parity-count.md), the [translated test](translated-sampling.md), the [main term on sharp bands](sharp-moment.md), [ordinary prime counts](prime-counts.md) and [moving intervals](interval-counts.md). The only permitted axioms are propext, Classical.choice and Quot.sound. OpenAI Codex (GPT-6) developed and checked these proofs.
+In the complete check the script compiles all the files in [ProofNotes](../ProofNotes) in a temporary directory, then checks the axioms of all 373 theorems. They cover the distributional limit, [counting by parity](parity-count.md), the [translated test](translated-sampling.md), the [main term on sharp bands](sharp-moment.md), [ordinary prime counts](prime-counts.md), [moving intervals](interval-counts.md) and the [pair expansion](pairs.md). The only permitted axioms are propext, Classical.choice and Quot.sound. OpenAI Codex (GPT-6) developed and checked these proofs.

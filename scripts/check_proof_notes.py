@@ -34,6 +34,19 @@ MODULES = {
     "LocalLower": "PrimeVariance.Unweighted",
     "LocalVariance": "PrimeVariance.Unweighted",
     "CountTwists": "PrimeVariance.Unweighted",
+    "PairFormula": "PrimeVariance.Pairs",
+    "PairSize": "PrimeVariance.Pairs",
+    "PairFamilies": "PrimeVariance.Pairs",
+    "PairEndpoint": "PrimeVariance.Pairs",
+    "PairPeriod": "PrimeVariance.Pairs",
+    "PairLocal": "PrimeVariance.Pairs",
+    "PairGram": "PrimeVariance.Pairs",
+    "PairSieve": "PrimeVariance.Pairs",
+    "PairLog": "PrimeVariance.Pairs",
+    "PairEuler": "PrimeVariance.Pairs",
+    "PairShifts": "PrimeVariance.Pairs",
+    "PairWeights": "PrimeVariance.Pairs",
+    "PairAsymptotic": "PrimeVariance.Pairs",
     "LocalMain": "PrimeVariance.Unweighted",
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
@@ -46,7 +59,7 @@ def audit(build, without_composition):
     if without_composition:
         del modules["LocalMain"]
         print("Skipping the final composition with PrimeResults.")
-    expected = 251 if without_composition else 256
+    expected = 368 if without_composition else 373
     folder = Path("ProofNotes")
     (build / folder).mkdir()
     env = os.environ.copy()

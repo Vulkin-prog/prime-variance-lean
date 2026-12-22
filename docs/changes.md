@@ -814,3 +814,13 @@ applies to the normalised prime sum and the negative of the sum over zeros. Choo
 [The interval argument](interval-counts.md) isolates an elementary bound for the weight of the proper powers in $(x,x+Z]$. For $Z\ge1$ and $0\le x\le2Z^2-Z$ their total von Mangoldt weight is $O(\sqrt Z)$, uniformly in the origin. The proof subtracts the two Costa–Pereira inequalities at different endpoints, then estimates the two resulting short prime sums with binomial coefficients. This avoids applying an estimate of size $O(\sqrt{x+Z})$ to the shortest intervals of §11.
 
 The [composition with nonvanishing](../ProofNotes/LocalMain.lean) extends the moving-interval lower bound and the stronger exceptional-set count to ordinary prime counts. The interval weight uses $\log(x+Z)$ even at small origins. The logarithmic loss at the left endpoint is offset by the vanishing of the test there. All three weights have one exceptional set of size at most $X^\nu(1+P^2/Q)$ in Theorem 1.3. The paper’s 21 comparison targets are unaffected.
+
+## §1 · Direct expansion and the range near X
+
+[The pair formula](pairs.md) proves (1.3) with the strict restriction $1\le h<X/q$. The argument extends to any interval with real endpoints and any signed real weights. For $q\le A X^{3/4}$, the subtraction is at least $X^{5/4}/(4A)$ once $X$ is large. The diagonal is asymptotic to $X\log X$ throughout $1\le q\le X$. The exact identity $\varphi^*(r^2)=\varphi(r)^2$ gives the sequence $q=(n!)^2$ of admissible moduli for which the primitive proportion tends to zero.
+
+For $1\le q\le X$, an elementary upper bound sieve for pairs gives
+$$
+ |V_w(X,q)-X\log X|\le\varepsilon X\log X+C X^2/\varphi(q)
+$$
+with an absolute $C$ for every $\varepsilon>0$ and all sufficiently large $X$. It applies to the Mangoldt weight, the weight $\log p$ on primes only, and the weight $\log X$ on primes only. In particular the unweighted prime counts have variance asymptotic to $X/\log X$ when $X/\varphi(q)=o(\log X)$. This supplements the lower bounds at the top of the range. The proof uses the ordinary prime number theorem. The 21 targets for comparison are unchanged.
