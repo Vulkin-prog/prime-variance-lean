@@ -17,6 +17,8 @@ Write $m_\chi$ and $B_\chi$ for the minimum and maximum of their absolute values
 
 In the first row $\#F=M$ for odd characters and $\#F=M-1$ for even characters. Hence the lower bounds remain valid with the actual cardinality. In the second row, for $\log 2<\beta$ and $\beta+\gamma<1$ the estimates apply throughout $X/L^\gamma\le q\le X$ with $q\not\equiv2\bmod4$ after excluding $\{q\le X:2^{\omega(q)}>L^\beta\}$. The [same exceptional set](endpoints.md) has size $O_\beta(Y/L^{z\log z-z+1})$ up to any $Y\in[\sqrt X,X]$, with $z=\beta/\log 2$.
 
+For a primitive family **without any condition on the number of prime factors**, the [conductor sieve](conductor-sieve.md) gives the same order of magnitude for the entire logarithmic range. The constants for the first moment and the proportion of large values then depend on $\rho$.
+
 ## Simultaneous lower bounds
 
 For every fixed $\varepsilon>0$ one has

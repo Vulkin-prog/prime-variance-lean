@@ -850,3 +850,7 @@ The [finite classification](parity-count.md#exact-support-and-optimal-constants-
 ## §§7 and 12 · First moments at one modulus
 
 The [single-modulus estimates](first-individual.md) combine the lower fractional moments with the upper bounds near the endpoint. They apply the minimum before averaging, so the characters in the large-values conclusion are common to $\psi$, $\theta$ and $(\log X)\pi$. The family in Theorem 12.1 can also be replaced by all nonprincipal characters of one parity with mass $\varphi(q)/2$, including at even moduli with no primitive characters. The first-moment argument for a fixed modulus has a narrower range than the block argument of Corollary 12.2. The single comparison on the main branch is unchanged.
+
+## §12 · All primitive families near the endpoint
+
+The [conductor sieve](conductor-sieve.md) gives an individual version of Corollary 12.2 on $X/(\log X)^{1-\rho}\le q\le X$ for both primitive parities at every $q\not\equiv2\bmod4$. It removes the condition on $2^{\omega(q)}$ at the cost of a constant depending on $\rho$. The threshold for a positive proportion is any fixed $t<2^{-5/4}$ in units of $\|f\|_2\sqrt{X\log X}$. The comparison of weights also extends to lists of growing length. The proof uses a square of a truncated divisor sum over the missing prime factors in the conductor. The leading diagonal is the same at every level because the original coprimality condition is retained.
