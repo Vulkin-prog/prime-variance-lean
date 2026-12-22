@@ -2,6 +2,7 @@
 
 **Proof notes.** This branch supplements the [version selected for the single comparison](https://github.com/Vulkin-prog/prime-variance-lean/tree/ee507c1dca1c2d8ad825ade691d9069d1abea1ce). The 21 targets below are unchanged.
 
+* [Counting primes with weight one](docs/prime-counts.md) at every modulus in the range of Theorem 1.1.
 * [Two-sided estimate for Proposition 2.2](docs/sharp-moment.md) with a formula for the main term on any subset of the band.
 * [Translated test in §11](docs/translated-sampling.md) with one power margin.
 * [Number of primitive characters in Corollary 12.2](docs/parity-count.md) with the leading constant and an explicit error.

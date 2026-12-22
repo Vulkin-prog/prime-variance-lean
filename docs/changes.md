@@ -800,3 +800,7 @@ applies to the normalised prime sum and the negative of the sum over zeros. Choo
 ## A matching lower bound for the cost in §6
 
 [The sharp test](sharp-moment.md) has a second moment with an explicit main term given by the overlap of the coprime slices. For a full band the difference between this term and the upper bound of Proposition 2.2, after dividing by the energy and by $X$, is at most $C+2\log\log X$. For arbitrary subsets a power saving holds relative to the formula with the intersections retained, in the form of an additive error $X^{-\lambda+\varepsilon}$ after dividing by $X$. This result addresses the norm of the test used in the proof. It makes no prediction of equality for the variance of primes.
+
+## Counting primes without logarithmic weights
+
+[The prime-counting variant](prime-counts.md) proves the lower bound for the actual numbers of primes in the reduced classes, with the coefficient in 1.1 on the scale $X/\log X$. It also treats both primitive parity families. The proof uses a moving weight bounded by four, then removes the small primes and proper powers at a total cost of $O(\sqrt X)$ per character. The uniformity comes from the finite estimates behind Proposition 2.1. Simply substituting a varying weight in the published fixed-weight theorem would leave a gap.

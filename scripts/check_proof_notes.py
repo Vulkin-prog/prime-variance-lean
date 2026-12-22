@@ -17,6 +17,11 @@ MODULES = {
     "LowerSlice": "PrimeVariance.BandOverlap",
     "Polarization": "PrimeVariance.BandOverlap",
     "SharpMoment": "PrimeVariance.BandOverlap",
+    "CountingWeight": "PrimeVariance.Unweighted",
+    "CountingPairing": "PrimeVariance.Unweighted",
+    "CountingPowers": "PrimeVariance.Unweighted",
+    "CountingMass": "PrimeVariance.Unweighted",
+    "PrimeNumbers": "PrimeVariance.Unweighted",
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -35,7 +40,7 @@ def audit(build):
         subprocess.run(lean + ["-o", dst, src], check=True, env=env)
         declarations = re.findall(r"^theorem\s+(\S+)", src.read_text(), re.M)
         names.extend(namespace + "." + n for n in declarations)
-    if len(names) != 117 or len(set(names)) != len(names):
+    if len(names) != 169 or len(set(names)) != len(names):
         raise SystemExit("Check the list of theorems in the proof notes.")
     script = build / "Audit.lean"
     script.write_text(
