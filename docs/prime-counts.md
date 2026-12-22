@@ -133,6 +133,8 @@ All the arguments above use the direct method and the ordinary prime number theo
 
 [LocalMain.lean](../ProofNotes/LocalMain.lean) supplies this input from the included nonvanishing proof. See also the [interval version](interval-counts.md), which uses the same input.
 
+[A refinement of the last comparison in §9](sparse-sets.md) removes the additive one, obtains a power saving and allows arbitrary probabilities on the moduli.
+
 ## Scope and verification
 
 These are additional consequences of the method. No claim of historical priority is intended. OpenAI Codex (GPT-6) developed and checked these proofs while reviewing the normalization in §1. The [instructions for reproducing the audit](exponential-law.md#reproduction-on-this-branch) use Lean 4.37.1. The 21 targets in the [original comparison](https://github.com/Vulkin-prog/prime-variance-lean/tree/ee507c1dca1c2d8ad825ade691d9069d1abea1ce) remain unchanged.

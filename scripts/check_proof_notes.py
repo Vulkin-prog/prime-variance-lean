@@ -47,6 +47,12 @@ MODULES = {
     "PairShifts": "PrimeVariance.Pairs",
     "PairWeights": "PrimeVariance.Pairs",
     "PairAsymptotic": "PrimeVariance.Pairs",
+    "JointBounds": "PrimeVariance.Exceptions",
+    "JointTail": "PrimeVariance.Exceptions",
+    "JointGrid": "PrimeVariance.Exceptions",
+    "JointWeights": "PrimeVariance.Exceptions",
+    "JointAverage": "PrimeVariance.Exceptions",
+    "JointMain": "PrimeVariance.Exceptions",
     "LocalMain": "PrimeVariance.Unweighted",
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
@@ -58,8 +64,9 @@ def audit(build, without_composition):
         raise SystemExit("Check the list of modules in the proof notes.")
     if without_composition:
         del modules["LocalMain"]
+        del modules["JointMain"]
         print("Skipping the final composition with PrimeResults.")
-    expected = 368 if without_composition else 373
+    expected = 401 if without_composition else 414
     folder = Path("ProofNotes")
     (build / folder).mkdir()
     env = os.environ.copy()
@@ -99,7 +106,7 @@ def audit(build, without_composition):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--without-composition", action="store_true",
-                        help="omit only the five theorems importing PrimeResults")
+                        help="omit only the thirteen theorems importing PrimeResults")
     args = parser.parse_args()
     os.chdir(Path(__file__).resolve().parents[1])
     with tempfile.TemporaryDirectory() as tmp:

@@ -824,3 +824,9 @@ $$
  |V_w(X,q)-X\log X|\le\varepsilon X\log X+C X^2/\varphi(q)
 $$
 with an absolute $C$ for every $\varepsilon>0$ and all sufficiently large $X$. It applies to the Mangoldt weight, the weight $\log p$ on primes only, and the weight $\log X$ on primes only. In particular the unweighted prime counts have variance asymptotic to $X/\log X$ when $X/\varphi(q)=o(\log X)$. This supplements the lower bounds at the top of the range. The proof uses the ordinary prime number theorem. The 21 targets for comparison are unchanged.
+
+## §9 · The endpoint of the comparison and sparse sets of moduli
+
+The [refinement of the count through nonvanishing](sparse-sets.md) gives at most $P^2/(QX^b)$ exceptions to (1.6) and (1.7) for some $b=b(\varepsilon,f)>0$. The count is zero for $P^3\le X$. In particular, when the signal is small the proof uses the individual bounds to remove the additive one. The normalized estimate also applies with $P=\sqrt X$.
+
+For any set of $k\ge X^r$ distinct moduli in $[X^\alpha,X]$, the average lower coefficient for $V(X,q)/(X\log X)$ is at least $\min(\alpha-1/2,(3\alpha+r)/2-1)-o(1)$. The estimate applies even to the minimum of the three class variances and both available primitive parity averages at the corresponding scales. The same coefficient with fixed loss $\varepsilon$ holds off a fraction $X^{-b}$ for any fixed $0<b<2\varepsilon$. The proof also gives a version for probability weights on the moduli.
