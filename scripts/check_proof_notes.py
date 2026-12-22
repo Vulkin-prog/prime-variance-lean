@@ -53,6 +53,22 @@ MODULES = {
     "JointWeights": "PrimeVariance.Exceptions",
     "JointAverage": "PrimeVariance.Exceptions",
     "JointMain": "PrimeVariance.Exceptions",
+    "WindowSieve": "PrimeVariance.Endpoints",
+    "WindowWeights": "PrimeVariance.Endpoints",
+    "WindowShifts": "PrimeVariance.Endpoints",
+    "WindowReflection": "PrimeVariance.Endpoints",
+    "WindowGram": "PrimeVariance.Endpoints",
+    "WindowParity": "PrimeVariance.Endpoints",
+    "WindowLog": "PrimeVariance.Endpoints",
+    "WindowMainTerm": "PrimeVariance.Endpoints",
+    "WindowPNT": "PrimeVariance.Endpoints",
+    "PrimitiveFraction": "PrimeVariance.Endpoints",
+    "ConductorCost": "PrimeVariance.Endpoints",
+    "FactorBudget": "PrimeVariance.Endpoints",
+    "SparseConductors": "PrimeVariance.Endpoints",
+    "WindowVariants": "PrimeVariance.Endpoints",
+    "WindowResults": "PrimeVariance.Endpoints",
+    "WindowZeta": "PrimeVariance.Endpoints",
     "LocalMain": "PrimeVariance.Unweighted",
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
@@ -65,8 +81,9 @@ def audit(build, without_composition):
     if without_composition:
         del modules["LocalMain"]
         del modules["JointMain"]
+        del modules["WindowZeta"]
         print("Skipping the final composition with PrimeResults.")
-    expected = 401 if without_composition else 414
+    expected = 508 if without_composition else 527
     folder = Path("ProofNotes")
     (build / folder).mkdir()
     env = os.environ.copy()
@@ -106,7 +123,7 @@ def audit(build, without_composition):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--without-composition", action="store_true",
-                        help="omit only the thirteen theorems importing PrimeResults")
+                        help="omit only the nineteen theorems importing PrimeResults")
     args = parser.parse_args()
     os.chdir(Path(__file__).resolve().parents[1])
     with tempfile.TemporaryDirectory() as tmp:
