@@ -122,6 +122,37 @@ MODULES = {
     "ExactError": "PrimeVariance.ConductorSieve",
     "ExactMoment": "PrimeVariance.ConductorSieve",
     "ExactRange": "PrimeVariance.ConductorSieve",
+    "SliceExponent": "PrimeVariance.DensityProof",
+    "SliceRange": "PrimeVariance.DensityProof",
+    "SliceData": "PrimeVariance.DensityProof",
+    "SliceFactors": "PrimeVariance.DensityProof",
+    "SliceWeights": "PrimeVariance.DensityProof",
+    "SliceSparse": "PrimeVariance.DensityProof",
+    "SliceSplit": "PrimeVariance.DensityProof",
+    "SliceResponse": "PrimeVariance.DensityProof",
+    "SliceColumns": "PrimeVariance.DensityProof",
+    "SliceBands": "PrimeVariance.DensityProof",
+    "SliceRows": "PrimeVariance.DensityProof",
+    "SliceTail": "PrimeVariance.DensityProof",
+    "SliceTheorem": "PrimeVariance.DensityProof",
+    "SharpLog": "PrimeVariance.DensityProof",
+    "SharpEdges": "PrimeVariance.DensityProof",
+    "SharpNorms": "PrimeVariance.DensityProof",
+    "SharpIntegral": "PrimeVariance.DensityProof",
+    "SharpDecay": "PrimeVariance.DensityProof",
+    "SharpGamma": "PrimeVariance.DensityProof",
+    "SharpArch": "PrimeVariance.DensityProof",
+    "SharpFormula": "PrimeVariance.DensityProof",
+    "SliceZeros": "PrimeVariance.DensityProof",
+    "SliceLocal": "PrimeVariance.DensityProof",
+    "SliceHeight": "PrimeVariance.DensityProof",
+    "SliceHeightEdge": "PrimeVariance.DensityProof",
+    "SliceLevels": "PrimeVariance.DensityProof",
+    "SliceMajorant": "PrimeVariance.DensityProof",
+    "SliceCost": "PrimeVariance.DensityProof",
+    "SliceInput": "PrimeVariance.DensityProof",
+    "SliceLine": "PrimeVariance.DensityProof",
+    "SliceMain": "PrimeVariance.DensityProof",
     "LocalMain": "PrimeVariance.Unweighted",
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
@@ -132,11 +163,12 @@ def audit(build, without_composition):
     if {p.stem for p in Path("ProofNotes").glob("*.lean")} != set(modules):
         raise SystemExit("Check the list of modules in the proof notes.")
     if without_composition:
+        del modules["SliceMain"]
         del modules["LocalMain"]
         del modules["JointMain"]
         del modules["WindowZeta"]
         print("Skipping the final composition with PrimeResults.")
-    expected = 842 if without_composition else 861
+    expected = 1005 if without_composition else 1026
     folder = Path("ProofNotes")
     (build / folder).mkdir()
     env = os.environ.copy()
@@ -176,7 +208,7 @@ def audit(build, without_composition):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--without-composition", action="store_true",
-                        help="omit only the nineteen theorems importing PrimeResults")
+                        help="omit only the twenty-one theorems importing PrimeResults")
     args = parser.parse_args()
     os.chdir(Path(__file__).resolve().parents[1])
     with tempfile.TemporaryDirectory() as tmp:
