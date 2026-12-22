@@ -40,7 +40,7 @@ The Lean declarations are **PrimeVariance.Law.FactorialLimit.tendsto**, **PrimeV
 From the repository root with Lean 4.37.1 run
 
     lake exe cache get
-    lake build PrimeVariance.ShiftCost PrimeVariance.MomentLimit PrimeVariance.ConductorDensity PrimeVariance.Cost PrimeVariance.PrimeDivisors PrimeVariance.BandError PrimeVariance.DirectLower
+    lake build PrimeVariance.ShiftCost PrimeVariance.MomentLimit PrimeVariance.ConductorDensity PrimeVariance.Cost PrimeVariance.PrimeDivisors PrimeVariance.BandError PrimeVariance.DirectLower PrimeVariance.Tradeoff PrimeVariance.Fractional PrimeVariance.FirstMoment
     lake env python3 scripts/check_proof_notes.py
 
-The script compiles all the files in [ProofNotes](../ProofNotes) in a temporary directory, then checks the axioms of all 169 theorems. They cover the distributional limit, [counting by parity](parity-count.md), the [translated test](translated-sampling.md), the [main term on sharp bands](sharp-moment.md) and [ordinary prime counts](prime-counts.md). The only permitted axioms are propext, Classical.choice and Quot.sound. OpenAI Codex (GPT-6) developed and checked these proofs.
+The script compiles all the files in [ProofNotes](../ProofNotes) in a temporary directory, then checks the axioms of all 206 theorems. They cover the distributional limit, [counting by parity](parity-count.md), the [translated test](translated-sampling.md), the [main term on sharp bands](sharp-moment.md) and [ordinary prime counts](prime-counts.md). The only permitted axioms are propext, Classical.choice and Quot.sound. OpenAI Codex (GPT-6) developed and checked these proofs.

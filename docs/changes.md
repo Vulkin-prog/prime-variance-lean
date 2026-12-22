@@ -804,3 +804,7 @@ applies to the normalised prime sum and the negative of the sum over zeros. Choo
 ## Counting primes without logarithmic weights
 
 [The prime-counting variant](prime-counts.md) proves the lower bound for the actual numbers of primes in the reduced classes, with the coefficient in 1.1 on the scale $X/\log X$. It also treats both primitive parity families. The proof uses a moving weight bounded by four, then removes the small primes and proper powers at a total cost of $O(\sqrt X)$ per character. The uniformity comes from the finite estimates behind Proposition 2.1. Simply substituting a varying weight in the published fixed-weight theorem would leave a gap.
+
+### One exceptional set and simultaneous large values
+
+[The same estimates](prime-counts.md#a-single-exceptional-set) extend to the direct exceptional set of 1.3, the prescribed tradeoff in §9 and the fractional moments of 12.1. The proof of 12.2 gives an additional conclusion. In each block, a positive proportion of the primitive characters of either prescribed parity give large complex sums **simultaneously** for $\Lambda$, $\log p$ and prime counts scaled by $\log X$. On this subfamily the sums even agree to within $O_\delta(\sqrt X)$, whereas their magnitudes are at least $c_\delta\sqrt{X\log X}$. The extra input is the estimate $\sum_{p\le X}\log^2(X/p)\le32X$, followed by the large sieve already used in the paper.
