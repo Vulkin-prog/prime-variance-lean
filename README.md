@@ -9,7 +9,7 @@
 * [Moving intervals](docs/interval-counts.md) for ordinary prime counts, with an elementary bound on the proper prime powers in each interval.
 * [Two-sided estimate for Proposition 2.2](docs/sharp-moment.md) with a formula for the main term on any subset of the band.
 * [Translated test in §11](docs/translated-sampling.md) with one power margin.
-* [Number of primitive characters in Corollary 12.2](docs/parity-count.md) with the leading constant and an explicit error.
+* [Number of primitive characters in §3 and Corollary 12.2](docs/parity-count.md) with optimal constants at a single modulus and an explicit error on a dyadic block.
 * [Exponential limit after Proposition 12.3](docs/exponential-law.md) for the normalized square of the test.
 
 **[Brice Pouly](https://orcid.org/0009-0008-8491-2467)** · [Paper, first edition](https://doi.org/10.5281/zenodo.25442185) · [Hexagon 2612.04736v1](https://hexagonmath.org/2612.04736v1) · **Lean 4.37.1**

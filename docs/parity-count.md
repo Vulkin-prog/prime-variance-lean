@@ -1,4 +1,45 @@
-# Counting by parity in Corollary 12.2
+# Counting primitive characters of either parity
+
+## Exact support and optimal constants in §3
+
+Write $m_\sigma$ for the cardinality at $q>0$ and $N=\varphi^*(q)$. Equation (3.1) at $n=m=1$ gives
+
+$$
+  2m_\sigma=N+\sigma\sum_{d\mid(q,2)}\mu(q/d),\qquad |2m_\sigma-N|\le1.
+$$
+
+For odd $q$, just one term occurs. If $4\mid q$, the term $\mu(q)$ vanishes. At $q\equiv2\bmod4$, both families are empty. The error in (3.2) is therefore at most half a character. The [exact criterion](../ProofNotes/ExactParity.lean) is as follows.
+
+| Modulus | Even | Odd |
+| --- | ---: | ---: |
+| $q\equiv 2\bmod4$ | 0 | 0 |
+| $1,12$ | 1 | 0 |
+| $3,4$ | 0 | 1 |
+| Every other positive integer | positive | positive |
+
+Indeed $N=1$ exactly at the four singletons, by multiplication of the local factors $p-2$ at $p$ and $p^{j-2}(p-1)^2$ at $p^j$, $j\ge2$.
+
+At any sign with $m_\sigma>0$ one has
+
+$$
+ \frac q{m_\sigma}\le\frac54\tau(q)^2,\qquad
+ \frac{15}{64}\varphi(q)^2\le q m_\sigma\le\varphi(q)^2.
+$$
+
+All three constants are optimal. They are attained at $q=5$ even, $q=15$ odd and $q=4$ odd, respectively. The [divisor bound](../ProofNotes/DivisorConstant.lean) refines the cost of division in §3. The [totient bound](../ProofNotes/TotientConstant.lean) sharpens the normalization in the [endpoint comparison](endpoints.md). These are finite statements. The estimates for sufficiently large $q$ in the first edition remain valid.
+
+For $N\ge2$ one has $3m_\sigma\ge N$. In $N\tau(q)^2/q$ each local factor is at least one. At least one prime power other than $3$ and $4$ occurs. Its factor is at least $12/5$, since the factors are $4(p-2)/p$ at $p$ and $(j+1)^2(1-1/p)^2$ at $p^j$ with $j\ge2$. This gives the divisor bound. For $N=1$ use $q\le N\tau(q)^2$ directly.
+
+For the other bounds the [exact product](../ProofNotes/PrimitiveProduct.lean) is
+
+$$
+ \frac{qN}{\varphi(q)^2}=
+ \prod_{p\parallel q}\left(1-\frac1{(p-1)^2}\right).
+$$
+
+If $1\le N\le3$, only $3,5$ can occur to exponent one. The product is at least $45/64$. Use $m_\sigma\ge N/3$. For $N\ge4$ integrality gives $m_\sigma\ge2N/5$. Include every integer $p\ge3$ except $4,6$ in the product. The full product telescopes to $1/2$, so the omissions raise its limit to $(1/2)(9/8)(25/24)=75/128$. Multiplication by $2/5$ gives the lower constant $15/64$ again.
+
+## The dyadic block in Corollary 12.2
 
 The count in [§12](https://doi.org/10.5281/zenodo.25442185) gives each primitive character the same mass, across all conductors in a dyadic block. A uniform probability distribution on conductors would give different weights.
 

@@ -842,3 +842,7 @@ The initial interval uses the ordinary prime number theorem. For $x+Z\le2X$ and 
 ## §§8 and 9 · Inverting the direct estimate
 
 The [direct variant for arbitrary sets](sparse-sets.md#the-direct-sieve-on-the-same-sets) inverts the two estimates on a single exceptional set. For any $k\ge X^{3/10}$ distinct moduli between $X^{13/20}$ and $X$, the joint lower coefficient is $1/40$ by the direct proof and $1/8$ with the nonvanishing proof. For $k\ge\sqrt X$ both give $\alpha-1/2$ when the moduli are at least $X^\alpha$, $1/2\le\alpha\le1$. The proof covers arbitrary probability weights on the moduli. It shares the grid and harmonic sum arguments with the earlier method. The direct proof uses the ordinary prime number theorem.
+
+## §3 · Exact parity support and sharp normalization
+
+The [finite classification](parity-count.md#exact-support-and-optimal-constants-in-3) tightens the error in (3.2) to $1/2$. Outside $q\equiv2\bmod4$ both signs occur except at $1,3,4,12$. For every nonempty parity family of size $m$ the bounds $4q\le5m\tau(q)^2$ and $15\varphi(q)^2\le64qm\le64\varphi(q)^2$ are sharp. Equality examples are checked in Lean. In particular the factor $4$ in the eventual upper bound on $q/(m\tau(q)^2)$ can be replaced by $5/4$ whenever the quotient is defined.
