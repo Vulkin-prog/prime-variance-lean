@@ -2,6 +2,7 @@
 
 **Proof notes.** This branch supplements the [version selected for the single comparison](https://github.com/Vulkin-prog/prime-variance-lean/tree/ee507c1dca1c2d8ad825ade691d9069d1abea1ce). The 21 targets below are unchanged.
 
+* [How many prime weights can share the same characters?](docs/weight-lists.md) A list of size $\delta(\log X)^2$ is admissible. For the larger family of complex perturbations with coefficient norm at most one, the exponent two is optimal.
 * [A conductor sieve for Corollary 12.2](docs/conductor-sieve.md) gives a first moment at **every** eligible primitive modulus in a logarithmic range, for the weight $f$ in the paper. A common set of characters works for a growing list of prime weights.
 * [First moments at a single modulus](docs/first-individual.md) for all three prime sums on the same characters. The lower bound (12.1) extends to the nonprincipal characters of either parity, including at $q\equiv 2\bmod 4$.
 * [Asymptotic formulas near the length of the interval](docs/endpoints.md) for all moduli in a logarithmic range, with separate bounds at each primitive parity.

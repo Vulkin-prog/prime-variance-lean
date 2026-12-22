@@ -29,6 +29,8 @@ In the special case $f=\mathbf1_{[0,1]}$, [every_primitive and primitive_example
 
 ## A varying list of weights
 
+The [sharper comparison](weight-lists.md) below the level of the main term allows any $\alpha<2$, and even a sufficiently small positive multiple of $L^2$. The shorter proof here explains the initial range.
+
 Fix $0\le\alpha<\min(1,\rho)$. At a given $X,q,\sigma$, select any list $G$ of at most $L^\alpha$ distinct real functions $g$ on the positive integers. Require $\log p\le g(p)\le\log(2X)$ at primes and $0\le g(n)\le\Lambda(n)$ at other integers up to $2X$. Replace $\Lambda$ by $g$ in $A_\chi(f)$ to obtain $A_{\chi,g}(f)$. Include the original $A_\chi(f)$ alongside this list. Write $m_\chi,B_\chi$ for the least and greatest of their absolute values.
 
 For a constant $C=C_{\rho,\alpha}\ge1$, every $\varepsilon>0$ and every fixed $0\le t<2^{-5/4}$, uniformly in the choice of list,
