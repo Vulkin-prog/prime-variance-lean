@@ -69,6 +69,9 @@ MODULES = {
     "WindowVariants": "PrimeVariance.Endpoints",
     "WindowResults": "PrimeVariance.Endpoints",
     "WindowZeta": "PrimeVariance.Endpoints",
+    "SieveWidth": "PrimeVariance.Exceptions.Direct",
+    "SieveProfile": "PrimeVariance.Exceptions.Direct",
+    "SieveAverage": "PrimeVariance.Exceptions.Direct",
     "LocalMain": "PrimeVariance.Unweighted",
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
@@ -83,7 +86,7 @@ def audit(build, without_composition):
         del modules["JointMain"]
         del modules["WindowZeta"]
         print("Skipping the final composition with PrimeResults.")
-    expected = 508 if without_composition else 527
+    expected = 539 if without_composition else 558
     folder = Path("ProofNotes")
     (build / folder).mkdir()
     env = os.environ.copy()

@@ -101,6 +101,37 @@ theorem locate (hx : 1 < X) (ha : 0 < a) (hu : 1 ≤ u) (hv : u ≤ X) :
   rw [← Real.log_le_log_iff (by positivity) (zero_lt_one.trans_le hu),Real.log_rpow hp]
   constructor <;> linarith
 
+/-- A bound along a finite grid suffices if the proposed width changes
+by at most twice the change of log Q. -/
+theorem use_grid {p : ℝ → ℝ → ℝ → ℝ} (hx : 1 < X) (ha : 0 < a) (hB : 0 < B)
+    (hk : ((grid a).card:ℝ) ≤ X^a)
+    (move : ∀ {u v : ℝ}, Real.log u ≤ Real.log v + a*Real.log X →
+      p X B u - ε*Real.log X ≤ p X B v - (ε-2*a)*Real.log X)
+    (ht : ∀ {Q : ℝ}, 0 < Q → Q ≤ X →
+      ∃ E : Finset ℕ, (E.card:ℝ) ≤ B/X^(b+a) ∧
+        ∀ {q : ℕ} [NeZero q], Q ≤ (q:ℝ) → (q:ℝ) ≤ X → q ∉ E →
+          joint f q X (p X B Q-(ε-2*a)*Real.log X) 0) :
+    ∃ E : Finset ℕ, (E.card:ℝ) ≤ B/X^b ∧
+      ∀ {q : ℕ} [NeZero q], (q:ℝ) ≤ X → q ∉ E →
+        joint f q X (p X B q-ε*Real.log X) 0 := by
+  have hp := zero_lt_one.trans hx
+  have hs := fun n (hn : n ∈ grid a) =>
+    ht (point_bounds hx ha hn).1 (point_bounds hx ha hn).2
+  choose! F hc hm using hs
+  refine ⟨(grid a).biUnion F,?_,?_⟩
+  · calc
+      _ ≤ ((∑ n ∈ grid a, (F n).card : ℕ) : ℝ) := Nat.cast_le.mpr card_biUnion_le
+      _ = ∑ n ∈ grid a, ((F n).card:ℝ) := by simp
+      _ ≤ ∑ _n ∈ grid a, B/X^(b+a) := sum_le_sum hc
+      _ = (grid a).card * (B/X^(b+a)) := by rw [sum_const,nsmul_eq_mul]
+      _ ≤ X^a * (B/X^(b+a)) := mul_le_mul_of_nonneg_right hk (by positivity)
+      _ = _ := by rw [Real.rpow_add hp]; field_simp
+  · intro q hq hu ho
+    have hq' : 1 ≤ (q:ℝ) := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hq.out
+    obtain ⟨n,hn,hs',hl⟩ := locate hx ha hq' hu
+    exact smaller_width hx.le (move hl)
+      (hm n hn hs' hu fun h' => ho (mem_biUnion.mpr ⟨n,hn,h'⟩))
+
 /-- The price of selecting one set for all moduli in [1,X] is absorbed
 by an arbitrarily small reduction in the exponent. The threshold in X
 is independent even of the positive real parameter B. -/
@@ -116,23 +147,8 @@ theorem uniform_profile (h : UniformTwists) (hf : BoundedVariationOn f (Set.Icc 
   filter_upwards [at_point h hf (add_pos hb ha) hg,eventually_gt_atTop (1:ℝ),
     (tendsto_rpow_atTop ha).eventually (eventually_ge_atTop ((grid a).card:ℝ))]
     with X ht hx hk B hB
-  have hp := zero_lt_one.trans hx
-  have hs := fun n (hn : n ∈ grid a) =>
-    ht (point_bounds hx ha hn).1 (point_bounds hx ha hn).2 hB
-  choose! F hc hm using hs
-  refine ⟨(grid a).biUnion F,?_,?_⟩
-  · calc
-      _ ≤ ((∑ n ∈ grid a, (F n).card : ℕ) : ℝ) := Nat.cast_le.mpr card_biUnion_le
-      _ = ∑ n ∈ grid a, ((F n).card:ℝ) := by simp
-      _ ≤ ∑ _n ∈ grid a, B/X^(b+a) := sum_le_sum hc
-      _ = (grid a).card * (B/X^(b+a)) := by rw [sum_const,nsmul_eq_mul]
-      _ ≤ X^a * (B/X^(b+a)) := mul_le_mul_of_nonneg_right hk (by positivity)
-      _ = _ := by rw [Real.rpow_add hp]; field_simp
-  · intro q hq hu ho
-    have hq' : 1 ≤ (q:ℝ) := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hq.out
-    obtain ⟨n,hn,hs',hl⟩ := locate hx ha hq' hu
-    exact smaller_width hx.le (profile_move B ha hx.le hl)
-      (hm n hn hs' hu fun h' => ho (mem_biUnion.mpr ⟨n,hn,h'⟩))
+  exact use_grid (p := profile) hx ha hB hk (fun h => profile_move B ha hx.le h)
+    (fun hq hq' => ht hq hq' hB)
 
 end
 end PrimeVariance.Exceptions

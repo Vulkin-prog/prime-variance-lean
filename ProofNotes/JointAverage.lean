@@ -43,6 +43,45 @@ The choice of statistic can depend on the modulus. -/
 def statistic (f : ℝ → ℂ) (X : ℝ) (S : Finset ℕ) (M : ℕ → ℝ) :=
   ∀ q ∈ S, ∀ [NeZero q], ∀ u : ℝ, joint f q X u 0 → X*u ≤ M q
 
+/-- A bound for the intersection of several statistics gives the same
+bound for their minimum even with probabilities depending on the data. -/
+theorem use_mean {p : ℝ → ℝ → ℝ → ℝ}
+    (hx : 1 < X) (he : 0 < ε)
+    (ht : ∑ q ∈ S with ¬ reaches p f X (ε/2) w q, w q ≤ ε/2)
+    (hub : ∀ q ∈ S, p X (1/w q) q ≤ Real.log X)
+    (hs : supported S X) (hw : ∀ q ∈ S, 0 < w q) (hmass : (∑ q ∈ S, w q) = 1)
+    (hM : statistic f X S M) :
+    X * ((∑ q ∈ S, w q * p X (1/w q) q)-ε*Real.log X) ≤ ∑ q ∈ S, w q * M q := by
+  let a := ε/2
+  have ha' : 0 < a := half_pos he
+  have hp := zero_lt_one.trans hx
+  have hl := Real.log_pos hx
+  let d := fun q => if ¬ reaches p f X a w q then w q else 0
+  have hd : ∑ q ∈ S, d q ≤ a := by
+    rw [sum_filter] at ht
+    exact ht
+  have hu : ∀ q ∈ S, w q * (X*(p X (1/w q) q-a*Real.log X)) ≤
+      w q * M q + d q * (X*Real.log X) := by
+    intro q hq
+    have hq' := (hs q hq).1
+    have : NeZero q := ⟨hq'.ne'⟩
+    by_cases hm : reaches p f X a w q
+    · simp only [d,hm,not_true_eq_false,ite_false,zero_mul,add_zero]
+      exact mul_le_mul_of_nonneg_left (hM q hq _ (show joint f q X _ 0 from hm)) (hw _ hq).le
+    · have hnn := hM q hq 0 (zero_bound f q X)
+      rw [mul_zero] at hnn
+      have hpr : p X (1/w q) q-a*Real.log X ≤ Real.log X := by
+        exact (sub_le_self _ (mul_nonneg ha'.le hl.le)).trans (hub q hq)
+      simp only [d,hm,not_false_eq_true,ite_true]
+      exact (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hpr hp.le)
+        (hw _ hq).le).trans (le_add_of_nonneg_left (mul_nonneg (hw _ hq).le hnn))
+  have hs' := sum_le_sum hu
+  simp only [mul_sub,← mul_assoc, mul_right_comm (w _) X] at hs'
+  simp only [sum_sub_distrib,sum_add_distrib,← sum_mul,hmass] at hs'
+  have hd' := mul_le_mul_of_nonneg_right hd (by positivity : 0 ≤ X*Real.log X)
+  unfold a at *
+  linarith
+
 theorem mean_estimate (h : UniformTwists) (hf : BoundedVariationOn f (Set.Icc 0 2))
     (he : 0 < ε) :
     ∀ᶠ X : ℝ in atTop, ∀ {S : Finset ℕ} {w M : ℕ → ℝ}, supported S X →
@@ -53,39 +92,15 @@ theorem mean_estimate (h : UniformTwists) (hf : BoundedVariationOn f (Set.Icc 0 
   filter_upwards [weighted_profile h hf ha (by linarith : ε/2 < 2*(ε/2)),
     (tendsto_rpow_atTop ha).eventually (eventually_ge_atTop (1/a)),eventually_gt_atTop (1:ℝ)]
     with X ht hi hx S w M hs hw hmass hM
-  have hp := zero_lt_one.trans hx
   have hl := Real.log_pos hx
   have ha' : 0 < a := ha
   have hh : 1/X^a ≤ a := by
     rwa [div_le_iff₀ (by positivity),mul_comm,← div_le_iff₀ ha']
   have hh' := (ht hs hw).trans hh
-  let d := fun q => if ¬ meets f X a w q then w q else 0
-  have hd : ∑ q ∈ S, d q ≤ a := by
-    rw [sum_filter] at hh'
-    exact hh'
-  have hu : ∀ q ∈ S, w q * (X*(profile X (1/w q) q-a*Real.log X)) ≤
-      w q * M q + d q * (X*Real.log X) := by
-    intro q hq
-    have hq' := (hs q hq).1
-    have : NeZero q := ⟨hq'.ne'⟩
-    by_cases hm : meets f X a w q
-    · simp only [d,hm,not_true_eq_false,ite_false,zero_mul,add_zero]
-      exact mul_le_mul_of_nonneg_left (hM q hq _ (show joint f q X _ 0 from hm)) (hw _ hq).le
-    · have hnn := hM q hq 0 (zero_bound f q X)
-      rw [mul_zero] at hnn
-      have hpr : profile X (1/w q) q-a*Real.log X ≤ Real.log X := by
-        apply le_trans (sub_le_sub (min_le_left _ _) le_rfl)
-        linarith [Real.log_le_log (Nat.cast_pos.mpr hq') (hs q hq).2,mul_nonneg ha'.le hl.le]
-      simp only [d,hm,not_false_eq_true,ite_true]
-      exact (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hpr hp.le)
-        (hw _ hq).le).trans (le_add_of_nonneg_left (mul_nonneg (hw _ hq).le hnn))
-  have hs' := sum_le_sum hu
-  simp only [mul_sub,← mul_assoc, mul_right_comm (w _) X] at hs'
-  simp only [sum_sub_distrib,sum_add_distrib,← sum_mul,hmass] at hs'
-  unfold expected
-  have hd' := mul_le_mul_of_nonneg_right hd (by positivity : 0 ≤ X*Real.log X)
-  unfold a at *
-  linarith
+  refine use_mean (p := profile) hx he hh' ?_ hs hw hmass hM
+  intro q hq
+  apply le_trans (min_le_left _ _)
+  linarith [Real.log_le_log (Nat.cast_pos.mpr (hs q hq).1) (hs q hq).2]
 
 /-- Compare all three conventions after putting them on the same scale. -/
 def least_class (X : ℝ) (q : ℕ) : ℝ :=
@@ -135,20 +150,26 @@ theorem average_minimum (h : UniformTwists) (he : 0 < ε) :
     with X ht hx S w hs hw hm
   exact ht hs hw hm (least_statistic _ S hx)
 
+theorem use_uniform {p : ℝ → ℝ → ℝ → ℝ}
+    (ht : ∀ {w : ℕ → ℝ}, (∀ q ∈ S, 0 < w q) → (∑ q ∈ S, w q) = 1 →
+      X * ((∑ q ∈ S, w q * p X (1/w q) q)-ε*Real.log X) ≤ ∑ q ∈ S, w q * least X q) :
+    X * ((∑ q ∈ S, p X S.card q) - S.card * (ε*Real.log X)) ≤ ∑ q ∈ S, least X q := by
+  rcases S.eq_empty_or_nonempty with hS | hS
+  · simp [hS]
+  have hk : (0:ℝ) < S.card := Nat.cast_pos.mpr (card_pos.mpr hS)
+  have hh := ht (w := fun _ => 1/(S.card:ℝ)) (fun _ _ => by positivity)
+    (by rw [sum_const,nsmul_eq_mul]; field_simp)
+  simp only [one_div,inv_inv,← mul_sum] at hh
+  field_simp at hh
+  convert hh using 1
+  ring
+
 /-- No equidistribution or spacing assumption on S is used. -/
 theorem arbitrary_average (h : UniformTwists) (he : 0 < ε) :
     ∀ᶠ X : ℝ in atTop, ∀ {S : Finset ℕ}, supported S X →
       X * ((∑ q ∈ S, profile X S.card q) - S.card * (ε*Real.log X)) ≤ ∑ q ∈ S, least X q := by
   filter_upwards [average_minimum h he] with X ht S hs
-  rcases S.eq_empty_or_nonempty with hS | hS
-  · simp [hS]
-  have hk : (0:ℝ) < S.card := Nat.cast_pos.mpr (card_pos.mpr hS)
-  have hh := ht (w := fun _ => 1/(S.card:ℝ)) hs (fun _ _ => by positivity)
-    (by rw [sum_const,nsmul_eq_mul]; field_simp)
-  simp only [expected,one_div,inv_inv,← mul_sum] at hh
-  field_simp at hh
-  convert hh using 1
-  ring
+  exact use_uniform (p := profile) (fun hw hm => ht hs hw hm)
 
 /-- A useful form for sets of size at least X^r, with q at least X^a.
 The transition r = 1-a can occur inside the admissible region. -/

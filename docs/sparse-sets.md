@@ -67,8 +67,43 @@ The width is $\log q-L/2-\tfrac12\max(0,\log(Xw_q/q))$. Thus the correction only
 
 The total probability of failure of $J(q,W(q,1/w_q)-\varepsilon L)$ is at most $X^{-b}$. To see why variable thresholds are possible, fix $b<b'<2\varepsilon$. In any nonempty subset of $j$ failures take $B$ to be the largest $1/w_q$ there. Since the width increases with $B$, these are all failures at the common $B$. Thus $j\le B/X^{b'}$. Removing an element with weight $1/B$ costs at most $1/(jX^{b'})$. Summing this harmonic bound proves the assertion. [JointWeights.lean](../ProofNotes/JointWeights.lean) handles all finite supports. [JointAverage.lean](../ProofNotes/JointAverage.lean) uses half the initial loss and nonnegativity on the failures to obtain the average.
 
+## The direct sieve on the same sets
+
+For a comparison **without any nonvanishing input**, take $k\ge X^{3/10}$ distinct moduli between $X^{13/20}$ and $X$. The direct sieve gives coefficient $1/40$ and the argument through nonvanishing gives $1/8$. The direct calculation takes $P$ just below $X^{3/8}$. Indeed $4(3/8)-6/5=3/10$, and $13/20+3/8-1=1/40$. With $X^{1/5}$ moduli starting at $X^{2/3}$ the direct coefficient is $1/60$.
+
+For arbitrary $X^\alpha\le q\le X$ in a set of size $k\ge X^r$, define
+$$
+ v(r)=\min\left(\tfrac12,\max\left(r,\min\left(\tfrac14+\tfrac r2,\tfrac3{10}+\tfrac r4\right)\right)\right),
+ \qquad
+ C(\alpha,r)=\max\left(\tfrac32\alpha-1,\alpha+v(r)-1\right).
+$$
+
+For any $\varepsilon>0$, any $0<b<\varepsilon$ and all sufficiently large $X$ the direct proof gives
+$$
+ \frac1k\sum_{q\in S}M(q)\ge X L\big(C(\alpha,r)-\varepsilon\big).
+$$
+It also gives $J(q,(C(\alpha,r)-\varepsilon)L)$ individually, with at most $k/X^b$ exceptions inside $S$. The parameters $\alpha,r$ can vary with $X$. For probabilities $w_q$ use the same formula as above with the width
+$$
+ W_d(q,B)=L C\left(\frac{\log q}{L},\frac{\log B}{L}\right)
+$$
+in place of $W(q,B)$. The weighted conclusion holds with the same restriction $0<b<\varepsilon$.
+
+To check the inverse formula for $v(r)$, use [SieveWidth.lean](../ProofNotes/SieveWidth.lean). In units of $L$, an exponent $t\ge1/3$ costs
+$$
+ \min\big(t,\max(2t-1/2,4t-6/5)\big)
+$$
+in the [direct count](../PrimeVariance/OptimalSize.lean). This is at most $r$ and $t\le1/2$ precisely when $t\le v(r)$. Lowering $t$ by $h>0$ lowers the displayed cost by at least $h$. If this takes the exponent below $1/3$, the condition $P^3\le X<PQ$ implies $P^2<Q$ and the individual argument applies. The other case $PQ\le X$ already has nonpositive width.
+
+More precisely set $a=(\varepsilon-b)/2$ and $P=X^{v(\log B/L)}$. If $PQ>X^{1+\varepsilon}$ take $P'=P/X^{\varepsilon-a}$. The shifted cutoff and $Q$ satisfy the hypotheses with margin $a$. The loss of $aL$ in the conclusion leaves the desired width, and even with a loss of $X^a$ in the count we get at most $B/X^b$ exceptions. This result is uniform in $B>0$. The grid and harmonic sum arguments are common to both methods.
+
+[SieveProfile.lean](../ProofNotes/SieveProfile.lean) gives the uniform bound and the weighted exceptions. [SieveAverage.lean](../ProofNotes/SieveAverage.lean) gives the averages, `power_exceptions` and the example values. For $1/2\le\alpha\le1$ and $r\ge0$, `comparison` proves
+$$
+ C(\alpha,r)\le\min(\alpha-1/2,(3\alpha+r)/2-1).
+$$
+The two methods give the same coefficient $\alpha-1/2$ for every $r\ge1/2$ in this range. Their available rates for the exceptional fraction still differ. The direct proof uses the ordinary prime number theorem, Vaughan's identity and the large-value estimates of the direct route.
+
 ## Scope and verification
 
-[JointMain.lean](../ProofNotes/JointMain.lean) closes all eight results using the included proof of nonvanishing via `uniform_prime_twists`. The intervening files state their reliance on this input explicitly. The direct individual argument only uses the ordinary prime number theorem. The direct exception estimate of [the original comparison](https://github.com/Vulkin-prog/prime-variance-lean/tree/ee507c1dca1c2d8ad825ade691d9069d1abea1ce) remains available independently of nonvanishing. The 21 targets are unchanged.
+[JointMain.lean](../ProofNotes/JointMain.lean) closes the eight results of the first method using the included proof of nonvanishing via `uniform_prime_twists`. The intervening files state their reliance on this input explicitly. The direct individual argument only uses the ordinary prime number theorem. The direct exception estimate of [the original comparison](https://github.com/Vulkin-prog/prime-variance-lean/tree/ee507c1dca1c2d8ad825ade691d9069d1abea1ce) remains available independently of nonvanishing. The 21 targets are unchanged.
 
 These extensions concern [Brice Pouly’s first edition](https://doi.org/10.5281/zenodo.25442185). No priority claim is intended. OpenAI Codex (GPT-6) developed and checked these proofs in Lean 4.37.1. See the [reproduction instructions](exponential-law.md#reproduction-on-this-branch).

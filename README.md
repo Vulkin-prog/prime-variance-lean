@@ -3,7 +3,7 @@
 **Proof notes.** This branch supplements the [version selected for the single comparison](https://github.com/Vulkin-prog/prime-variance-lean/tree/ee507c1dca1c2d8ad825ade691d9069d1abea1ce). The 21 targets below are unchanged.
 
 * [Asymptotic formulas near the length of the interval](docs/endpoints.md) for all moduli in a logarithmic range, with separate bounds at each primitive parity.
-* [Sparse sets and weights on the moduli](docs/sparse-sets.md) with a power saving for the final comparison of §9 and lower bounds on arbitrary subsets.
+* [Sparse sets and weights on the moduli](docs/sparse-sets.md) with a power saving for the final comparison of §9 and lower bounds on arbitrary subsets. The direct sieve and the argument through nonvanishing give the same leading coefficient for sets of at least $\sqrt X$ moduli above $\sqrt X$.
 * [The pair formula in §1](docs/pairs.md) and a matching asymptotic near the upper endpoint for all three variances, with a proof of the required bound on prime pairs.
 * [Counting primes with weight one](docs/prime-counts.md) at individual moduli, outside a common exceptional set in §1 and in the fractional moments of §12. In each block a positive proportion of the characters give large sums in all three normalizations.
 * [Moving intervals](docs/interval-counts.md) for ordinary prime counts, with an elementary bound on the proper prime powers in each interval.
